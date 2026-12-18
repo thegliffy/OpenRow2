@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Checker tests. Run: python3 tools/test_llm_work.py"""
+"""Checker tests with synthetic data. Run: python3 tools/test_llm_work.py"""
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import llm_work
 
@@ -10,13 +11,45 @@ import llm_work
 class Checker(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.functions, cls.strings, cls.plt, cls.ambiguous = llm_work.load()
+        # Pin the checker mode so ambient shell/CI settings cannot change tests.
+        cls.loop_protection = mock.patch.object(llm_work, "LOOP_PROTECTED", True)
+        cls.loop_protection.start()
+        # Keep the tests independent of the live, already-named seed queue.
+        cls.functions = {
+            "00000001": "FUN_00000001",
+            "00000002": "FUN_00000002",
+            "00000003": "FUN_00000003",
+            "00000004": "FUN_00000004",
+            "00000005": "FUN_00000005",
+            "00000006": "Already::Named",
+            "00000007": "FUN_00000007",
+            "00000008": "FUN_00000008",
+            "00000009": "FUN_00000009",
+        }
+        cls.strings = {
+            "00000001": ["Alpha::Run() - failed to initialise: %s"],
+            "00000002": ["Beta::Run() - failed to initialise: %s"],
+            "00000003": ["Gamma::Run() - failed to initialise: %s"],
+            "00000004": ["Delta::Run() - failed to initialise: %s"],
+            "00000005": ["Epsilon::Run() - failed to initialise: %s"],
+            "00000006": ["Already::Named() - failed to initialise: %s"],
+            "00000007": [
+                "Zeta::Run() - failed to initialise: %s",
+                "Eta::Run() - failed to initialise: %s",
+            ],
+            "00000008": ["Shared::Run() - failed to initialise: %s"],
+            "00000009": ["Shared::Run() - failed to initialise: %s"],
+        }
+        cls.plt = {"00000001": ["callee"]}
+        cls.ambiguous = {"00000007"}
         cls.owners, cls.per_fn = llm_work.index_signatures(cls.strings)
-        cls.entry = llm_work.candidates(
-            cls.functions, cls.owners, cls.per_fn, set(), batched=set()
-        )[0]
-        cls.sig = llm_work.unique_signature(cls.entry, cls.owners, cls.per_fn)
-        cls.evidence = cls.per_fn[cls.entry][cls.sig][0]
+        cls.entry = "00000001"
+        cls.sig = "Alpha::Run"
+        cls.evidence = cls.strings[cls.entry][0]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.loop_protection.stop()
 
     def row(self, **over):
         base = {
@@ -30,15 +63,44 @@ class Checker(unittest.TestCase):
         return base
 
     def test_accepted_name_leaves_the_queue(self):
-        queue = llm_work.candidates(self.functions, self.owners, self.per_fn, set())
-        self.assertNotIn("04030340", queue)
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "proposal.tsv"
+            batch = Path(tmp) / "names_batch_llm.tsv"
+            done = Path(tmp) / "done.tsv"
+            src.write_text(
+                "entry\tcurrent_name\tproposed_name\tkind\tevidence\n"
+                + "\t".join(self.row().values())
+                + "\n"
+            )
+            results = llm_work.accept_file(
+                src, self.functions, self.strings, self.ambiguous,
+                self.owners, self.per_fn, batch=batch, done=done,
+            )
+            self.assertEqual(results[0][0], "pass")
+            queue = llm_work.candidates(
+                self.functions, self.owners, self.per_fn, set(),
+                batched=llm_work.batched_names(batch),
+            )
+            self.assertNotIn(self.entry, queue)
 
     def test_queue_is_unnamed_functions(self):
         queue = llm_work.candidates(
             self.functions, self.owners, self.per_fn, set(), batched=set()
         )
-        self.assertGreaterEqual(len(queue), 5)
+        self.assertEqual(
+            queue,
+            ["00000001", "00000002", "00000003", "00000004", "00000005"],
+        )
         self.assertTrue(all(self.functions[e].startswith("FUN_") for e in queue))
+
+    def test_empty_queue_is_valid(self):
+        named_functions = {
+            entry: "Already::Named" for entry in self.per_fn
+        }
+        queue = llm_work.candidates(
+            named_functions, self.owners, self.per_fn, set(), batched=set()
+        )
+        self.assertEqual(queue, [])
 
     def test_pass_on_the_unshared_signature(self):
         verdict, reason = llm_work.check_row(
@@ -66,25 +128,25 @@ class Checker(unittest.TestCase):
     def test_reject_replacing_a_signature_name(self):
         verdict, reason = llm_work.check_row(
             {
-                "entry": "0402e220",
-                "current_name": "eON_MapOfBits::FindSetRange",
-                "proposed_name": "eON_MapOfBits::IsRangeSet",
+                "entry": "00000006",
+                "current_name": "Already::Named",
+                "proposed_name": "Other::Method",
                 "kind": "assert_signature",
-                "evidence": "eON_MapOfBits::IsRangeSet",
+                "evidence": "Already::Named() - failed to initialise: %s",
             },
             self.functions, self.strings, self.ambiguous, self.owners, self.per_fn,
         )
         self.assertEqual(verdict, "reject")
-        self.assertTrue("more than one" in reason or "already carries" in reason)
+        self.assertIn("already carries", reason)
 
     def test_reject_ambiguous_function(self):
         verdict, reason = llm_work.check_row(
             {
-                "entry": "04017fd0",
-                "current_name": "readSymbolicLink",
-                "proposed_name": "eON_FileSystem::init",
+                "entry": "00000007",
+                "current_name": "FUN_00000007",
+                "proposed_name": "Zeta::Run",
                 "kind": "assert_signature",
-                "evidence": "eON_FileSystem::init",
+                "evidence": "Zeta::Run() - failed to initialise: %s",
             },
             self.functions, self.strings, self.ambiguous, self.owners, self.per_fn,
         )
@@ -110,21 +172,20 @@ class Checker(unittest.TestCase):
     def test_parse_reply_uses_reasoning_when_content_is_empty(self):
         row = llm_work.parse_reply({
             "content": None,
-            "reasoning_content": "thinking\n04030340\tFUN_04030340\tIUnknownImp::QueryInterface\tassert_signature\tevidence",
+            "reasoning_content": "thinking\n00000001\tFUN_00000001\tAlpha::Run\tassert_signature\tevidence",
         })
-        self.assertEqual(row["proposed_name"], "IUnknownImp::QueryInterface")
+        self.assertEqual(row["proposed_name"], "Alpha::Run")
 
     def test_accept_appends_one_batch_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "proposal.tsv"
             batch = Path(tmp) / "names_batch_llm.tsv"
             done = Path(tmp) / "done.tsv"
-            with open(src, "w") as f:
-                f.write("entry\tcurrent_name\tproposed_name\tkind\tevidence\n")
-                f.write("\t".join([
-                    self.entry, self.functions[self.entry], self.sig,
-                    "assert_signature", self.evidence,
-                ]) + "\n")
+            src.write_text(
+                "entry\tcurrent_name\tproposed_name\tkind\tevidence\n"
+                + "\t".join(self.row().values())
+                + "\n"
+            )
             results = llm_work.accept_file(
                 src, self.functions, self.strings, self.ambiguous,
                 self.owners, self.per_fn, batch=batch, done=done,
