@@ -1,0 +1,960 @@
+{
+  "wave": 265,
+  "date": "2026-12-27",
+  "target": {
+    "path": "/mnt/Games/SteamLibrary/steamapps/common/Saints Row 2/saintsrow2.i386",
+    "sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b"
+  },
+  "method": {
+    "host": "glifftop runtime dump; moneta scratch Ghidra project for libGLdispatch",
+    "runtime": "Xvfb + gdb, scratch-only LD_LIBRARY_PATH shims; forced eON_SystemInfo::queryCPUForInfo return to 1 at 0x400B875 to reach udev_InitializeLibrary",
+    "gl_dispatch": "Parsed .data.rel.ro {API name, index} pairs and mapped each runtime wtext pointer using wtext base 0x19000 and 0x20-byte stub stride",
+    "ghidra": "Imported libGLdispatch.so.0.0.0 into a separate scratch Ghidra project; 188 functions dumped, but custom wtext section was not auto-analyzed"
+  },
+  "runtime_slot_classification": {
+    "unique_absolute_call_slots": 215,
+    "libGLdispatch_API_stubs": 150,
+    "libudev_functions": 21,
+    "null_or_uninitialized": 43,
+    "game_function_slots": 1
+  },
+  "gl_dispatch_slots": [
+    {
+      "slot": "0x451d810",
+      "offset": "0x2af20",
+      "stub_index": 2297,
+      "api_name": "glRenderbufferStorageMultisampleEXT"
+    },
+    {
+      "slot": "0x451d888",
+      "offset": "0x1fe40",
+      "stub_index": 882,
+      "api_name": "glGetBooleanIndexedvEXT"
+    },
+    {
+      "slot": "0x451d894",
+      "offset": "0x1b480",
+      "stub_index": 292,
+      "api_name": "glColorMaskIndexedEXT"
+    },
+    {
+      "slot": "0x451dbf0",
+      "offset": "0x1d080",
+      "stub_index": 516,
+      "api_name": "glDepthBoundsEXT"
+    },
+    {
+      "slot": "0x451e0a0",
+      "offset": "0x1faa0",
+      "stub_index": 853,
+      "api_name": "glGenVertexArrays"
+    },
+    {
+      "slot": "0x451e0a4",
+      "offset": "0x1d000",
+      "stub_index": 512,
+      "api_name": "glDeleteVertexArrays"
+    },
+    {
+      "slot": "0x451e0a8",
+      "offset": "0x19c20",
+      "stub_index": 97,
+      "api_name": "glBindVertexArray"
+    },
+    {
+      "slot": "0x451e0ac",
+      "offset": "0x2f1e0",
+      "stub_index": 2831,
+      "api_name": "glUniformBlockBinding"
+    },
+    {
+      "slot": "0x451e0b4",
+      "offset": "0x22f20",
+      "stub_index": 1273,
+      "api_name": "glGetUniformBlockIndex"
+    },
+    {
+      "slot": "0x451e0b8",
+      "offset": "0x20c60",
+      "stub_index": 995,
+      "api_name": "glGetIntegeri_v"
+    },
+    {
+      "slot": "0x451e0bc",
+      "offset": "0x1fd40",
+      "stub_index": 874,
+      "api_name": "glGetActiveUniformsiv"
+    },
+    {
+      "slot": "0x451e0c4",
+      "offset": "0x1fd00",
+      "stub_index": 872,
+      "api_name": "glGetActiveUniformBlockiv"
+    },
+    {
+      "slot": "0x451e0c8",
+      "offset": "0x1fce0",
+      "stub_index": 871,
+      "api_name": "glGetActiveUniformBlockName"
+    },
+    {
+      "slot": "0x451e0cc",
+      "offset": "0x19740",
+      "stub_index": 58,
+      "api_name": "glBindBufferRange"
+    },
+    {
+      "slot": "0x451e0d0",
+      "offset": "0x196a0",
+      "stub_index": 53,
+      "api_name": "glBindBufferBase"
+    },
+    {
+      "slot": "0x451e144",
+      "offset": "0x2db20",
+      "stub_index": 2649,
+      "api_name": "glTexStorage3D"
+    },
+    {
+      "slot": "0x451e148",
+      "offset": "0x2dac0",
+      "stub_index": 2646,
+      "api_name": "glTexStorage2D"
+    },
+    {
+      "slot": "0x451e154",
+      "offset": "0x2d720",
+      "stub_index": 2617,
+      "api_name": "glTexImage2DMultisample"
+    },
+    {
+      "slot": "0x451e1a4",
+      "offset": "0x1e900",
+      "stub_index": 712,
+      "api_name": "glFenceSync"
+    },
+    {
+      "slot": "0x451e1a8",
+      "offset": "0x1cf20",
+      "stub_index": 505,
+      "api_name": "glDeleteSync"
+    },
+    {
+      "slot": "0x451e1ac",
+      "offset": "0x1ac20",
+      "stub_index": 225,
+      "api_name": "glClientWaitSync"
+    },
+    {
+      "slot": "0x451e394",
+      "offset": "0x2b6e0",
+      "stub_index": 2359,
+      "api_name": "glSamplerParameteri"
+    },
+    {
+      "slot": "0x451e398",
+      "offset": "0x2b6c0",
+      "stub_index": 2358,
+      "api_name": "glSamplerParameterfv"
+    },
+    {
+      "slot": "0x451e39c",
+      "offset": "0x2b6a0",
+      "stub_index": 2357,
+      "api_name": "glSamplerParameterf"
+    },
+    {
+      "slot": "0x451e3ac",
+      "offset": "0x22500",
+      "stub_index": 1192,
+      "api_name": "glGetSamplerParameteriv"
+    },
+    {
+      "slot": "0x451e3b0",
+      "offset": "0x224e0",
+      "stub_index": 1191,
+      "api_name": "glGetSamplerParameterfv"
+    },
+    {
+      "slot": "0x451e3bc",
+      "offset": "0x1f9a0",
+      "stub_index": 845,
+      "api_name": "glGenSamplers"
+    },
+    {
+      "slot": "0x451e3c4",
+      "offset": "0x19aa0",
+      "stub_index": 85,
+      "api_name": "glBindSampler"
+    },
+    {
+      "slot": "0x451e520",
+      "offset": "0x25480",
+      "stub_index": 1572,
+      "api_name": "glMapBufferRange"
+    },
+    {
+      "slot": "0x451e548",
+      "offset": "0x31280",
+      "stub_index": 3092,
+      "api_name": "glVertexAttribDivisorARB"
+    },
+    {
+      "slot": "0x451e54c",
+      "offset": "0x1d9c0",
+      "stub_index": 590,
+      "api_name": "glDrawElementsInstancedARB"
+    },
+    {
+      "slot": "0x451e648",
+      "offset": "0x2ae80",
+      "stub_index": 2292,
+      "api_name": "glRenderbufferStorageMultisample"
+    },
+    {
+      "slot": "0x451e64c",
+      "offset": "0x2ae40",
+      "stub_index": 2290,
+      "api_name": "glRenderbufferStorage"
+    },
+    {
+      "slot": "0x451e650",
+      "offset": "0x24900",
+      "stub_index": 1480,
+      "api_name": "glIsRenderbuffer"
+    },
+    {
+      "slot": "0x451e654",
+      "offset": "0x24620",
+      "stub_index": 1457,
+      "api_name": "glIsFramebuffer"
+    },
+    {
+      "slot": "0x451e658",
+      "offset": "0x223c0",
+      "stub_index": 1182,
+      "api_name": "glGetRenderbufferParameteriv"
+    },
+    {
+      "slot": "0x451e65c",
+      "offset": "0x20880",
+      "stub_index": 964,
+      "api_name": "glGetFramebufferAttachmentParameteriv"
+    },
+    {
+      "slot": "0x451e660",
+      "offset": "0x1fb20",
+      "stub_index": 857,
+      "api_name": "glGenerateMipmap"
+    },
+    {
+      "slot": "0x451e664",
+      "offset": "0x1f940",
+      "stub_index": 842,
+      "api_name": "glGenRenderbuffers"
+    },
+    {
+      "slot": "0x451e668",
+      "offset": "0x1f740",
+      "stub_index": 826,
+      "api_name": "glGenFramebuffers"
+    },
+    {
+      "slot": "0x451e674",
+      "offset": "0x1f300",
+      "stub_index": 792,
+      "api_name": "glFramebufferTexture2D"
+    },
+    {
+      "slot": "0x451e67c",
+      "offset": "0x1f1c0",
+      "stub_index": 782,
+      "api_name": "glFramebufferRenderbuffer"
+    },
+    {
+      "slot": "0x451e680",
+      "offset": "0x1ce40",
+      "stub_index": 498,
+      "api_name": "glDeleteRenderbuffers"
+    },
+    {
+      "slot": "0x451e684",
+      "offset": "0x1cba0",
+      "stub_index": 477,
+      "api_name": "glDeleteFramebuffers"
+    },
+    {
+      "slot": "0x451e688",
+      "offset": "0x1a640",
+      "stub_index": 178,
+      "api_name": "glCheckFramebufferStatus"
+    },
+    {
+      "slot": "0x451e68c",
+      "offset": "0x1a380",
+      "stub_index": 156,
+      "api_name": "glBlitFramebuffer"
+    },
+    {
+      "slot": "0x451e690",
+      "offset": "0x19a40",
+      "stub_index": 82,
+      "api_name": "glBindRenderbuffer"
+    },
+    {
+      "slot": "0x451e694",
+      "offset": "0x19880",
+      "stub_index": 68,
+      "api_name": "glBindFramebuffer"
+    },
+    {
+      "slot": "0x451e84c",
+      "offset": "0x1ca00",
+      "stub_index": 464,
+      "api_name": "glDebugMessageInsertARB"
+    },
+    {
+      "slot": "0x451e850",
+      "offset": "0x1c940",
+      "stub_index": 458,
+      "api_name": "glDebugMessageControlARB"
+    },
+    {
+      "slot": "0x451e854",
+      "offset": "0x1c8c0",
+      "stub_index": 454,
+      "api_name": "glDebugMessageCallbackARB"
+    },
+    {
+      "slot": "0x451e85c",
+      "offset": "0x1bea0",
+      "stub_index": 373,
+      "api_name": "glCopyBufferSubData"
+    },
+    {
+      "slot": "0x451e894",
+      "offset": "0x1a520",
+      "stub_index": 169,
+      "api_name": "glBufferStorage"
+    },
+    {
+      "slot": "0x451ea70",
+      "offset": "0x1fea0",
+      "stub_index": 885,
+      "api_name": "glGetBufferParameteri64v"
+    },
+    {
+      "slot": "0x451ea74",
+      "offset": "0x1f2a0",
+      "stub_index": 789,
+      "api_name": "glFramebufferTexture"
+    },
+    {
+      "slot": "0x451ea80",
+      "offset": "0x1d980",
+      "stub_index": 588,
+      "api_name": "glDrawElementsInstanced"
+    },
+    {
+      "slot": "0x451eb14",
+      "offset": "0x23120",
+      "stub_index": 1289,
+      "api_name": "glGetUniformuiv"
+    },
+    {
+      "slot": "0x451eb24",
+      "offset": "0x226e0",
+      "stub_index": 1207,
+      "api_name": "glGetStringi"
+    },
+    {
+      "slot": "0x451eb2c",
+      "offset": "0x1fe60",
+      "stub_index": 883,
+      "api_name": "glGetBooleani_v"
+    },
+    {
+      "slot": "0x451eb40",
+      "offset": "0x1b4a0",
+      "stub_index": 293,
+      "api_name": "glColorMaski"
+    },
+    {
+      "slot": "0x451eb7c",
+      "offset": "0x31e80",
+      "stub_index": 3188,
+      "api_name": "glVertexAttribPointer"
+    },
+    {
+      "slot": "0x451eb80",
+      "offset": "0x311c0",
+      "stub_index": 3086,
+      "api_name": "glVertexAttrib4usv"
+    },
+    {
+      "slot": "0x451eb84",
+      "offset": "0x31180",
+      "stub_index": 3084,
+      "api_name": "glVertexAttrib4uiv"
+    },
+    {
+      "slot": "0x451eb88",
+      "offset": "0x31120",
+      "stub_index": 3081,
+      "api_name": "glVertexAttrib4ubv"
+    },
+    {
+      "slot": "0x451eb8c",
+      "offset": "0x310a0",
+      "stub_index": 3077,
+      "api_name": "glVertexAttrib4sv"
+    },
+    {
+      "slot": "0x451eb94",
+      "offset": "0x31000",
+      "stub_index": 3072,
+      "api_name": "glVertexAttrib4iv"
+    },
+    {
+      "slot": "0x451eb98",
+      "offset": "0x30f60",
+      "stub_index": 3067,
+      "api_name": "glVertexAttrib4fv"
+    },
+    {
+      "slot": "0x451eb9c",
+      "offset": "0x30f00",
+      "stub_index": 3064,
+      "api_name": "glVertexAttrib4f"
+    },
+    {
+      "slot": "0x451eba0",
+      "offset": "0x30ea0",
+      "stub_index": 3061,
+      "api_name": "glVertexAttrib4dv"
+    },
+    {
+      "slot": "0x451eba8",
+      "offset": "0x30e00",
+      "stub_index": 3056,
+      "api_name": "glVertexAttrib4bv"
+    },
+    {
+      "slot": "0x451ebac",
+      "offset": "0x30dc0",
+      "stub_index": 3054,
+      "api_name": "glVertexAttrib4Nusv"
+    },
+    {
+      "slot": "0x451ebb0",
+      "offset": "0x30d80",
+      "stub_index": 3052,
+      "api_name": "glVertexAttrib4Nuiv"
+    },
+    {
+      "slot": "0x451ebb4",
+      "offset": "0x30d40",
+      "stub_index": 3050,
+      "api_name": "glVertexAttrib4Nubv"
+    },
+    {
+      "slot": "0x451ebbc",
+      "offset": "0x30cc0",
+      "stub_index": 3046,
+      "api_name": "glVertexAttrib4Nsv"
+    },
+    {
+      "slot": "0x451ebc0",
+      "offset": "0x30c80",
+      "stub_index": 3044,
+      "api_name": "glVertexAttrib4Niv"
+    },
+    {
+      "slot": "0x451ebc4",
+      "offset": "0x30c40",
+      "stub_index": 3042,
+      "api_name": "glVertexAttrib4Nbv"
+    },
+    {
+      "slot": "0x451ec10",
+      "offset": "0x2fa00",
+      "stub_index": 2896,
+      "api_name": "glValidateProgram"
+    },
+    {
+      "slot": "0x451ec14",
+      "offset": "0x2f7e0",
+      "stub_index": 2879,
+      "api_name": "glUseProgram"
+    },
+    {
+      "slot": "0x451ec18",
+      "offset": "0x2f540",
+      "stub_index": 2858,
+      "api_name": "glUniformMatrix4fv"
+    },
+    {
+      "slot": "0x451ec24",
+      "offset": "0x2f0a0",
+      "stub_index": 2821,
+      "api_name": "glUniform4iv"
+    },
+    {
+      "slot": "0x451ec2c",
+      "offset": "0x2efa0",
+      "stub_index": 2813,
+      "api_name": "glUniform4fv"
+    },
+    {
+      "slot": "0x451ec54",
+      "offset": "0x2e860",
+      "stub_index": 2755,
+      "api_name": "glUniform1iv"
+    },
+    {
+      "slot": "0x451ec58",
+      "offset": "0x2e7a0",
+      "stub_index": 2749,
+      "api_name": "glUniform1i"
+    },
+    {
+      "slot": "0x451ec60",
+      "offset": "0x2e720",
+      "stub_index": 2745,
+      "api_name": "glUniform1f"
+    },
+    {
+      "slot": "0x451ec64",
+      "offset": "0x2c460",
+      "stub_index": 2467,
+      "api_name": "glStencilOpSeparate"
+    },
+    {
+      "slot": "0x451ec6c",
+      "offset": "0x2c3c0",
+      "stub_index": 2462,
+      "api_name": "glStencilFuncSeparate"
+    },
+    {
+      "slot": "0x451ec70",
+      "offset": "0x2c040",
+      "stub_index": 2434,
+      "api_name": "glShaderSource"
+    },
+    {
+      "slot": "0x451ec74",
+      "offset": "0x24ec0",
+      "stub_index": 1526,
+      "api_name": "glLinkProgram"
+    },
+    {
+      "slot": "0x451ec78",
+      "offset": "0x249a0",
+      "stub_index": 1485,
+      "api_name": "glIsShader"
+    },
+    {
+      "slot": "0x451ec7c",
+      "offset": "0x24800",
+      "stub_index": 1472,
+      "api_name": "glIsProgram"
+    },
+    {
+      "slot": "0x451ec80",
+      "offset": "0x235e0",
+      "stub_index": 1327,
+      "api_name": "glGetVertexAttribiv"
+    },
+    {
+      "slot": "0x451ec84",
+      "offset": "0x23580",
+      "stub_index": 1324,
+      "api_name": "glGetVertexAttribfv"
+    },
+    {
+      "slot": "0x451ec8c",
+      "offset": "0x234c0",
+      "stub_index": 1318,
+      "api_name": "glGetVertexAttribPointerv"
+    },
+    {
+      "slot": "0x451ec90",
+      "offset": "0x230a0",
+      "stub_index": 1285,
+      "api_name": "glGetUniformiv"
+    },
+    {
+      "slot": "0x451ec94",
+      "offset": "0x23020",
+      "stub_index": 1281,
+      "api_name": "glGetUniformfv"
+    },
+    {
+      "slot": "0x451ec98",
+      "offset": "0x22f80",
+      "stub_index": 1276,
+      "api_name": "glGetUniformLocation"
+    },
+    {
+      "slot": "0x451ec9c",
+      "offset": "0x22620",
+      "stub_index": 1201,
+      "api_name": "glGetShaderiv"
+    },
+    {
+      "slot": "0x451eca0",
+      "offset": "0x225e0",
+      "stub_index": 1199,
+      "api_name": "glGetShaderSource"
+    },
+    {
+      "slot": "0x451eca4",
+      "offset": "0x225a0",
+      "stub_index": 1197,
+      "api_name": "glGetShaderInfoLog"
+    },
+    {
+      "slot": "0x451eca8",
+      "offset": "0x22100",
+      "stub_index": 1160,
+      "api_name": "glGetProgramiv"
+    },
+    {
+      "slot": "0x451ecac",
+      "offset": "0x21de0",
+      "stub_index": 1135,
+      "api_name": "glGetProgramInfoLog"
+    },
+    {
+      "slot": "0x451ecb0",
+      "offset": "0x1fe00",
+      "stub_index": 880,
+      "api_name": "glGetAttribLocation"
+    },
+    {
+      "slot": "0x451ecb4",
+      "offset": "0x1fde0",
+      "stub_index": 879,
+      "api_name": "glGetAttachedShaders"
+    },
+    {
+      "slot": "0x451ecb8",
+      "offset": "0x1fca0",
+      "stub_index": 869,
+      "api_name": "glGetActiveUniform"
+    },
+    {
+      "slot": "0x451ecbc",
+      "offset": "0x1fc00",
+      "stub_index": 864,
+      "api_name": "glGetActiveAttrib"
+    },
+    {
+      "slot": "0x451ecc0",
+      "offset": "0x1e180",
+      "stub_index": 652,
+      "api_name": "glEnableVertexAttribArray"
+    },
+    {
+      "slot": "0x451ecc4",
+      "offset": "0x1d760",
+      "stub_index": 571,
+      "api_name": "glDrawBuffers"
+    },
+    {
+      "slot": "0x451ecc8",
+      "offset": "0x1d4c0",
+      "stub_index": 550,
+      "api_name": "glDisableVertexAttribArray"
+    },
+    {
+      "slot": "0x451ecd0",
+      "offset": "0x1cee0",
+      "stub_index": 503,
+      "api_name": "glDeleteShader"
+    },
+    {
+      "slot": "0x451ecd4",
+      "offset": "0x1cd20",
+      "stub_index": 489,
+      "api_name": "glDeleteProgram"
+    },
+    {
+      "slot": "0x451ecd8",
+      "offset": "0x1c6a0",
+      "stub_index": 437,
+      "api_name": "glCreateShader"
+    },
+    {
+      "slot": "0x451ecdc",
+      "offset": "0x1c5a0",
+      "stub_index": 429,
+      "api_name": "glCreateProgram"
+    },
+    {
+      "slot": "0x451ece0",
+      "offset": "0x1b860",
+      "stub_index": 323,
+      "api_name": "glCompileShader"
+    },
+    {
+      "slot": "0x451ece4",
+      "offset": "0x1a000",
+      "stub_index": 128,
+      "api_name": "glBlendEquationSeparate"
+    },
+    {
+      "slot": "0x451ece8",
+      "offset": "0x19620",
+      "stub_index": 49,
+      "api_name": "glBindAttribLocation"
+    },
+    {
+      "slot": "0x451ecec",
+      "offset": "0x193c0",
+      "stub_index": 30,
+      "api_name": "glAttachShader"
+    },
+    {
+      "slot": "0x451ecf0",
+      "offset": "0x2f6c0",
+      "stub_index": 2870,
+      "api_name": "glUnmapBuffer"
+    },
+    {
+      "slot": "0x451ed04",
+      "offset": "0x22300",
+      "stub_index": 1176,
+      "api_name": "glGetQueryObjectuiv"
+    },
+    {
+      "slot": "0x451ed08",
+      "offset": "0x22240",
+      "stub_index": 1170,
+      "api_name": "glGetQueryObjectiv"
+    },
+    {
+      "slot": "0x451ed0c",
+      "offset": "0x1ff80",
+      "stub_index": 892,
+      "api_name": "glGetBufferSubData"
+    },
+    {
+      "slot": "0x451ed10",
+      "offset": "0x1ff20",
+      "stub_index": 889,
+      "api_name": "glGetBufferPointerv"
+    },
+    {
+      "slot": "0x451ed14",
+      "offset": "0x1fec0",
+      "stub_index": 886,
+      "api_name": "glGetBufferParameteriv"
+    },
+    {
+      "slot": "0x451ed18",
+      "offset": "0x1f8c0",
+      "stub_index": 838,
+      "api_name": "glGenQueries"
+    },
+    {
+      "slot": "0x451ed1c",
+      "offset": "0x1f6a0",
+      "stub_index": 821,
+      "api_name": "glGenBuffers"
+    },
+    {
+      "slot": "0x451ed20",
+      "offset": "0x1e360",
+      "stub_index": 667,
+      "api_name": "glEndQuery"
+    },
+    {
+      "slot": "0x451ed24",
+      "offset": "0x1cdc0",
+      "stub_index": 494,
+      "api_name": "glDeleteQueries"
+    },
+    {
+      "slot": "0x451ed28",
+      "offset": "0x1cae0",
+      "stub_index": 471,
+      "api_name": "glDeleteBuffers"
+    },
+    {
+      "slot": "0x451ed2c",
+      "offset": "0x1a5a0",
+      "stub_index": 173,
+      "api_name": "glBufferSubData"
+    },
+    {
+      "slot": "0x451ed30",
+      "offset": "0x1a460",
+      "stub_index": 163,
+      "api_name": "glBufferData"
+    },
+    {
+      "slot": "0x451ed34",
+      "offset": "0x19660",
+      "stub_index": 51,
+      "api_name": "glBindBuffer"
+    },
+    {
+      "slot": "0x451ed38",
+      "offset": "0x194e0",
+      "stub_index": 39,
+      "api_name": "glBeginQuery"
+    },
+    {
+      "slot": "0x451edc8",
+      "offset": "0x28820",
+      "stub_index": 1985,
+      "api_name": "glPointParameterfv"
+    },
+    {
+      "slot": "0x451edcc",
+      "offset": "0x287a0",
+      "stub_index": 1981,
+      "api_name": "glPointParameterf"
+    },
+    {
+      "slot": "0x451edec",
+      "offset": "0x1a1c0",
+      "stub_index": 142,
+      "api_name": "glBlendFuncSeparate"
+    },
+    {
+      "slot": "0x451edf4",
+      "offset": "0x19f20",
+      "stub_index": 121,
+      "api_name": "glBlendColor"
+    },
+    {
+      "slot": "0x451ee8c",
+      "offset": "0x20260",
+      "stub_index": 915,
+      "api_name": "glGetCompressedTexImage"
+    },
+    {
+      "slot": "0x451ee90",
+      "offset": "0x1bb00",
+      "stub_index": 344,
+      "api_name": "glCompressedTexSubImage3D"
+    },
+    {
+      "slot": "0x451ee94",
+      "offset": "0x1bac0",
+      "stub_index": 342,
+      "api_name": "glCompressedTexSubImage2D"
+    },
+    {
+      "slot": "0x451ee9c",
+      "offset": "0x1ba00",
+      "stub_index": 336,
+      "api_name": "glCompressedTexImage3D"
+    },
+    {
+      "slot": "0x451eea0",
+      "offset": "0x1b9c0",
+      "stub_index": 334,
+      "api_name": "glCompressedTexImage2D"
+    },
+    {
+      "slot": "0x451eeac",
+      "offset": "0x190e0",
+      "stub_index": 7,
+      "api_name": "glActiveTexture"
+    },
+    {
+      "slot": "0x451eeb0",
+      "offset": "0x2dd20",
+      "stub_index": 2665,
+      "api_name": "glTexSubImage3D"
+    },
+    {
+      "slot": "0x451eeb4",
+      "offset": "0x2d760",
+      "stub_index": 2619,
+      "api_name": "glTexImage3D"
+    },
+    {
+      "slot": "0x451eeb8",
+      "offset": "0x1dbe0",
+      "stub_index": 607,
+      "api_name": "glDrawRangeElements"
+    },
+    {
+      "slot": "0x451eec0",
+      "offset": "0x1a8e0",
+      "stub_index": 199,
+      "api_name": "glClearDepth"
+    },
+    {
+      "slot": "0x451eec4",
+      "offset": "0x28a60",
+      "stub_index": 2003,
+      "api_name": "glPolygonMode"
+    },
+    {
+      "slot": "0x451eec8",
+      "offset": "0x229c0",
+      "stub_index": 1230,
+      "api_name": "glGetTexLevelParameteriv"
+    },
+    {
+      "slot": "0x451eecc",
+      "offset": "0x22940",
+      "stub_index": 1226,
+      "api_name": "glGetTexImage"
+    },
+    {
+      "slot": "0x451eed0",
+      "offset": "0x1d740",
+      "stub_index": 570,
+      "api_name": "glDrawBuffer"
+    },
+    {
+      "slot": "0x451eed4",
+      "offset": "0x2ab40",
+      "stub_index": 2266,
+      "api_name": "glReadBuffer"
+    }
+  ],
+  "libudev_symbols": [
+    "udev_monitor_unref",
+    "udev_unref",
+    "udev_new",
+    "udev_monitor_new_from_netlink",
+    "udev_monitor_filter_add_match_subsystem_devtype",
+    "udev_monitor_enable_receiving",
+    "udev_device_get_action",
+    "udev_device_get_devnode",
+    "udev_device_get_subsystem",
+    "udev_device_get_property_value",
+    "udev_device_new_from_syspath",
+    "udev_device_unref",
+    "udev_enumerate_add_match_subsystem",
+    "udev_enumerate_get_list_entry",
+    "udev_enumerate_new",
+    "udev_enumerate_scan_devices",
+    "udev_enumerate_unref",
+    "udev_list_entry_get_name",
+    "udev_list_entry_get_next",
+    "udev_monitor_get_fd",
+    "udev_monitor_receive_device"
+  ],
+  "game_function": {
+    "slot": "0x4410A00",
+    "target": "0x4156420",
+    "seed_name": "FUN_04156420",
+    "already_in_openrow2_seeds": true
+  },
+  "conclusion": "All 150 GLdispatch pointers resolve to named OpenGL API dispatch stubs; the other external calls are libudev functions. These are external library calls, not missing Saints Row 2 control flow.",
+  "openrow2_changes": "none",
+  "scratch_reports": [
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-libgldispatch-api-map.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-all-call-slots-classification.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-all-call-slots-runtime-symbols.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/libgldispatch-functions.txt"
+  ]
+}
