@@ -1,0 +1,33 @@
+{
+  "wave": 266,
+  "date": "2026-12-27",
+  "target": {
+    "path": "/mnt/Games/SteamLibrary/steamapps/common/Saints Row 2/saintsrow2.i386",
+    "sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b"
+  },
+  "jump_slot_resolution": {
+    "slot": "0x44082DC",
+    "runtime_value": "0xF7FD8180",
+    "library": "/usr/lib/i386-linux-gnu/ld-linux.so.2",
+    "library_base": "0xF7FC5000",
+    "library_offset": "0x13180",
+    "function": "_dl_runtime_resolve",
+    "evidence": "The instruction sequence matches glibc sysdeps/i386/dl-trampoline.S: push eax/ecx/edx, load fixup args, call _dl_fixup at 0x10FC0, restore registers, ret $12."
+  },
+  "ghidra_seed_verification": {
+    "ghidra_functions": 9221,
+    "seed_unique_entries": 9221,
+    "address_differences": 0,
+    "canonical_csv_synced_to_ghidra_project": true,
+    "remaining_name_mismatches": 180
+  },
+  "conclusion": "All unique absolute indirect call and jump slots are now classified. The remaining zword warnings also include register-indirect instructions that have not been dynamically traced.",
+  "openrow2_changes": "none",
+  "scratch_reports": [
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-jump-slot-44082dc-resolution.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-ldlinux-jump-target-map.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/ldlinux-decompile-20fc0.txt",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/dl-trampoline.S",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-ghidra-seed-comparison-after-canonical-reseed.json"
+  ]
+}
