@@ -1,0 +1,95 @@
+{
+  "wave": 263,
+  "date": "2026-12-27",
+  "target": {
+    "path": "/mnt/Games/SteamLibrary/steamapps/common/Saints Row 2/saintsrow2.i386",
+    "sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+    "format": "ELF32 i386",
+    "zword_version": "0.2.6"
+  },
+  "authority": "OpenRow2 seeds and tools/llm_work.py check remain authoritative; no seeds or names were changed.",
+  "known_start_import": {
+    "unique_seed_starts": 9221,
+    "address_only_defined": 8691,
+    "refused_non_executable": 530,
+    "ghidra_function_count": 9221,
+    "ghidra_addresses_outside_seeds": 0
+  },
+  "sweep_before_jump_tables": {
+    "candidate_count": 8691,
+    "decoded_instructions": 721284,
+    "decoded_bytes": 2646285,
+    "unexplored_bytes": 1580324,
+    "discovery_warnings": [
+      "control flow has unresolved successors",
+      "indirect calls have unresolved targets"
+    ]
+  },
+  "indirect_instruction_search": {
+    "call_reg": 397,
+    "call_mem": 3425,
+    "jmp_reg": 53,
+    "jmp_mem": 716,
+    "jmp_mem_absolute_import_slots_resolved": 529,
+    "call_mem_absolute_slots_not_in_import_table": 1758,
+    "call_mem_register_or_offset": 1667
+  },
+  "jump_table_resolution": {
+    "indexed_jump_jobs": 186,
+    "jobs_with_function_extent": 185,
+    "tables_read": 185,
+    "candidate_rows_validated": 4902,
+    "initial_false_negative_recheck": {
+      "unique_addresses": 440,
+      "valid_after_low_concurrency_recheck": 440
+    },
+    "unique_valid_case_targets": 1806,
+    "define_function": {
+      "status": "applied",
+      "defined": 1806,
+      "refused": 0,
+      "conflicts": 47
+    },
+    "sweep_after": {
+      "candidate_count": 10504,
+      "decoded_instructions": 756947,
+      "decoded_bytes": 2780763,
+      "unexplored_bytes": 1445846,
+      "unexplored_range_count": 19959,
+      "discovery_warnings": [
+        "control flow has unresolved successors",
+        "indirect calls have unresolved targets"
+      ]
+    }
+  },
+  "reverted_mixed_call_table": {
+    "table": "0x440807C",
+    "definitions_removed": 19,
+    "reason": "mixed pointer array caused instruction-overlap warnings",
+    "final_sweep": {
+      "candidate_count": 10503,
+      "decoded_instructions": 756946,
+      "decoded_bytes": 2780757,
+      "unexplored_bytes": 1445852,
+      "unexplored_range_count": 19958,
+      "discovery_warnings": [
+        "control flow has unresolved successors",
+        "indirect calls have unresolved targets"
+      ]
+    }
+  },
+  "remaining_blockers": [
+    "214 unique absolute call slots are in BSS and are runtime-initialized; Ghidra shows DAT_04411560/DAT_04411564/DAT_04411568 calls rather than static targets.",
+    "One file-backed absolute call slot, 0x4410A00, contains 0x4156420; that target was already defined.",
+    "Register/offset indirect calls and jumps require runtime object/vtable data flow; zword value-origin is not available for the tested i386 register.",
+    "The durable sweep still reports unresolved successors and indirect call targets."
+  ],
+  "openrow2_changes": "none",
+  "scratch_reports": [
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-zword-jump-candidates.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-zword-jump-validation.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-zword-jump-invalid-recheck.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-zword-jump-tables-combined-resolution.json",
+    "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-zword-call-table-440807c-reverted.json"
+  ]
+}
