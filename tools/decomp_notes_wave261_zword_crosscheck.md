@@ -53,3 +53,12 @@ Functions with seed evidence but no zword reference match:
 No names changed. No entries in `tools/names_batch*.tsv` were edited. The assert queue remains empty and the board remains **5,197 / 9,221**. This wave completes the independent cross-check for the full recovered named-member set.
 
 Artifact: `decomp/wave261_zword_crosscheck.json`.
+
+## Follow-up — recovered files, Ghidra misses, and naming gate
+
+- Verified all 776 manifest rows against the recovered tree: 132 unique source files, all present; zero missing files and zero missing member rows.
+- Ran Ghidra MCP `decompile` on all 13 zword misses. All 13 returned text, and every one contained its exact seed evidence. There were 20 exact evidence matches in total; the misses were zword partial-index limitations, not contradictions.
+- Ran `python3 tools/llm_work.py check agent/proposals/wave261_miss_naming.tsv`. All 13 proposals were rejected: four already had signature names, seven lacked one unshared assert signature, and two were ambiguous multi-signature bodies. No rows were accepted and no name batch was edited.
+- `python3 tools/llm_work.py queue` still returns `0 functions`. No names changed; the board remains **5,197 / 9,221**.
+
+Follow-up artifact: `decomp/wave261_zword_miss_followup.json`.
