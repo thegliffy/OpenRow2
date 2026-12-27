@@ -5,8 +5,7 @@
   "counts": {
     "immediate": 1,
     "vtable": 321,
-    "absolute": 40,
-    "block_unknown": 1,
+    "absolute": 41,
     "argument": 34,
     "call_return": 1,
     "stack": 12,
@@ -503,7 +502,7 @@
       "register": "eax",
       "ghidra_containing": "openGlDebugFunctions_040d0cc0",
       "function_entry": "0x40d0cc0",
-      "setup": "block_unknown",
+      "setup": "absolute",
       "writer_instruction": "jmp    40d163b <ftell@plt+0xc85ab>",
       "previous_instructions": [
         "mov    %edx,0x8(%esp)",
@@ -511,7 +510,7 @@
         "mov    %ecx,0x10(%esp)",
         "mov    %edx,0x4(%esp)"
       ],
-      "review": "CFG-sensitive; left unresolved"
+      "review": "CFG predecessor 0x40d163b loads global 0x451e0c0 into eax"
     },
     {
       "address": "0x40d147e",
@@ -6706,5 +6705,6 @@
         "add    %ebx,%eax"
       ]
     }
-  ]
+  ],
+  "cfg_resolution": "0x40d1438 resolved as absolute global 0x451e0c0 via predecessor 0x40d163b"
 }
