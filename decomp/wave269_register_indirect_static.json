@@ -1,0 +1,6710 @@
+{
+  "binary_sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+  "method": "linear disassembly with ret/jmp boundaries plus manual review of cross-boundary cases",
+  "total": 417,
+  "counts": {
+    "immediate": 1,
+    "vtable": 321,
+    "absolute": 40,
+    "block_unknown": 1,
+    "argument": 34,
+    "call_return": 1,
+    "stack": 12,
+    "other": 4,
+    "indexed": 2,
+    "address": 1
+  },
+  "rows": [
+    {
+      "address": "0x400a807",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0400a7e7",
+      "function_entry": "0x400a7e7",
+      "setup": "immediate",
+      "writer_instruction": "mov    $0x0,%eax",
+      "previous_instructions": [
+        "test   %eax,%eax",
+        "je     400a80c <ftell@plt+0x177c>",
+        "sub    $0xc,%esp",
+        "push   $0x4408084"
+      ]
+    },
+    {
+      "address": "0x400ed83",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "FUN_0400ecd0",
+      "function_entry": "0x400ecd0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x28(%edx),%ecx",
+      "previous_instructions": [
+        "mov    (%edx,%edi,1),%eax",
+        "mov    0x8(%ebp),%esi",
+        "mov    %eax,0x4(%esp)",
+        "mov    %esi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4021733",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "DetermineMaxSamplesForFormat",
+      "function_entry": "0x4021050",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451c810,%eax",
+      "previous_instructions": [
+        "lea    -0x20(%ebp),%edx",
+        "movl   $0x0,-0x20(%ebp)",
+        "mov    %edx,0x4(%esp)",
+        "movl   $0x8187,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4024a53",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "eON_Window_HandleSDLEvent",
+      "function_entry": "0x4024790",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%edx),%ecx",
+      "previous_instructions": [
+        "mov    %eax,(%esp)",
+        "lea    0x1(%edx),%edi",
+        "mov    %edx,0x4(%esp)",
+        "mov    %edi,0x4408c5c"
+      ]
+    },
+    {
+      "address": "0x4024b5e",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "eON_Window_HandleSDLEvent",
+      "function_entry": "0x4024790",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%ecx",
+      "previous_instructions": [
+        "mov    0x4408c5c,%edx",
+        "lea    0x1(%edx),%esi",
+        "mov    %edx,0x4(%esp)",
+        "mov    %esi,0x4408c5c"
+      ]
+    },
+    {
+      "address": "0x4024c33",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "eON_Window_HandleSDLEvent",
+      "function_entry": "0x4024790",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%edx),%ecx",
+      "previous_instructions": [
+        "mov    %eax,(%esp)",
+        "lea    0x1(%edx),%edi",
+        "mov    %edx,0x4(%esp)",
+        "mov    %edi,0x4408c5c"
+      ]
+    },
+    {
+      "address": "0x4024d3a",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "eON_Window_HandleSDLEvent",
+      "function_entry": "0x4024790",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%edx),%ecx",
+      "previous_instructions": [
+        "mov    %edx,0x4(%esp)",
+        "mov    %esi,0x4408c5c",
+        "cvttss2si %xmm0,%esi",
+        "mov    %esi,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40250b4",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "eON_Window_HandleSDLEvent",
+      "function_entry": "0x4024790",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%ebx",
+      "previous_instructions": [
+        "call   *0x8c(%eax)",
+        "mov    %esi,(%esp)",
+        "movzbl %al,%eax",
+        "mov    %eax,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x402d1d6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0402d1c0",
+      "function_entry": "0x402d1c0",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x44116b4,%eax",
+      "previous_instructions": [
+        "mov    0x44116b4,%eax",
+        "test   %eax,%eax",
+        "je     402d1df <ftell@plt+0x2414f>",
+        "movb   $0x1,0x44116a8"
+      ]
+    },
+    {
+      "address": "0x4076035",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "Direct3DDevice9Imp::ColorFill",
+      "function_entry": "0x4075ca0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xb4(%eax),%edx",
+      "previous_instructions": [
+        "00",
+        "mov    %eax,0x10(%esp)",
+        "mov    0x10(%ebp),%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x407674a",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "Direct3DDevice9Imp::StretchRect",
+      "function_entry": "0x40764b0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x40(%eax),%ecx",
+      "previous_instructions": [
+        "lea    -0x48(%ebp),%eax",
+        "mov    %eax,0x8(%esp)",
+        "lea    -0x38(%ebp),%eax",
+        "mov    %eax,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x40acc0d",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "direct3dsurface9imp_040ac920",
+      "function_entry": "0x40ac920",
+      "setup": "vtable",
+      "writer_instruction": "jmp    40ac9b0 <ftell@plt+0xa3920>",
+      "previous_instructions": [
+        "mov    0xc4(%esi),%eax",
+        "mov    %edx,(%esp)",
+        "sub    $0x8515,%eax",
+        "mov    %eax,0x4(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40b67f8",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "RetainVolumeData",
+      "function_entry": "0x40b6610",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x54(%ecx),%ecx",
+      "previous_instructions": [
+        "cmove  %ebx,%eax",
+        "mov    0x54(%ecx),%ecx",
+        "mov    %eax,0x4(%esp)",
+        "mov    %edx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40cc92c",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_VertexArrays",
+      "function_entry": "0x40cc800",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4303e50,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40cc975",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_VertexArrays",
+      "function_entry": "0x40cc800",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    $0x42ec3ff,%ecx",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40cca31",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_VertexArrays",
+      "function_entry": "0x40cc800",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    $0x42ec3ff,%ecx",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40ccb55",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "OpenGL_LogState_VertexArrays",
+      "function_entry": "0x40cc800",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451eb0c,%eax",
+      "previous_instructions": [
+        "movl   $0x8626,0x4(%esp)",
+        "00",
+        "mov    %edx,0x8(%esp)",
+        "mov    %esi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40cd7db",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Renderbuffer",
+      "function_entry": "0x40cd710",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "movl   $0x430426c,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40cda3f",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Renderbuffer",
+      "function_entry": "0x40cd710",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "movl   $0x43022c6,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40ce799",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_FramebufferAttachment",
+      "function_entry": "0x40cde70",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%ecx",
+      "previous_instructions": [
+        "mov    %edx,0x8(%esp)",
+        "movl   $0x430230d,0x4(%esp)",
+        "04",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40cffe5",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Buffer",
+      "function_entry": "0x40cff20",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43023c2,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0039",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Buffer",
+      "function_entry": "0x40cff20",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43023d8,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d05de",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_RenderTargets",
+      "function_entry": "0x40d0580",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %esi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0996",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "OpenGL_LogState_BufferMask",
+      "function_entry": "0x40d0890",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451eb2c,%eax",
+      "previous_instructions": [
+        "mov    -0x30(%ebp),%edi",
+        "mov    %edi,0x8(%esp)",
+        "mov    %ebx,0x4(%esp)",
+        "movl   $0xc23,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0a87",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_BufferMask",
+      "function_entry": "0x40d0890",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %esi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0c56",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "OpenGL_LogState_BufferMask",
+      "function_entry": "0x40d0890",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451d888,%eax",
+      "previous_instructions": [
+        "mov    -0x30(%ebp),%edi",
+        "mov    %edi,0x8(%esp)",
+        "mov    %ebx,0x4(%esp)",
+        "movl   $0xc23,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0d3a",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "test   %edi,%edi",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0d86",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    $0x42ec3ff,%ecx",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0dd2",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "test   %edi,%edi",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d0f1c",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    $0x430252c,%ecx",
+        "mov    %ebx,(%esp)",
+        "cmovne %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d1438",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "block_unknown",
+      "writer_instruction": "jmp    40d163b <ftell@plt+0xc85ab>",
+      "previous_instructions": [
+        "mov    %edx,0x8(%esp)",
+        "mov    -0xa0(%ebp),%edx",
+        "mov    %ecx,0x10(%esp)",
+        "mov    %edx,0x4(%esp)"
+      ],
+      "review": "CFG-sensitive; left unresolved"
+    },
+    {
+      "address": "0x40d147e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451e0bc,%eax",
+      "previous_instructions": [
+        "mov    %edi,0x8(%esp)",
+        "mov    %edx,-0x1c(%ebp)",
+        "movl   $0x1,0x4(%esp)",
+        "00"
+      ]
+    },
+    {
+      "address": "0x40d2569",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %edx,0xc(%esp)",
+        "mov    %ebx,(%esp)",
+        "cmove  %edi,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d2822",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "openGlDebugFunctions_040d0cc0",
+      "function_entry": "0x40d0cc0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "mov    (%eax),%eax",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%edx",
+        "mov    %edx,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d454d",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "openGlDebugFunctions_040d4420",
+      "function_entry": "0x40d4420",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    $0x42ec3ff,%ecx",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d4596",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "openGlDebugFunctions_040d4420",
+      "function_entry": "0x40d4420",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    $0x42ec3ff,%ecx",
+        "mov    %ebx,(%esp)",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d50eb",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edi",
+      "previous_instructions": [
+        "movl   $0x43027fb,0x4(%esp)",
+        "04",
+        "mov    %eax,0x8(%esp)",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5146",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4305130,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d51a1",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4305154,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d51fc",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4305178,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5254",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x430519c,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d52ac",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43051c0,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5463",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4302840,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d548b",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "movl   $0x43027fb,0x4(%esp)",
+        "04",
+        "mov    %eax,0x8(%esp)",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d54ec",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4305130,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d554d",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4305154,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d55ae",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4305178,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d560f",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x430519c,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5670",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "OpenGL_LogState_CompressedTexture",
+      "function_entry": "0x40d5040",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edi",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43051c0,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5aaf",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029ad,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5b17",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029c9,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5b87",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029e5,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5bf7",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029fd,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5c67",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4302a15,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d5e3d",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43052fc,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d6369",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundTexture",
+      "function_entry": "0x40d59d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4302ab0,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d664f",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029ad,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d66bf",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029c9,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d672e",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029e5,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d679d",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43029fd,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d680c",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4302a15,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d6969",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43054e4,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d69c6",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_BoundSampler",
+      "function_entry": "0x40d63e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43052fc,0x4(%esp)",
+        "04",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d89d1",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OGLC_DumpBuffer",
+      "function_entry": "0x40d8520",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "mov    -0x30(%ebp),%eax",
+        "mov    %eax,0x8(%esp)",
+        "mov    -0x564(%ebp),%eax",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40d9f8c",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da015",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43031c9,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da0a3",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "cmove  %ecx,%eax",
+        "movl   $0x43024d1,0x4(%esp)",
+        "04",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da0fb",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da19f",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x430323c,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da20f",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4306804,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da27f",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4306828,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da2c8",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4303252,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da4af",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da4f2",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da535",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da578",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da5bb",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da6b6",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da787",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "00",
+        "movl   $0x4303359,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da7c2",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "00",
+        "movl   $0x4303359,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da7fd",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "00",
+        "movl   $0x4303359,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da838",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "00",
+        "movl   $0x4303359,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da873",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "00",
+        "movl   $0x4303359,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da8ae",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edx),%edx",
+      "previous_instructions": [
+        "00",
+        "movl   $0x4303359,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da938",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40da9bf",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4303380,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40daa3f",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x4303397,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40daabf",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43033b0,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40dab3f",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43033c7,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40dabef",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "movl   $0x43033e0,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40dac3b",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "mov    %edi,(%esp)",
+        "movl   $0x43033fc,0x4(%esp)",
+        "04"
+      ]
+    },
+    {
+      "address": "0x40db1e4",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db2e4",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db330",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%ecx",
+      "previous_instructions": [
+        "mov    %eax,0x8(%esp)",
+        "mov    %edi,(%esp)",
+        "movl   $0x4303568,0x4(%esp)",
+        "04"
+      ]
+    },
+    {
+      "address": "0x40db3ee",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db4fd",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db5a6",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db682",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "cmove  %ecx,%eax",
+        "movl   $0x43036f7,0x4(%esp)",
+        "04",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db7d4",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db8b4",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db8f7",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db93a",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40db9ba",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "OpenGL_LogState_Polygons",
+      "function_entry": "0x40d9ee0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "04",
+        "cmove  %ecx,%eax",
+        "mov    %edi,(%esp)",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x40f4e74",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "DirectInputKeyboardDeviceImp::EnumObjects",
+      "function_entry": "0x40f4d30",
+      "setup": "argument",
+      "writer_instruction": "jmp    40f4e0e <ftell@plt+0xebd7e>",
+      "previous_instructions": [
+        "mov    -0x39c(%ebp),%eax",
+        "mov    %eax,0x4(%esp)",
+        "lea    -0x394(%ebp),%eax",
+        "mov    %eax,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f4f6d",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "DirectInputKeyboardDeviceImp::EnumObjects",
+      "function_entry": "0x40f4d30",
+      "setup": "argument",
+      "writer_instruction": "jmp    40f4f2a <ftell@plt+0xebe9a>",
+      "previous_instructions": [
+        "mov    -0x39c(%ebp),%eax",
+        "mov    %eax,0x4(%esp)",
+        "lea    -0x154(%ebp),%eax",
+        "mov    %eax,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f7074",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "mov    0xc(%ebp),%ebx",
+      "previous_instructions": [
+        "movw   $0x0,-0x156(%ebp)",
+        "00 00",
+        "mov    %esi,0x4(%esp)",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x40f713e",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "ret",
+      "previous_instructions": [
+        "movl   $0x0,-0x20(%ebp)",
+        "movw   $0x0,-0x1c(%ebp)",
+        "movw   $0x0,-0x1a(%ebp)",
+        "mov    %edi,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f71ac",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "ret",
+      "previous_instructions": [
+        "mov    0x42dbbc0,%eax",
+        "mov    %eax,-0x148(%ebp)",
+        "mov    0x42dbbc4,%eax",
+        "mov    %eax,-0x144(%ebp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f721a",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "ret",
+      "previous_instructions": [
+        "mov    0x42dbbb0,%eax",
+        "mov    %eax,-0x148(%ebp)",
+        "mov    0x42dbbb4,%eax",
+        "mov    %eax,-0x144(%ebp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f7282",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "ret",
+      "previous_instructions": [
+        "mov    0x42dbbf0,%eax",
+        "mov    %eax,-0x148(%ebp)",
+        "mov    0x42dbbf4,%eax",
+        "mov    %eax,-0x144(%ebp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f72ea",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "ret",
+      "previous_instructions": [
+        "mov    0x42dbbf0,%eax",
+        "mov    %eax,-0x148(%ebp)",
+        "mov    0x42dbbf4,%eax",
+        "mov    %eax,-0x144(%ebp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f7358",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "jmp    40f7081 <ftell@plt+0xedff1>",
+      "previous_instructions": [
+        "00 00 00",
+        "sub    $0x8,%esp",
+        "mov    %esi,0x4(%esp)",
+        "mov    %eax,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f73c5",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "jmp    40f7081 <ftell@plt+0xedff1>",
+      "previous_instructions": [
+        "00 00 00",
+        "sub    $0x8,%esp",
+        "mov    %esi,0x4(%esp)",
+        "mov    %eax,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f7432",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "jmp    40f7081 <ftell@plt+0xedff1>",
+      "previous_instructions": [
+        "00 00 00",
+        "sub    $0x8,%esp",
+        "mov    %esi,0x4(%esp)",
+        "mov    %eax,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x40f749f",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "DirectInputDeviceImp::EnumObjects",
+      "function_entry": "0x40f6f90",
+      "setup": "argument",
+      "writer_instruction": "jmp    40f7081 <ftell@plt+0xedff1>",
+      "previous_instructions": [
+        "00 00 00",
+        "sub    $0x8,%esp",
+        "mov    %esi,0x4(%esp)",
+        "mov    %eax,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x4100b85",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "DirectSoundEnumeratePrimaryDriver",
+      "function_entry": "0x4100b50",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%ecx),%eax",
+      "previous_instructions": [
+        "04",
+        "movl   $0x430ed91,0x4(%esp)",
+        "04",
+        "movl   $0x42db718,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4100be5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_DirectSoundEnumerateW",
+      "function_entry": "0x4100bb0",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%ecx),%eax",
+      "previous_instructions": [
+        "04",
+        "movl   $0x430edc8,0x4(%esp)",
+        "04",
+        "movl   $0x42db718,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4100d61",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "DirectSoundEnumerateCaptureDriver",
+      "function_entry": "0x4100d30",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%ecx),%eax",
+      "previous_instructions": [
+        "movl   $0x430edac,0x4(%esp)",
+        "04",
+        "movl   $0x42daa28,(%esp)",
+        "mov    %edx,0xc(%esp)"
+      ]
+    },
+    {
+      "address": "0x4100db1",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_DirectSoundCaptureEnumerateW",
+      "function_entry": "0x4100d80",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%ecx),%eax",
+      "previous_instructions": [
+        "movl   $0x430ee00,0x4(%esp)",
+        "04",
+        "movl   $0x42daa28,(%esp)",
+        "mov    %edx,0xc(%esp)"
+      ]
+    },
+    {
+      "address": "0x4102047",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "xaudio2_full_DllGetClassObject",
+      "function_entry": "0x4101ed0",
+      "setup": "call_return",
+      "writer_instruction": "ret    $0xc",
+      "previous_instructions": [
+        "mov    %edx,0x8(%esp)",
+        "movl   $0x42dbc18,0x4(%esp)",
+        "04",
+        "mov    %edi,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x411ad88",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "UnDecorateSymbolName",
+      "function_entry": "0x411ad30",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4512a74,%eax",
+      "previous_instructions": [
+        "04",
+        "mov    %edx,0x8(%esp)",
+        "mov    %edi,0x4(%esp)",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x411e61a",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "eON_CancelDC",
+      "function_entry": "0x411e5f0",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4512a80,%ecx",
+      "previous_instructions": [
+        "mov    0x4512a80,%ecx",
+        "test   %ecx,%ecx",
+        "je     411e621 <ftell@plt+0x115591>",
+        "mov    %edx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x414295e",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "eON_EnumSystemLocalesA",
+      "function_entry": "0x41428e0",
+      "setup": "argument",
+      "writer_instruction": "jmp    4142911 <ftell@plt+0x139881>",
+      "previous_instructions": [
+        "04",
+        "mov    %esi,(%esp)",
+        "call   4007a80 <sprintf@plt>",
+        "mov    %esi,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x41444ab",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "FUN_04144490",
+      "function_entry": "0x4144490",
+      "setup": "stack",
+      "writer_instruction": "mov    0xc(%esp),%ecx",
+      "previous_instructions": [
+        "sub    $0xc,%eax",
+        "mov    %eax,%esp",
+        "push   %edx",
+        "xor    %ebp,%ebp"
+      ]
+    },
+    {
+      "address": "0x414457c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04144520",
+      "function_entry": "0x4144520",
+      "setup": "other",
+      "writer_instruction": "add    0xc(%ebp),%eax",
+      "previous_instructions": [
+        "mov    %eax,(%edi)",
+        "mov    %esi,-0x288(%ebp)",
+        "mov    0x4(%ebp),%eax",
+        "add    0xc(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41445d1",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "FUN_041445aa",
+      "function_entry": "0x41445aa",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%ecx",
+      "previous_instructions": [
+        "push   0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)",
+        "mov    0x18(%ebp),%ecx"
+      ]
+    },
+    {
+      "address": "0x4145342",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "eON_UnhandledExceptionFilter",
+      "function_entry": "0x4145320",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4516c20,%edx",
+      "previous_instructions": [
+        "mov    (%ecx),%ecx",
+        "test   %edx,%edx",
+        "je     4145347 <ftell@plt+0x13c2b7>",
+        "mov    %ecx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x415014e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "InitializeTLS",
+      "function_entry": "0x414ffe0",
+      "setup": "indexed",
+      "writer_instruction": "jmp    4150159 <ftell@plt+0x1470c9>",
+      "previous_instructions": [
+        "add    $0x4,%esi",
+        "movl   $0x1,0x4(%esp)",
+        "00",
+        "mov    %ebx,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x4150445",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "FUN_04150330",
+      "function_entry": "0x4150330",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%edi),%edx",
+      "previous_instructions": [
+        "00",
+        "mov    -0x1c(%ebp),%ecx",
+        "mov    %eax,0x4(%esp)",
+        "mov    %ecx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x41517d1",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "AddTLSSlot",
+      "function_entry": "0x4150e20",
+      "setup": "indexed",
+      "writer_instruction": "jmp    41517df <ftell@plt+0x14874f>",
+      "previous_instructions": [
+        "00",
+        "movl   $0x1,0x4(%esp)",
+        "00",
+        "mov    %ecx,(%esp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x4151802",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "AddTLSSlot",
+      "function_entry": "0x4150e20",
+      "setup": "stack",
+      "writer_instruction": "mov    -0xa10(%ebp),%eax",
+      "previous_instructions": [
+        "00",
+        "movl   $0x1,0x4(%esp)",
+        "00",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x415584e",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "FUN_04155830",
+      "function_entry": "0x4155830",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xb4(%eax),%edx",
+      "previous_instructions": [
+        "movl   $0x0,0xb4(%eax)",
+        "00 00 00",
+        "mov    (%eax),%eax",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x415a5ff",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_Int_Thread_ExitCleanup",
+      "function_entry": "0x415a5d0",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451bd24,%eax",
+      "previous_instructions": [
+        "mov    0x130(%eax),%ebx",
+        "mov    0x451bd24,%eax",
+        "test   %eax,%eax",
+        "je     415a601 <ftell@plt+0x151571>"
+      ]
+    },
+    {
+      "address": "0x41701b5",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "EnumDisplayMonitors",
+      "function_entry": "0x41700e0",
+      "setup": "address",
+      "writer_instruction": "lea    0x0(%edi,%eiz,1),%edi",
+      "previous_instructions": [
+        "mov    -0x30(%ebp),%eax",
+        "mov    %esi,0x8(%esp)",
+        "mov    %edx,0xc(%esp)",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x41737cd",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "eON_PeekMessageA",
+      "function_entry": "0x4173030",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%edx",
+      "previous_instructions": [
+        "and    $0x3,%eax",
+        "mov    %esi,0x4(%esp)",
+        "mov    %ecx,0x8(%esp)",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x418101f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_SendMessageW",
+      "function_entry": "0x4180f00",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x24(%ebx),%eax",
+      "previous_instructions": [
+        "mov    -0x30(%ebp),%edx",
+        "mov    %edx,0x8(%esp)",
+        "mov    -0x2c(%ebp),%edx",
+        "mov    %edx,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x41827ca",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_CallWindowProcA",
+      "function_entry": "0x4182790",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%ecx),%eax",
+      "previous_instructions": [
+        "mov    %esi,0x8(%esp)",
+        "test   %eax,%eax",
+        "mov    %ecx,0xc(%esp)",
+        "je     41827e8 <ftell@plt+0x179758>"
+      ]
+    },
+    {
+      "address": "0x418283a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_CallWindowProcW",
+      "function_entry": "0x4182800",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%ecx),%eax",
+      "previous_instructions": [
+        "mov    %esi,0x8(%esp)",
+        "test   %eax,%eax",
+        "mov    %ecx,0xc(%esp)",
+        "je     4182858 <ftell@plt+0x1797c8>"
+      ]
+    },
+    {
+      "address": "0x4183283",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "eON_DispatchMessageA",
+      "function_entry": "0x4183220",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x24(%eax),%edx",
+      "previous_instructions": [
+        "mov    %ecx,0x8(%esp)",
+        "mov    0x4(%ebx),%ecx",
+        "mov    %eax,(%esp)",
+        "mov    %ecx,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x41832c4",
+      "pattern": "call reg",
+      "text": "call esi",
+      "register": "esi",
+      "ghidra_containing": "eON_DispatchMessageA",
+      "function_entry": "0x4183220",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%ebx),%esi",
+      "previous_instructions": [
+        "00",
+        "mov    %eax,0x8(%esp)",
+        "mov    (%ebx),%eax",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4183404",
+      "pattern": "call reg",
+      "text": "call esi",
+      "register": "esi",
+      "ghidra_containing": "eON_DispatchMessageW",
+      "function_entry": "0x4183360",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%ebx),%esi",
+      "previous_instructions": [
+        "00",
+        "mov    %eax,0x8(%esp)",
+        "mov    (%ebx),%eax",
+        "mov    %eax,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4184788",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_IsChild",
+      "function_entry": "0x4184700",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x64(%eax),%eax",
+      "previous_instructions": [
+        "lea    0x0(%esi,%eiz,1),%esi",
+        "mov    (%ebx),%eax",
+        "mov    0x64(%eax),%eax",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4185020",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_GetWindow",
+      "function_entry": "0x4184f90",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x64(%eax),%eax",
+      "previous_instructions": [
+        "je     4184fe8 <ftell@plt+0x17bf58>",
+        "mov    (%ebx),%eax",
+        "mov    0x64(%eax),%eax",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x41850a8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_GetWindow",
+      "function_entry": "0x4184f90",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x64(%eax),%eax",
+      "previous_instructions": [
+        "ret    $0x8",
+        "mov    (%ebx),%eax",
+        "mov    0x64(%eax),%eax",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x4185d40",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_CreateWindowExA",
+      "function_entry": "0x4185b70",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x24(%edx),%eax",
+      "previous_instructions": [
+        "mov    -0x4c(%ebp),%ecx",
+        "mov    %ecx,-0x20(%ebp)",
+        "mov    -0x5c(%ebp),%ecx",
+        "mov    %ecx,-0x1c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x418792b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "eON_WindowFromPoint",
+      "function_entry": "0x4187820",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xb4(%eax),%eax",
+      "previous_instructions": [
+        "mov    %edx,0x4(%esp)",
+        "mov    -0x48(%ebp),%edx",
+        "mov    %ebx,(%esp)",
+        "mov    %edx,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x41a2d88",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041a2d70",
+      "function_entry": "0x41a2d70",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x451c8b4,%eax",
+      "previous_instructions": [
+        "mov    0x451c8b4,%eax",
+        "mov    0x8(%ebp),%ebx",
+        "test   %eax,%eax",
+        "je     41a2e18 <ftell@plt+0x199d88>"
+      ]
+    },
+    {
+      "address": "0x41c154f",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "TiXmlElement::Accept",
+      "function_entry": "0x41c1520",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%edx",
+      "previous_instructions": [
+        "cmp    %ecx,%eax",
+        "mov    $0x0,%ecx",
+        "cmove  %ecx,%eax",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x41c1591",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlElement::Accept",
+      "function_entry": "0x41c1520",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %edi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x41cc6b2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cc694",
+      "function_entry": "0x41cc694",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x45210e0(,%eax,4),%eax",
+      "previous_instructions": [
+        "test   %eax,%eax",
+        "je     41cc6c2 <ftell@plt+0x1c3632>",
+        "mov    0x8(%ebp),%eax",
+        "mov    0x45210e0(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41cc750",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cc700",
+      "function_entry": "0x41cc700",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521080(,%eax,4),%eax",
+      "previous_instructions": [
+        "test   %eax,%eax",
+        "je     41cc760 <ftell@plt+0x1c36d0>",
+        "mov    -0xc(%ebp),%eax",
+        "mov    0x4521080(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41cc94e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cc920",
+      "function_entry": "0x41cc920",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x452110c,%eax",
+      "previous_instructions": [
+        "mov    0x4521108,%edx",
+        "sub    $0x8,%esp",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cc9ac",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cc96c",
+      "function_entry": "0x41cc96c",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521114,%eax",
+      "previous_instructions": [
+        "mov    0x4521108,%edx",
+        "sub    $0x8,%esp",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cc9ed",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cc96c",
+      "function_entry": "0x41cc96c",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521110,%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cca31",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cca07",
+      "function_entry": "0x41cca07",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521114,%eax",
+      "previous_instructions": [
+        "mov    0x4521108,%edx",
+        "sub    $0x8,%esp",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ccea0",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cce82",
+      "function_entry": "0x41cce82",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl -0xc(%ebp),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cceba",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ccea7",
+      "function_entry": "0x41ccea7",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%eax),%eax",
+        "mov    0xc(%ebp),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ccf54",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ccec1",
+      "function_entry": "0x41ccec1",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x20(%eax),%eax",
+      "previous_instructions": [
+        "push   0x14(%ebp)",
+        "push   -0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41ccfeb",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ccfa7",
+      "function_entry": "0x41ccfa7",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x24(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   %ecx",
+        "push   -0x20(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cd0c1",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "udata_swapDataHeader",
+      "function_entry": "0x41cd003",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl (%edx),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cd0de",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "udata_swapDataHeader",
+      "function_entry": "0x41cd003",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl 0x4(%edx),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cd1a9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "udata_swapDataHeader",
+      "function_entry": "0x41cd003",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x2",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41cd1cd",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "udata_swapDataHeader",
+      "function_entry": "0x41cd003",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x4",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41cd235",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "udata_swapDataHeader",
+      "function_entry": "0x41cd003",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x20(%eax),%eax",
+      "previous_instructions": [
+        "push   %edx",
+        "push   0x10(%ebp)",
+        "push   -0x10(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41cd583",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cd562",
+      "function_entry": "0x41cd562",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521120,%eax",
+      "previous_instructions": [
+        "mov    0x452112c,%edx",
+        "sub    $0x8,%esp",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cd609",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cd58a",
+      "function_entry": "0x41cd58a",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521124,%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   -0x10(%ebp)",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cd5b7",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cd58a",
+      "function_entry": "0x41cd58a",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%ebp),%eax",
+        "shl    $0x2,%eax",
+        "add    $0x436529c,%eax",
+        "mov    (%eax),%eax"
+      ]
+    },
+    {
+      "address": "0x41cd663",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cd621",
+      "function_entry": "0x41cd621",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4521128,%eax",
+      "previous_instructions": [
+        "push   -0x1c(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ce331",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ce239",
+      "function_entry": "0x41ce239",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x38(%eax),%eax",
+      "previous_instructions": [
+        "lea    -0x5c(%ebp),%edx",
+        "push   %edx",
+        "push   $0x0",
+        "push   -0x6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41ce4ff",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ce239",
+      "function_entry": "0x41ce239",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x38(%eax),%eax",
+      "previous_instructions": [
+        "push   -0x78(%ebp)",
+        "push   -0x74(%ebp)",
+        "push   -0x54(%ebp)",
+        "push   -0x6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41ce5b6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ce239",
+      "function_entry": "0x41ce239",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "push   $0x0",
+        "lea    -0x44(%ebp),%ecx",
+        "push   %ecx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ce5e1",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ce239",
+      "function_entry": "0x41ce239",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "push   $0x0",
+        "lea    -0x28(%ebp),%ecx",
+        "push   %ecx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ce701",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ce5fc",
+      "function_entry": "0x41ce5fc",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "push   $0x0",
+        "lea    -0x28(%ebp),%ecx",
+        "push   %ecx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ce728",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ce5fc",
+      "function_entry": "0x41ce5fc",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x18(%eax),%eax",
+        "mov    0x10(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0x3c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41cec9c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ceb81",
+      "function_entry": "0x41ceb81",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "push   $0x0",
+        "lea    -0x28(%ebp),%ecx",
+        "push   %ecx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ced4f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ceb81",
+      "function_entry": "0x41ceb81",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x14(%eax),%eax",
+        "sub    $0x8,%esp",
+        "push   0xc(%ebp)",
+        "push   -0x3c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41cee0b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cedd3",
+      "function_entry": "0x41cedd3",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x30(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x18(%eax),%eax",
+        "mov    0x30(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41cf523",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cf023",
+      "function_entry": "0x41cf023",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "push   -0x58(%ebp)",
+        "push   %ebx",
+        "push   -0x7c(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41cfcef",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cf820",
+      "function_entry": "0x41cf820",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "push   -0x4c(%ebp)",
+        "push   %ebx",
+        "push   -0x6c(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d070a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d04de",
+      "function_entry": "0x41d04de",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x28(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x58(%ebp)",
+        "lea    -0x28(%ebp),%edx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d1066",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d09e0",
+      "function_entry": "0x41d09e0",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x850(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "lea    -0x828(%ebp),%eax",
+        "push   %eax",
+        "mov    -0x850(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41d1932",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d18f3",
+      "function_entry": "0x41d18f3",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x2c(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d2589",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d2556",
+      "function_entry": "0x41d2556",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x18(%eax),%eax",
+        "mov    0x8(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d3da8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x64(%ebp),%edx",
+        "mov    (%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d3dda",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x64(%ebp),%edx",
+        "mov    (%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d3e77",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x4",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d3ea4",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x4",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d3ee4",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x20(%eax),%ebx",
+      "previous_instructions": [
+        "push   %esi",
+        "push   %edx",
+        "push   %eax",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d3fed",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x20(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d4089",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x4(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d40a4",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x8(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d40bf",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0xc(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d40da",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x10(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d40f5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x14(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d4110",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x18(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d412b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x5c(%ebp),%edx",
+        "mov    0x1c(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d4374",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   %ebx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d43cb",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x20(%eax),%ebx",
+      "previous_instructions": [
+        "push   -0x4c(%ebp)",
+        "push   %eax",
+        "push   -0x50(%ebp)",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d441c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4468",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d44b1",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d450a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d456d",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d45b9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4633",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d466c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d46bc",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %edx",
+        "push   %ecx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4747",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d47b8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4829",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4881",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d48f2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4963",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d49d8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4a1c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   -0x68(%ebp)",
+        "push   %edx",
+        "push   -0x6c(%ebp)",
+        "push   -0x9c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d4196",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swap",
+      "function_entry": "0x41d3c09",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4365b10(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzbl -0x91(%ebp),%eax",
+        "cmp    $0xe,%eax",
+        "ja     41d4198 <ftell@plt+0x1cb108>",
+        "mov    0x4365b10(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41d6116",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d60a3",
+      "function_entry": "0x41d60a3",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %edx",
+        "lea    -0x48(%ebp),%edx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d6149",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d60a3",
+      "function_entry": "0x41d60a3",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %edx",
+        "lea    -0x84(%ebp),%edx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d636e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0xc50(%ebp),%edx",
+        "mov    (%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d63f9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "add    %ecx,%edx",
+        "mov    (%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d655b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   -0xc40(%ebp)",
+        "push   %edx",
+        "push   -0xc4c(%ebp)",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d65af",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x20(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d665a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d67e0",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl (%edx),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d68e8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x2",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d692c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x2",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d69c2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x2",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d6a63",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x2",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d6b53",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d6ba9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "ucnv_swapAliases",
+      "function_entry": "0x41d6171",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   -0xc6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41d806b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d804f",
+      "function_entry": "0x41d804f",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xff",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41d8722",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d8709",
+      "function_entry": "0x41d8709",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x7f",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e3f56",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e3bcb",
+      "function_entry": "0x41e3bcb",
+      "setup": "stack",
+      "writer_instruction": "mov    -0xc4(%ebp),%eax",
+      "previous_instructions": [
+        "push   %edx",
+        "push   %eax",
+        "push   -0xc8(%ebp)",
+        "mov    -0xc4(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41e43b0",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e44fe",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e4578",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e45c5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e4624",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e4683",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e46e7",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e4748",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e44e0",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e42ad",
+      "function_entry": "0x41e42ad",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "mov    0x14(%ebp),%eax",
+        "shl    $0x2,%eax",
+        "add    $0x43686a0,%eax",
+        "mov    (%eax),%eax"
+      ]
+    },
+    {
+      "address": "0x41e481a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e47ef",
+      "function_entry": "0x41e47ef",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xd7ff",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41e4838",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041e47ef",
+      "function_entry": "0x41e47ef",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x10ffff",
+        "push   $0xe000",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef491",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0xa5",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef4aa",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x203e",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef4dd",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xff",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef4f7",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x7f",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef531",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xff9f",
+        "push   $0xff61",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef54d",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x7f",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef573",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x3c(%eax),%eax",
+      "previous_instructions": [
+        "push   0x14(%ebp)",
+        "push   0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef635",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0xe",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef64b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0xf",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef661",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x1b",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41ef67f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ef419",
+      "function_entry": "0x41ef419",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x9f",
+        "push   $0x80",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f044e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f0435",
+      "function_entry": "0x41f0435",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x7f",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f41f1",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f41d5",
+      "function_entry": "0x41f41d5",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xa0",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f4260",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f41d5",
+      "function_entry": "0x41f41d5",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   %ecx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f428d",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f41d5",
+      "function_entry": "0x41f41d5",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x964",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f42a6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f41d5",
+      "function_entry": "0x41f41d5",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x965",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f42bf",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f41d5",
+      "function_entry": "0x41f41d5",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x200c",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f42d8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f41d5",
+      "function_entry": "0x41f41d5",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x200d",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f5660",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f5612",
+      "function_entry": "0x41f5612",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f5676",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f5612",
+      "function_entry": "0x41f5612",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x9",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f568c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f5612",
+      "function_entry": "0x41f5612",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0xa",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f56a4",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f5612",
+      "function_entry": "0x41f5612",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x7f",
+        "push   $0x20",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f56c2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f5612",
+      "function_entry": "0x41f5612",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xff",
+        "push   $0xa0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f6eb8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x0",
+        "push   $0x0",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6ecd",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x0",
+        "push   $0x0",
+        "push   0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6ede",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x2c(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x2c(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6ef2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x2c(%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%ebp),%eax",
+        "mov    0x2c(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6f50",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x28(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x28(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6f7c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x30(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x30(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6f8d",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x30(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x30(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6fca",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x28(%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%ebp),%eax",
+        "mov    0x28(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f6ff6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x30(%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%ebp),%eax",
+        "mov    0x30(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f7007",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f6e74",
+      "function_entry": "0x41f6e74",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x30(%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%ebp),%eax",
+        "mov    0x30(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41f761a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f7675",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f76f9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f77f2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f78d6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f7908",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f7977",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f75a2",
+      "function_entry": "0x41f75a2",
+      "setup": "stack",
+      "writer_instruction": "mov    -0x2c(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x34(%ebp)",
+        "push   %eax",
+        "mov    -0x2c(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f8711",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f86f3",
+      "function_entry": "0x41f86f3",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   0xc(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f8d61",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x69",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f8d7c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   $0x49",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f8d9c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x2",
+        "push   $0x4371ec0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f8ee8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   %ecx",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f8fe8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   0xc(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f9162",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   -0xc(%ebp)",
+        "push   -0x28(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f91fd",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f8d21",
+      "function_entry": "0x41f8d21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   0xc(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f93d0",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f928e",
+      "function_entry": "0x41f928e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x24(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41f9ce3",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f9c87",
+      "function_entry": "0x41f9c87",
+      "setup": "argument",
+      "writer_instruction": "mov    0xc(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "mov    0xc(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f9d54",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f9cfe",
+      "function_entry": "0x41f9cfe",
+      "setup": "argument",
+      "writer_instruction": "mov    0xc(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "mov    0xc(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f9dc5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f9d6f",
+      "function_entry": "0x41f9d6f",
+      "setup": "argument",
+      "writer_instruction": "mov    0xc(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "mov    0xc(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f9e36",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f9de0",
+      "function_entry": "0x41f9de0",
+      "setup": "argument",
+      "writer_instruction": "mov    0xc(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "mov    0xc(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41f9eaa",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041f9e51",
+      "function_entry": "0x41f9e51",
+      "setup": "argument",
+      "writer_instruction": "mov    0xc(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "mov    0xc(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fbdca",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x28(%ebp),%edx",
+        "mov    (%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41fbde6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl 0x4(%edx),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41fbe03",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl 0x6(%edx),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41fbe20",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "movzwl 0x8(%edx),%edx",
+        "movzwl %dx,%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x41fbf0b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0x4",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41fbf2f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ecx",
+        "push   $0xc",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41fbf72",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41fbfa4",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41fbfea",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fbd3e",
+      "function_entry": "0x41fbd3e",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%eax),%eax",
+      "previous_instructions": [
+        "push   %ebx",
+        "push   %ecx",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x41fc0b5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x14(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x1c(%ebp)",
+        "mov    0x14(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc1ee",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   -0x44(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc2ed",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   -0x44(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc36a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x14(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x1c(%ebp)",
+        "mov    0x14(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc395",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   -0x44(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc482",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x14(%ebp),%eax",
+      "previous_instructions": [
+        "sub    $0x8,%esp",
+        "push   -0x18(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x14(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc4ad",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   -0x44(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc4ed",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc013",
+      "function_entry": "0x41fc013",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   -0x44(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fc9b5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc973",
+      "function_entry": "0x41fc973",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fca0e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fc973",
+      "function_entry": "0x41fc973",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   0x10(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fcc8c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fcbec",
+      "function_entry": "0x41fcbec",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   0x20(%ebp)",
+        "push   %eax",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fccb9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fcbec",
+      "function_entry": "0x41fcbec",
+      "setup": "argument",
+      "writer_instruction": "mov    0x18(%ebp),%eax",
+      "previous_instructions": [
+        "push   %eax",
+        "push   0x20(%ebp)",
+        "push   0x1c(%ebp)",
+        "mov    0x18(%ebp),%eax"
+      ]
+    },
+    {
+      "address": "0x41fd375",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fd34d",
+      "function_entry": "0x41fd34d",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42012bd",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201277",
+      "function_entry": "0x4201277",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x10(%ebp),%edx",
+        "mov    0x8(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x42012ea",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201277",
+      "function_entry": "0x4201277",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x14(%eax),%eax",
+        "mov    -0xc(%ebp),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x42018dc",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042018b3",
+      "function_entry": "0x42018b3",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x20(%ebp),%eax",
+        "mov    0x4(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x10(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4201a98",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420196b",
+      "function_entry": "0x420196b",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x10(%eax),%eax",
+        "mov    0x10(%ebp),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4201abb",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420196b",
+      "function_entry": "0x420196b",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x14(%eax),%eax",
+        "mov    0x14(%ebp),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4201bd8",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201b68",
+      "function_entry": "0x4201b68",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x10(%ebp),%edx",
+        "mov    0x8(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4201c01",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201b68",
+      "function_entry": "0x4201b68",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x10(%ebp),%edx",
+        "mov    0x4(%edx),%edx",
+        "sub    $0xc,%esp",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4201e05",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201ded",
+      "function_entry": "0x4201ded",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x4(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4201e39",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201e21",
+      "function_entry": "0x4201e21",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x4(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4201e6d",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04201e55",
+      "function_entry": "0x4201e55",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x4(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0xc(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42021be",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042021a6",
+      "function_entry": "0x42021a6",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x4(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0x10(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420242f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202352",
+      "function_entry": "0x4202352",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x40(%ebp),%eax",
+        "mov    0x4(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0x2c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4202461",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202352",
+      "function_entry": "0x4202352",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%eax),%eax",
+        "sub    $0x8,%esp",
+        "push   -0x24(%ebp)",
+        "push   -0x28(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42026f4",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042026b8",
+      "function_entry": "0x42026b8",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x8(%ebp),%eax",
+        "mov    0x8(%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4202740",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420270b",
+      "function_entry": "0x420270b",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "mov    0xc(%eax),%eax",
+        "sub    $0x8,%esp",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42027a5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202757",
+      "function_entry": "0x4202757",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "push   -0x24(%ebp)",
+        "lea    -0x18(%ebp),%edx",
+        "push   %edx",
+        "push   -0x1c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4202849",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202827",
+      "function_entry": "0x4202827",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42028f5",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042028bd",
+      "function_entry": "0x42028bd",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   0x10(%ebp)",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4202967",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420290c",
+      "function_entry": "0x420290c",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   -0x24(%ebp)",
+        "push   -0x20(%ebp)",
+        "push   -0x1c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4202988",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420290c",
+      "function_entry": "0x420290c",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "push   -0x24(%ebp)",
+        "lea    -0x10(%ebp),%edx",
+        "push   %edx",
+        "push   -0x1c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42029e0",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042029b0",
+      "function_entry": "0x42029b0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x18(%eax),%eax",
+        "sub    $0x8,%esp",
+        "push   0xc(%ebp)",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4202a0e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042029f2",
+      "function_entry": "0x42029f2",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x10ffff",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4202a31",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202a15",
+      "function_entry": "0x4202a15",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0xd7ff",
+        "push   $0x0",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4202a4f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202a15",
+      "function_entry": "0x4202a15",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x8(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x10ffff",
+        "push   $0xe000",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4202fee",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04202f40",
+      "function_entry": "0x4202f40",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x34(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   -0x20(%ebp)",
+        "push   0xc(%ebp)",
+        "push   -0x1c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4204608",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04204568",
+      "function_entry": "0x4204568",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   0x1c(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4204624",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04204568",
+      "function_entry": "0x4204568",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   0x24(%ebp)",
+        "push   0x20(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x42046db",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04204568",
+      "function_entry": "0x4204568",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   %ecx",
+        "push   0x20(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4204a2a",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042046f2",
+      "function_entry": "0x42046f2",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    (%edx),%edx",
+        "sub    $0x8,%esp",
+        "push   -0x5c(%ebp)",
+        "push   %edx"
+      ]
+    },
+    {
+      "address": "0x4206e92",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "FUN_04206dde",
+      "function_entry": "0x4206dde",
+      "setup": "vtable",
+      "writer_instruction": "jmp    4206e78 <ftell@plt+0x1fdde8>",
+      "previous_instructions": [
+        "push   %edx",
+        "push   %esi",
+        "push   %eax",
+        "push   -0x430(%ebp)"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x4206fc4",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04206dde",
+      "function_entry": "0x4206dde",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   %edx",
+        "push   -0x414(%ebp)",
+        "push   -0x430(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4206fdf",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04206dde",
+      "function_entry": "0x4206dde",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "add    $0x10,%eax",
+        "mov    (%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   -0x430(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420c46e",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420c452",
+      "function_entry": "0x420c452",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "add    $0x4,%eax",
+        "mov    (%eax),%eax",
+        "sub    $0xc,%esp",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420cc6c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420cc46",
+      "function_entry": "0x420cc46",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "movzwl %dx,%edx",
+        "sub    $0x8,%esp",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420cc92",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420cc46",
+      "function_entry": "0x420cc46",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "movzwl %dx,%edx",
+        "sub    $0x8,%esp",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420ccbc",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420cc46",
+      "function_entry": "0x420cc46",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "movzwl %dx,%edx",
+        "sub    $0x8,%esp",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420ccf7",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0420ccd4",
+      "function_entry": "0x420ccd4",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "movzwl -0xe(%ebp),%edx",
+        "sub    $0x8,%esp",
+        "push   %edx",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x420cd5e",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "FUN_0420ccd4",
+      "function_entry": "0x420ccd4",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%edx",
+      "previous_instructions": [
+        "movzwl %ax,%eax",
+        "sub    $0x8,%esp",
+        "push   %eax",
+        "push   0x8(%ebp)"
+      ]
+    },
+    {
+      "address": "0x4244e0e",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "FUN_04244b60",
+      "function_entry": "0x4244b60",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x452544c,%edi",
+      "previous_instructions": [
+        "add    %esi,%ecx",
+        "mov    0x14(%esp),%esi",
+        "mov    %ecx,0x4(%esp)",
+        "mov    %esi,(%esp)"
+      ]
+    },
+    {
+      "address": "0x424980c",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04249780",
+      "function_entry": "0x4249780",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x45232c4(%ecx),%eax",
+      "previous_instructions": [
+        "shl    $0x5,%ecx",
+        "mov    0x45232c4(%ecx),%eax",
+        "test   %eax,%eax",
+        "je     4249812 <ftell@plt+0x240782>"
+      ]
+    },
+    {
+      "address": "0x4249821",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04249780",
+      "function_entry": "0x4249780",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4523f00(%edx),%eax",
+      "previous_instructions": [
+        "imul   $0x68,0x1c(%esp),%edx",
+        "mov    0x4523f00(%edx),%eax",
+        "test   %eax,%eax",
+        "je     42497b1 <ftell@plt+0x240721>"
+      ]
+    },
+    {
+      "address": "0x424a8d3",
+      "pattern": "call reg",
+      "text": "call ebp",
+      "register": "ebp",
+      "ghidra_containing": "FUN_0424a3a0",
+      "function_entry": "0x424a3a0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x45232e0(%edx),%ebp",
+      "previous_instructions": [
+        "mov    %edx,0x10(%esp)",
+        "xor    %edx,%edx",
+        "div    %ecx",
+        "mov    %eax,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x42a9b7a",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "png_longjmp",
+      "function_entry": "0x42a9b50",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x9c(%eax),%edx",
+      "previous_instructions": [
+        "je     42a9b7c <ftell@plt+0x2a0aec>",
+        "mov    0x24(%esp),%ecx",
+        "mov    %eax,(%esp)",
+        "mov    %ecx,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x42a9bb2",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "png_error",
+      "function_entry": "0x42a9b90",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xa8(%ebx),%eax",
+      "previous_instructions": [
+        "test   %eax,%eax",
+        "je     42a9bb4 <ftell@plt+0x2a0b24>",
+        "mov    %esi,0x4(%esp)",
+        "mov    %ebx,(%esp)"
+      ]
+    },
+    {
+      "address": "0x42acb3f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "png_read_row",
+      "function_entry": "0x42ac930",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x220(%ebx),%eax",
+      "previous_instructions": [
+        "mov    %edx,0x8(%esp)",
+        "mov    0x174(%ebx),%edx",
+        "mov    %ebx,(%esp)",
+        "mov    %edx,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x42b282f",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "png_do_read_transformations",
+      "function_entry": "0x42b2670",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc0(%ebx),%eax",
+      "previous_instructions": [
+        "mov    %esi,0x4(%esp)",
+        "mov    %ebx,(%esp)",
+        "add    $0x1,%edx",
+        "mov    %edx,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x42be9e9",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "png_write_row",
+      "function_entry": "0x42be880",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x224(%ebx),%eax",
+      "previous_instructions": [
+        "mov    %edx,0x8(%esp)",
+        "mov    0x174(%ebx),%edx",
+        "mov    %ebx,(%esp)",
+        "mov    %edx,0x4(%esp)"
+      ]
+    },
+    {
+      "address": "0x42c05e6",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042c0530",
+      "function_entry": "0x42c0530",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc4(%ebx),%eax",
+      "previous_instructions": [
+        "mov    %esi,0x4(%esp)",
+        "mov    %ebx,(%esp)",
+        "add    $0x1,%edx",
+        "mov    %edx,0x8(%esp)"
+      ]
+    },
+    {
+      "address": "0x42c69e0",
+      "pattern": "call reg",
+      "text": "call ebx",
+      "register": "ebx",
+      "ghidra_containing": "FUN_042c6820",
+      "function_entry": "0x42c6820",
+      "setup": "stack",
+      "writer_instruction": "pop    %ebx",
+      "previous_instructions": [
+        "pop    %ebx",
+        "test   %eax,%eax",
+        "jne    42c69eb <ftell@plt+0x2bd95b>",
+        "mov    $0x0,%ebp"
+      ]
+    },
+    {
+      "address": "0x42c6ad7",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "FUN_042c6820",
+      "function_entry": "0x42c6820",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%edx),%edx",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   %edi",
+        "push   0x8(%eax)",
+        "push   -0x6c(%ebp)"
+      ]
+    },
+    {
+      "address": "0x42c6dde",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042c6d00",
+      "function_entry": "0x42c6d00",
+      "setup": "argument",
+      "writer_instruction": "mov    0x28(%ebp),%eax",
+      "previous_instructions": [
+        "mov    0x28(%ebp),%eax",
+        "push   0x8(%ebp)",
+        "push   $0x250",
+        "push   0x10(%esp)"
+      ]
+    },
+    {
+      "address": "0x42c6e7b",
+      "pattern": "call reg",
+      "text": "call eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042c6e60",
+      "function_entry": "0x42c6e60",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%esi),%eax",
+      "previous_instructions": [
+        "test   %eax,%eax",
+        "je     42c6e90 <ftell@plt+0x2bde00>",
+        "sub    $0xc,%esp",
+        "push   0x8(%esi)"
+      ]
+    },
+    {
+      "address": "0x42c7735",
+      "pattern": "call reg",
+      "text": "call edi",
+      "register": "edi",
+      "ghidra_containing": "minidump_descriptor_042c7690",
+      "function_entry": "0x42c7690",
+      "setup": "argument",
+      "writer_instruction": "mov    0x14(%ebp),%edi",
+      "previous_instructions": [
+        "sub    $0x4,%esp",
+        "push   $0x1",
+        "push   -0x40(%ebp)",
+        "push   %esi"
+      ]
+    },
+    {
+      "address": "0x42cc3b3",
+      "pattern": "call reg",
+      "text": "call edx",
+      "register": "edx",
+      "ghidra_containing": "google_breakpad::LinuxPtraceDumper::GetThreadInfoByIndex",
+      "function_entry": "0x42cc230",
+      "setup": "vtable",
+      "writer_instruction": "ret",
+      "previous_instructions": [
+        "push   0x1c(%esp)",
+        "lea    0x35(%esp),%esi",
+        "push   %esi",
+        "push   %ebp"
+      ],
+      "review": "manual disassembly review"
+    },
+    {
+      "address": "0x42cca61",
+      "pattern": "call reg",
+      "text": "call ecx",
+      "register": "ecx",
+      "ghidra_containing": "FUN_042cc840",
+      "function_entry": "0x42cc840",
+      "setup": "other",
+      "writer_instruction": "imul   0x14(%esp),%ecx",
+      "previous_instructions": [
+        "push   %edx",
+        "lea    0x35(%esp),%esi",
+        "push   %esi",
+        "push   0x1c(%esp)"
+      ]
+    },
+    {
+      "address": "0x400ee00",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0400edb0",
+      "function_entry": "0x400edb0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x18(%eax),%eax",
+        "add    $0x14,%esp",
+        "pop    %ebx",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x4015b35",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04015b00",
+      "function_entry": "0x4015b00",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x4(%eax),%eax",
+        "add    $0x14,%esp",
+        "pop    %ebx",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x404cb00",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0404ca70",
+      "function_entry": "0x404ca70",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xcc(%eax),%eax",
+      "previous_instructions": [
+        "lea    -0x8(%ebp),%esp",
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x4105cdd",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04105cb0",
+      "function_entry": "0x4105cb0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x34(%edx),%eax",
+      "previous_instructions": [
+        "mov    (%eax),%edx",
+        "movb   $0x1,0xa8(%eax)",
+        "pop    %ebp",
+        "mov    0x34(%edx),%eax"
+      ]
+    },
+    {
+      "address": "0x4108c25",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04108c10",
+      "function_entry": "0x4108c10",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%edx),%eax",
+      "previous_instructions": [
+        "mov    (%eax),%edx",
+        "mov    %eax,0x8(%ebp)",
+        "pop    %ebp",
+        "mov    0x4(%edx),%eax"
+      ]
+    },
+    {
+      "address": "0x41403b2",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "eON_GetCurrencyFormatW",
+      "function_entry": "0x4140120",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x432d008(,%eax,4),%eax",
+      "previous_instructions": [
+        "je     4140479 <ftell@plt+0x1373e9>",
+        "mov    %edx,%eax",
+        "and    $0x32,%eax",
+        "mov    0x432d008(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x4140553",
+      "pattern": "jmp reg",
+      "text": "jmp edx",
+      "register": "edx",
+      "ghidra_containing": "eON_GetCurrencyFormatW",
+      "function_entry": "0x4140120",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x432d0d4(,%edx,4),%edx",
+      "previous_instructions": [
+        "je     4140722 <ftell@plt+0x137692>",
+        "mov    %eax,%edx",
+        "and    $0x29,%edx",
+        "mov    0x432d0d4(,%edx,4),%edx"
+      ]
+    },
+    {
+      "address": "0x41c15b5",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::Accept_VisitEnter",
+      "function_entry": "0x41c15a0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x20(%edx),%eax",
+      "previous_instructions": [
+        "mov    %eax,0x8(%ebp)",
+        "mov    %ecx,0xc(%ebp)",
+        "pop    %ebp",
+        "mov    0x20(%edx),%eax"
+      ]
+    },
+    {
+      "address": "0x41c15d5",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::Accept_VisitExit",
+      "function_entry": "0x41c15c0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1c(%edx),%eax",
+      "previous_instructions": [
+        "mov    %eax,0x8(%ebp)",
+        "mov    %ecx,0xc(%ebp)",
+        "pop    %ebp",
+        "mov    0x1c(%edx),%eax"
+      ]
+    },
+    {
+      "address": "0x41c15f5",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::Accept_Visit",
+      "function_entry": "0x41c15e0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x18(%edx),%eax",
+      "previous_instructions": [
+        "mov    %eax,0x8(%ebp)",
+        "mov    %ecx,0xc(%ebp)",
+        "pop    %ebp",
+        "mov    0x18(%edx),%eax"
+      ]
+    },
+    {
+      "address": "0x41c1615",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::Accept_VisitEnterAlt",
+      "function_entry": "0x41c1600",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x24(%edx),%eax",
+      "previous_instructions": [
+        "mov    %eax,0x8(%ebp)",
+        "mov    %ecx,0xc(%ebp)",
+        "pop    %ebp",
+        "mov    0x24(%edx),%eax"
+      ]
+    },
+    {
+      "address": "0x41c354e",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlElement::RemoveAttribute",
+      "function_entry": "0x41c34b0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x4(%eax),%eax",
+      "previous_instructions": [
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %edi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x41c3654",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::FirstChildElement_ByName",
+      "function_entry": "0x41c35d0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "add    $0x10,%esp",
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x41c3734",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::NextSiblingElement_ByName",
+      "function_entry": "0x41c36b0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x14(%eax),%eax",
+      "previous_instructions": [
+        "add    $0x10,%esp",
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x41c3770",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::GetDocument",
+      "function_entry": "0x41c3740",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x10(%eax),%eax",
+      "previous_instructions": [
+        "mov    0x10(%eax),%eax",
+        "add    $0x14,%esp",
+        "pop    %ebx",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x41c4b69",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "TiXmlNode::Accept",
+      "function_entry": "0x41c4b10",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xc(%eax),%eax",
+      "previous_instructions": [
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %edi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x41cdc79",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041cd8fe",
+      "function_entry": "0x41cd8fe",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x43653fc(,%eax,4),%eax",
+      "previous_instructions": [
+        "sub    $0x53,%eax",
+        "cmp    $0x20,%eax",
+        "ja     41cde32 <ftell@plt+0x1c4da2>",
+        "mov    0x43653fc(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41d1fba",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d1f74",
+      "function_entry": "0x41d1f74",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4365698(,%eax,4),%eax",
+      "previous_instructions": [
+        "add    $0x10,%esp",
+        "cmp    $0x1e,%eax",
+        "ja     41d1fc3 <ftell@plt+0x1c8f33>",
+        "mov    0x4365698(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41d6d84",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d6c4d",
+      "function_entry": "0x41d6c4d",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4366078(,%eax,4),%eax",
+      "previous_instructions": [
+        "sub    $0x43,%eax",
+        "cmp    $0x15,%eax",
+        "ja     41d7137 <ftell@plt+0x1ce0a7>",
+        "mov    0x4366078(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41d8a25",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d879f",
+      "function_entry": "0x41d879f",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x43666c0(,%eax,4),%eax",
+      "previous_instructions": [
+        "add    $0x1,%eax",
+        "cmp    $0x8,%eax",
+        "ja     41d8b61 <ftell@plt+0x1cfad1>",
+        "mov    0x43666c0(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41d9682",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041d9460",
+      "function_entry": "0x41d9460",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x43668e8(,%eax,4),%eax",
+      "previous_instructions": [
+        "add    $0x1,%eax",
+        "cmp    $0x8,%eax",
+        "ja     41d9832 <ftell@plt+0x1d07a2>",
+        "mov    0x43668e8(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41db02b",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041daec0",
+      "function_entry": "0x41daec0",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4366c9c(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzwl -0x12(%ebp),%eax",
+        "cmp    $0x6,%eax",
+        "ja     41db124 <ftell@plt+0x1d2094>",
+        "mov    0x4366c9c(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41defbd",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041def67",
+      "function_entry": "0x41def67",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x18(%ebp),%eax",
+        "shl    $0x2,%eax",
+        "add    $0x4367d70,%eax",
+        "mov    (%eax),%eax"
+      ]
+    },
+    {
+      "address": "0x41df69e",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041df465",
+      "function_entry": "0x41df465",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x436802c(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzbl -0x31(%ebp),%eax",
+        "cmp    $0x6,%eax",
+        "ja     41dfa27 <ftell@plt+0x1d6997>",
+        "mov    0x436802c(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41dfe4c",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041dfcaf",
+      "function_entry": "0x41dfcaf",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4368048(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzbl -0x25(%ebp),%eax",
+        "cmp    $0x6,%eax",
+        "ja     41e011a <ftell@plt+0x1d708a>",
+        "mov    0x4368048(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41ebe32",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ebbf0",
+      "function_entry": "0x41ebbf0",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4368954(,%eax,4),%eax",
+      "previous_instructions": [
+        "add    $0x1,%eax",
+        "cmp    $0x23,%eax",
+        "ja     41ebee5 <ftell@plt+0x1e2e55>",
+        "mov    0x4368954(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41ec80a",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ec4fa",
+      "function_entry": "0x41ec4fa",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x43689e4(,%eax,4),%eax",
+      "previous_instructions": [
+        "movsbl -0x75(%ebp),%eax",
+        "cmp    $0x8,%eax",
+        "ja     41eca3a <ftell@plt+0x1e39aa>",
+        "mov    0x43689e4(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41ecffc",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ecee9",
+      "function_entry": "0x41ecee9",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4368a08(,%eax,4),%eax",
+      "previous_instructions": [
+        "sub    $0xa,%eax",
+        "cmp    $0x11,%eax",
+        "ja     41ed175 <ftell@plt+0x1e40e5>",
+        "mov    0x4368a08(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41ed1f3",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041ecee9",
+      "function_entry": "0x41ecee9",
+      "setup": "vtable",
+      "writer_instruction": "mov    (%eax),%eax",
+      "previous_instructions": [
+        "mov    -0x2c(%ebp),%eax",
+        "shl    $0x2,%eax",
+        "add    $0x4368a50,%eax",
+        "mov    (%eax),%eax"
+      ]
+    },
+    {
+      "address": "0x41eeb28",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041eea33",
+      "function_entry": "0x41eea33",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4368a74(,%eax,4),%eax",
+      "previous_instructions": [
+        "sub    $0xa,%eax",
+        "cmp    $0x11,%eax",
+        "ja     41eecb1 <ftell@plt+0x1e5c21>",
+        "mov    0x4368a74(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x41fae28",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_041fadea",
+      "function_entry": "0x41fadea",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x436c364(,%eax,4),%eax",
+      "previous_instructions": [
+        "sub    $0x16,%eax",
+        "cmp    $0x21,%eax",
+        "ja     41fafee <ftell@plt+0x1f1f5e>",
+        "mov    0x436c364(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x4208c4d",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04208b98",
+      "function_entry": "0x4208b98",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x43722e8(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzbl -0x6(%ebp),%eax",
+        "cmp    $0x5,%eax",
+        "ja     4208d72 <ftell@plt+0x1ffce2>",
+        "mov    0x43722e8(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x420994c",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042098b1",
+      "function_entry": "0x42098b1",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4372300(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzbl -0x6(%ebp),%eax",
+        "cmp    $0x5,%eax",
+        "ja     42099f4 <ftell@plt+0x200964>",
+        "mov    0x4372300(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x4209b09",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_04209a5a",
+      "function_entry": "0x4209a5a",
+      "setup": "absolute",
+      "writer_instruction": "mov    0x4372318(,%eax,4),%eax",
+      "previous_instructions": [
+        "movzbl -0x6(%ebp),%eax",
+        "cmp    $0x5,%eax",
+        "ja     4209bdc <ftell@plt+0x200b4c>",
+        "mov    0x4372318(,%eax,4),%eax"
+      ]
+    },
+    {
+      "address": "0x424acfe",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_0424a900",
+      "function_entry": "0x424a900",
+      "setup": "argument",
+      "writer_instruction": "mov    0x45232bc(%ebp),%eax",
+      "previous_instructions": [
+        "pop    %ebx",
+        "pop    %esi",
+        "pop    %edi",
+        "pop    %ebp"
+      ]
+    },
+    {
+      "address": "0x42a97cb",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "png_warning",
+      "function_entry": "0x42a97a0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xac(%ebx),%eax",
+      "previous_instructions": [
+        "mov    %ebx,0x20(%esp)",
+        "mov    %ecx,0x24(%esp)",
+        "add    $0x18,%esp",
+        "pop    %ebx"
+      ]
+    },
+    {
+      "address": "0x42aa12a",
+      "pattern": "jmp reg",
+      "text": "jmp ecx",
+      "register": "ecx",
+      "ghidra_containing": "png_malloc_base",
+      "function_entry": "0x42aa110",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x2d0(%eax),%ecx",
+      "previous_instructions": [
+        "je     42aa130 <ftell@plt+0x2a10a0>",
+        "mov    0x2d0(%eax),%ecx",
+        "test   %ecx,%ecx",
+        "je     42aa130 <ftell@plt+0x2a10a0>"
+      ]
+    },
+    {
+      "address": "0x42aa42a",
+      "pattern": "jmp reg",
+      "text": "jmp ecx",
+      "register": "ecx",
+      "ghidra_containing": "png_free",
+      "function_entry": "0x42aa410",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x2d4(%eax),%ecx",
+      "previous_instructions": [
+        "je     42aa430 <ftell@plt+0x2a13a0>",
+        "mov    0x2d4(%eax),%ecx",
+        "test   %ecx,%ecx",
+        "je     42aa438 <ftell@plt+0x2a13a8>"
+      ]
+    },
+    {
+      "address": "0x42c6096",
+      "pattern": "jmp reg",
+      "text": "jmp edx",
+      "register": "edx",
+      "ghidra_containing": "png_write_data",
+      "function_entry": "0x42c6080",
+      "setup": "vtable",
+      "writer_instruction": "mov    0xb4(%eax),%edx",
+      "previous_instructions": [
+        "test   %edx,%edx",
+        "je     42c6098 <ftell@plt+0x2bd008>",
+        "add    $0x18,%esp",
+        "pop    %ebx"
+      ]
+    },
+    {
+      "address": "0x42c60be",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042c60b0",
+      "function_entry": "0x42c60b0",
+      "setup": "vtable",
+      "writer_instruction": "mov    0x1d8(%edx),%eax",
+      "previous_instructions": [
+        "mov    0x4(%esp),%edx",
+        "mov    0x1d8(%edx),%eax",
+        "test   %eax,%eax",
+        "je     42c60c0 <ftell@plt+0x2bd030>"
+      ]
+    },
+    {
+      "address": "0x42d5823",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042d57a0",
+      "function_entry": "0x42d57a0",
+      "setup": "other",
+      "writer_instruction": "add    %ebx,%eax",
+      "previous_instructions": [
+        "cmp    $0x5,%cx",
+        "ja     42d59c0 <_ZN13GUIDGenerator12InitOnceImplEv@@Base+0x1670>",
+        "mov    -0x69cd4(%ebx,%ebp,4),%eax",
+        "add    %ebx,%eax"
+      ]
+    },
+    {
+      "address": "0x42d5c1b",
+      "pattern": "jmp reg",
+      "text": "jmp eax",
+      "register": "eax",
+      "ghidra_containing": "FUN_042d5b80",
+      "function_entry": "0x42d5b80",
+      "setup": "other",
+      "writer_instruction": "add    %ebx,%eax",
+      "previous_instructions": [
+        "cmp    $0x5,%cx",
+        "ja     42d5db0 <_ZN13GUIDGenerator12InitOnceImplEv@@Base+0x1a60>",
+        "mov    -0x69cbc(%ebx,%ebp,4),%eax",
+        "add    %ebx,%eax"
+      ]
+    }
+  ]
+}
