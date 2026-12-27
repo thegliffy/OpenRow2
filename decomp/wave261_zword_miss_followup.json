@@ -1,0 +1,989 @@
+{
+  "wave": 261,
+  "date": "2026-12-27",
+  "summary": {
+    "recovered_rows_checked": 776,
+    "recovered_unique_files": 132,
+    "recovered_files_missing": 0,
+    "recovered_member_rows_missing": 0,
+    "ghidra_misses_investigated": 13,
+    "ghidra_text_decompiles": 13,
+    "ghidra_exact_evidence_matches": 20,
+    "naming_proposals_checked": 13,
+    "naming_proposals_rejected": 13,
+    "naming_proposals_accepted": 0,
+    "queue": "0 functions",
+    "renames": 0,
+    "board": "5,197 / 9,221 (unchanged)"
+  },
+  "recovered_files": [
+    {
+      "source_file": "./src/client/linux/handler/minidump_descriptor.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/src/client/linux/handler/minidump_descriptor.h",
+      "exists": true
+    },
+    {
+      "source_file": "./src/client/linux/minidump_writer/line_reader.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/src/client/linux/minidump_writer/line_reader.h",
+      "exists": true
+    },
+    {
+      "source_file": "./src/client/linux/minidump_writer/proc_cpuinfo_reader.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/src/client/linux/minidump_writer/proc_cpuinfo_reader.h",
+      "exists": true
+    },
+    {
+      "source_file": "./src/client/minidump_file_writer-inl.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/src/client/minidump_file_writer-inl.h",
+      "exists": true
+    },
+    {
+      "source_file": "./src/common/linux/elfutils-inl.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/src/common/linux/elfutils-inl.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/projects/saintsrow2/linux//../../../src/core/gameControllers.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/projects/saintsrow2/linux/../../../src/core/gameControllers.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/projects/saintsrow2/linux//../../../tools/breakpad/linux/include/breakpad/client/linux/handler/minidump_descriptor.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/projects/saintsrow2/linux/../../../tools/breakpad/linux/include/breakpad/client/linux/handler/minidump_descriptor.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/ImageScaling.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/ImageScaling.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/core.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/core.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/coreOpenAL.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/coreOpenAL.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/cursor.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/cursor.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/filesystem.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/filesystem.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/gameControllers.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/gameControllers.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/linux/cursorLinux.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/linux/cursorLinux.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/linux/filesystem.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/linux/filesystem.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/linux/gameControllers.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/linux/gameControllers.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/linux/mainGameWindow.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/linux/mainGameWindow.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/linux/opengl_objects.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/linux/opengl_objects.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/linux/runLoop.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/linux/runLoop.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/mainGameWindow.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/mainGameWindow.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/mapOfBits.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/mapOfBits.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/mouseDeltas.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/mouseDeltas.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/tracking.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/tracking.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/vpfs/AES.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/vpfs/AES.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/vpfs/caseInsensitivePath.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/vpfs/caseInsensitivePath.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/vpfs/file_split_handler.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/vpfs/file_split_handler.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/vpfs/vpfs.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/vpfs/vpfs.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/core/vpfs/vpfsdb.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/core/vpfs/vpfsdb.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/D3DBytecodeToGLSLText.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/D3DBytecodeToGLSLText.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/commandQueue.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/commandQueue.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/d3dstructs.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/d3dstructs.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/dataTransferBuffer.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/dataTransferBuffer.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3d9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3d9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dbasetexture9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dbasetexture9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dbasetexture9imp.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dbasetexture9imp.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dcubetexture9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dcubetexture9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3ddevice9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3ddevice9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3ddevice9imp.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3ddevice9imp.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dpixelshader9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dpixelshader9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dquery9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dquery9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dresource9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dresource9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dstateblock9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dstateblock9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dstateblock9imp.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dstateblock9imp.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dsurface9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dsurface9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dtexture9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dtexture9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dvertexbuffer9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dvertexbuffer9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dvertexdeclaration9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dvertexdeclaration9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dvertexshader9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dvertexshader9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dvolume9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dvolume9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/direct3dvolumetexture9imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/direct3dvolumetexture9imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/display.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/display.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/eonBuffer.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/eonBuffer.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/fixedPipelineEmulation.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/fixedPipelineEmulation.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/framebuffercache.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/framebuffercache.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/openGlContextCache.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/openGlContextCache.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/openGlContextCache.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/openGlContextCache.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/openGlDebugFunctions.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/openGlDebugFunctions.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/pixelformatdata.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/pixelformatdata.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/samplercache.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/samplercache.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/shadercache.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/shadercache.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/d3d9/uniformBuffer.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/d3d9/uniformBuffer.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/dinput8/directinput8imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/dinput8/directinput8imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/dinput8/directinputdevice8imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/dinput8/directinputdevice8imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/dinput8/directinputgamepaddevice8imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/dinput8/directinputgamepaddevice8imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/dinput8/directinputkeyboarddevice8imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/dinput8/directinputkeyboarddevice8imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/dsound/backendOpenALSoft.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/dsound/backendOpenALSoft.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/dsound/directsoundbuffer8imp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/dsound/directsoundbuffer8imp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/alsaoutput.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/alsaoutput.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/audioallocator.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/audioallocator.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/audioconverter.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/audioconverter.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/comobjects.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/comobjects.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/xaudio2dsp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/xaudio2dsp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/xaudio2helpers.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/xaudio2helpers.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/xaudio2impl.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/xaudio2impl.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/xaudio2masteringvoiceimpl.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/xaudio2masteringvoiceimpl.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/xaudio2sourcevoiceimpl.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/xaudio2sourcevoiceimpl.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xaudio2_full/xaudio2voiceimpl.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xaudio2_full/xaudio2voiceimpl.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/directx/xinput1_3/xinput1_3.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/directx/xinput1_3/xinput1_3.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/advapi32/crypt.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/advapi32/crypt.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/advapi32/registry.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/advapi32/registry.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/advapi32/registryXML.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/advapi32/registryXML.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/gdi32/fontcache.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/gdi32/fontcache.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/gdi32/gdi32.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/gdi32/gdi32.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/iphlpapi/iphlpapi.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/iphlpapi/iphlpapi.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/MemoryHandleManager.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/MemoryHandleManager.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/atom.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/atom.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/fs_direnum.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/fs_direnum.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/fs_dirs.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/fs_dirs.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/fs_filemapping.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/fs_filemapping.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/fs_files.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/fs_files.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/fs_misc.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/fs_misc.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/fs_paths.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/fs_paths.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/heapImplementation.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/heapImplementation.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/linux/computername.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/linux/computername.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/mem_vm.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/mem_vm.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/nls_datetime.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/nls_datetime.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/nls_locale.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/nls_locale.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/processor.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/processor.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/synch_criticalsection.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/synch_criticalsection.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/synch_timerqueue.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/synch_timerqueue.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/synchronisationPrimitives.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/synchronisationPrimitives.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/windll.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/windll.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/winerrors.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/winerrors.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/winprofile.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/winprofile.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/winthreads.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/winthreads.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/kernel32/wintime.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/kernel32/wintime.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/ntdll/rtlbitmap.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/ntdll/rtlbitmap.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/ole32/IStreamImpl.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/ole32/IStreamImpl.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/ole32/comalloc.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/ole32/comalloc.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/ole32/guidfuncs.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/ole32/guidfuncs.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/ole32/mallocimp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/ole32/mallocimp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/rpcrt4/rpcrt4.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/rpcrt4/rpcrt4.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/shell32/shell32.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/shell32/shell32.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/accelerators.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/accelerators.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/events.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/events.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/gdi.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/gdi.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/misc.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/misc.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/rawInput.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/rawInput.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/text.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/text.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/user32/windowFunctions.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/user32/windowFunctions.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winmm/audioclientimp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winmm/audioclientimp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winmm/linux/audioRenderCaptureOpenALsoft.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winmm/linux/audioRenderCaptureOpenALsoft.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winmm/mmdeviceimp.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winmm/mmdeviceimp.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winmm/time.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winmm/time.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winsock/asyncSelectSystem.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winsock/asyncSelectSystem.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winsock/eventSelectSystem.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winsock/eventSelectSystem.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/dlls/win32/winsock/winsock.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/dlls/win32/winsock/winsock.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/thirdParty/glew/glew.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/thirdParty/glew/glew.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/thirdParty/tinyxml/tinystr.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/thirdParty/tinyxml/tinystr.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/thirdParty/tinyxml/tinyxml.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/thirdParty/tinyxml/tinyxml.cpp",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/thirdParty/tinyxml/tinyxml.h",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/thirdParty/tinyxml/tinyxml.h",
+      "exists": true
+    },
+    {
+      "source_file": "/home/peterm/Development/Projects/eon2-sr2/eon2/src/thirdParty/tinyxml/tinyxmlparser.cpp",
+      "resolved_path": "/home/gliffy/OpenRow2/recovered/eon2/src/thirdParty/tinyxml/tinyxmlparser.cpp",
+      "exists": true
+    }
+  ],
+  "missing_files": [],
+  "missing_member_rows": [],
+  "ghidra_misses": [
+    {
+      "entry": "042c7690",
+      "current_name": "minidump_descriptor_042c7690",
+      "ghidra_addr": "042c7690",
+      "ghidra_name": "minidump_descriptor_042c7690",
+      "decompile_bytes": 2590,
+      "decompile_sha256": "e2be38dc40078dcb390090b780a68dbe5fb561dbb876dcedde78bfc53289081d",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "google_breakpad::MinidumpDescriptor::MinidumpDescriptor(const string&)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "    __assert_fail(\"!directory.empty()\",\"./src/client/linux/handler/minidump_descriptor.h\",0x3e,"
+      ]
+    },
+    {
+      "entry": "042c7bd0",
+      "current_name": "minidump_descriptor_042c7bd0",
+      "ghidra_addr": "042c7bd0",
+      "ghidra_name": "minidump_descriptor_042c7bd0",
+      "decompile_bytes": 2592,
+      "decompile_sha256": "3eea7fa8b4258e332526705c881e3b510c532e3961a7851e452464100d9c4415",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "google_breakpad::MinidumpDescriptor::MinidumpDescriptor(const string&)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "    __assert_fail(\"!directory.empty()\",\"./src/client/linux/handler/minidump_descriptor.h\",0x3e,"
+      ]
+    },
+    {
+      "entry": "040091e0",
+      "current_name": "google_breakpad::LineReader::PopLine",
+      "ghidra_addr": "040091e0",
+      "ghidra_name": "google_breakpad::LineReader::PopLine",
+      "decompile_bytes": 405,
+      "decompile_sha256": "9025c946603784fd8392465e3e32a6f93a7a8a557fcd02f8024d7e5a4768602f",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "void google_breakpad::LineReader::PopLine(unsigned int)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"buf_used_ >= len + 1\",\"./src/client/linux/minidump_writer/line_reader.h\",0x74,"
+      ]
+    },
+    {
+      "entry": "040092ee",
+      "current_name": "google_breakpad::ProcCpuInfoReader::GetValueAndLen",
+      "ghidra_addr": "040092ee",
+      "ghidra_name": "google_breakpad::ProcCpuInfoReader::GetValueAndLen",
+      "decompile_bytes": 437,
+      "decompile_sha256": "e39461d219d8bfb6e2595504007ea858f79ad384b404c6fac57fe03d87acdc90",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "const char* google_breakpad::ProcCpuInfoReader::GetValueAndLen(size_t*)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"value_\",\"./src/client/linux/minidump_writer/proc_cpuinfo_reader.h\",0x74,"
+      ]
+    },
+    {
+      "entry": "0400931a",
+      "current_name": "minidump_file_writer-inl_0400931a",
+      "ghidra_addr": "0400931a",
+      "ghidra_name": "minidump_file_writer-inl_0400931a",
+      "decompile_bytes": 478,
+      "decompile_sha256": "f64b50ab04319ece7106f9b3c6a4aa78e4e5f05985066a9e7cb324dbf0984a28",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "bool google_breakpad::TypedMDRVA<MDType>::CopyIndex(unsigned int, MDType*) [with MDType = MDRawDirectory]"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"allocation_state_ == ARRAY\",\"./src/client/minidump_file_writer-inl.h\",0x49,"
+      ]
+    },
+    {
+      "entry": "04009346",
+      "current_name": "minidump_file_writer-inl_04009346",
+      "ghidra_addr": "04009346",
+      "ghidra_name": "minidump_file_writer-inl_04009346",
+      "decompile_bytes": 494,
+      "decompile_sha256": "cdecea11bd711c6938988ee702bd9031d5de6893a72cc9fbc0bd71252d56b672",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "bool google_breakpad::TypedMDRVA<MDType>::AllocateObjectAndArray(size_t, size_t) [with MDType = unsigned int; size_t = unsigned int]"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"count && length\",\"./src/client/minidump_file_writer-inl.h\",0x42,"
+      ]
+    },
+    {
+      "entry": "04009372",
+      "current_name": "minidump_file_writer-inl_04009372",
+      "ghidra_addr": "04009372",
+      "ghidra_name": "minidump_file_writer-inl_04009372",
+      "decompile_bytes": 558,
+      "decompile_sha256": "3ef0b2122d842997bead992e112f1d0503a5c44288b6aa767bd5b06edcd65278",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "bool google_breakpad::TypedMDRVA<MDType>::CopyIndexAfterObject(unsigned int, const void*, size_t) [with MDType = unsigned int; size_t = unsigned int]"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"allocation_state_ == SINGLE_OBJECT_WITH_ARRAY\","
+      ]
+    },
+    {
+      "entry": "0400963c",
+      "current_name": "minidump_file_writer-inl_0400963c",
+      "ghidra_addr": "0400963c",
+      "ghidra_name": "minidump_file_writer-inl_0400963c",
+      "decompile_bytes": 554,
+      "decompile_sha256": "3c67d5e76cc4ca592114ecc8dd8c25a55b5947620ecbf19b3802ae2c083e1b44",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "bool google_breakpad::TypedMDRVA<MDType>::CopyIndexAfterObject(unsigned int, const void*, size_t) [with MDType = MDString; size_t = unsigned int]"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"allocation_state_ == SINGLE_OBJECT_WITH_ARRAY\","
+      ]
+    },
+    {
+      "entry": "04009668",
+      "current_name": "minidump_file_writer-inl_04009668",
+      "ghidra_addr": "04009668",
+      "ghidra_name": "minidump_file_writer-inl_04009668",
+      "decompile_bytes": 490,
+      "decompile_sha256": "d7168828ab09d14da9687aed6e6e2dd003ca920ce7ac3703c9c1909a4692860c",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "bool google_breakpad::TypedMDRVA<MDType>::AllocateObjectAndArray(size_t, size_t) [with MDType = MDString; size_t = unsigned int]"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "  __assert_fail(\"count && length\",\"./src/client/minidump_file_writer-inl.h\",0x42,"
+      ]
+    },
+    {
+      "entry": "042d36f0",
+      "current_name": "elfutils-inl_042d36f0",
+      "ghidra_addr": "042d36f0",
+      "ghidra_name": "elfutils-inl_042d36f0",
+      "decompile_bytes": 7849,
+      "decompile_sha256": "e3884b584952d520ad8a54657e446f35147f98e1b66dcc1080a8e8924b60af90",
+      "seed_evidence_rows": 20,
+      "evidence_match_count": 7,
+      "evidence_matches": [
+        "elf_header->e_ident[4] == ElfClass::kClass",
+        "const typename ElfClass::Shdr* google_breakpad::FindElfSectionByName(const char*, typename ElfClass::Word, const typename ElfClass::Shdr*, const char*, const char*, int) [with ElfClass = google_breakpad::ElfClass64; typename ElfClass::Shdr = Elf64_Shdr; typename ElfClass::Word = unsigned int]",
+        "const typename ElfClass::Shdr* google_breakpad::FindElfSectionByName(const char*, typename ElfClass::Word, const typename ElfClass::Shdr*, const char*, const char*, int) [with ElfClass = google_breakpad::ElfClass64; typename ElfClass::Shdr = Elf64_Shdr; typename ElfClass::Word = unsigned int]",
+        "const typename ElfClass::Shdr* google_breakpad::FindElfSectionByName(const char*, typename ElfClass::Word, const typename ElfClass::Shdr*, const char*, const char*, int) [with ElfClass = google_breakpad::ElfClass64; typename ElfClass::Shdr = Elf64_Shdr; typename ElfClass::Word = unsigned int]",
+        "const typename ElfClass::Shdr* google_breakpad::FindElfSectionByName(const char*, typename ElfClass::Word, const typename ElfClass::Shdr*, const char*, const char*, int) [with ElfClass = google_breakpad::ElfClass64; typename ElfClass::Shdr = Elf64_Shdr; typename ElfClass::Word = unsigned int]",
+        "const typename ElfClass::Shdr* google_breakpad::FindElfSectionByName(const char*, typename ElfClass::Word, const typename ElfClass::Shdr*, const char*, const char*, int) [with ElfClass = google_breakpad::ElfClass32; typename ElfClass::Shdr = Elf32_Shdr; typename ElfClass::Word = unsigned int]",
+        "bool google_breakpad::FindElfSection(const void*, const char*, uint32_t, const void**, size_t*, int*)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": [
+        "    __assert_fail(\"elf_mapped_base\",\"src/common/linux/elfutils.cc\",0x7f,",
+        "    __assert_fail(\"section_start\",\"src/common/linux/elfutils.cc\",0x80,",
+        "    __assert_fail(\"section_size\",\"src/common/linux/elfutils.cc\",0x81,",
+        "      __assert_fail(\"my_strncmp(elf_base, \\\"\\\\177ELF\\\", 4) == 0\",\"src/common/linux/elfutils.cc\",0x37",
+        "      __assert_fail(\"elf_header->e_ident[4] == ElfClass::kClass\",\"src/common/linux/elfutils.cc\",0x3a",
+        "      __assert_fail(\"name != __null\",\"./src/common/linux/elfutils-inl.h\",0x35,pcVar7);",
+        "      __assert_fail(\"sections != __null\",\"./src/common/linux/elfutils-inl.h\",0x36,pcVar7);",
+        "      __assert_fail(\"nsection > 0\",\"./src/common/linux/elfutils-inl.h\",0x37,pcVar7);"
+      ]
+    },
+    {
+      "entry": "04017fd0",
+      "current_name": "readSymbolicLink",
+      "ghidra_addr": "04017fd0",
+      "ghidra_name": "readSymbolicLink",
+      "decompile_bytes": 12916,
+      "decompile_sha256": "fc5e5a54518e9a7384e7436b3a0084f4de139ef477968e31994768f0c9897f58",
+      "seed_evidence_rows": 2,
+      "evidence_match_count": 2,
+      "evidence_matches": [
+        "eON_FileSystem::init() - HOME environment variable not set!\\n",
+        "eON_FileSystem::checkPathExists() failed for path %s, (%u) %s\\n"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": []
+    },
+    {
+      "entry": "041c9360",
+      "current_name": "TiXmlDeclaration::Parse",
+      "ghidra_addr": "041c9360",
+      "ghidra_name": "TiXmlDeclaration::Parse",
+      "decompile_bytes": 8041,
+      "decompile_sha256": "4c4f6b6d500f0dc9711b33a7339e8d0f30ef4d8189846e7770141370457f0f77",
+      "seed_evidence_rows": 9,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "static bool TiXmlBase::StringEqual(const char*, const char*, bool, TiXmlEncoding)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": []
+    },
+    {
+      "entry": "041c90c0",
+      "current_name": "TiXmlText::Parse",
+      "ghidra_addr": "041c90c0",
+      "ghidra_name": "TiXmlText::Parse",
+      "decompile_bytes": 3265,
+      "decompile_sha256": "cec745be41fefb801349f02864d841d5a431af9189bb28eba980cc0c5d0ce522",
+      "seed_evidence_rows": 4,
+      "evidence_match_count": 1,
+      "evidence_matches": [
+        "static bool TiXmlBase::StringEqual(const char*, const char*, bool, TiXmlEncoding)"
+      ],
+      "source_file_in_decompile": true,
+      "assert_lines": []
+    }
+  ],
+  "naming_checker": {
+    "proposal": "agent/proposals/wave261_miss_naming.tsv",
+    "check_returncode": 1,
+    "check_stderr": "",
+    "rows": [
+      {
+        "entry": "042c7690",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "042c7bd0",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "040091e0",
+        "verdict": "reject",
+        "reason": "this function already carries a signature name"
+      },
+      {
+        "entry": "040092ee",
+        "verdict": "reject",
+        "reason": "this function already carries a signature name"
+      },
+      {
+        "entry": "0400931a",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "04009346",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "04009372",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "0400963c",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "04009668",
+        "verdict": "reject",
+        "reason": "this function does not have one unshared assert signature"
+      },
+      {
+        "entry": "042d36f0",
+        "verdict": "reject",
+        "reason": "function references more than one signature; split the body before naming"
+      },
+      {
+        "entry": "04017fd0",
+        "verdict": "reject",
+        "reason": "function references more than one signature; split the body before naming"
+      },
+      {
+        "entry": "041c9360",
+        "verdict": "reject",
+        "reason": "this function already carries a signature name"
+      },
+      {
+        "entry": "041c90c0",
+        "verdict": "reject",
+        "reason": "this function already carries a signature name"
+      }
+    ],
+    "queue_returncode": 0,
+    "queue_stdout": "0 functions\n",
+    "queue_stderr": ""
+  }
+}
