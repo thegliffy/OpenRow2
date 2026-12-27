@@ -1,0 +1,90 @@
+{
+  "wave": 262,
+  "date": "2026-12-27",
+  "prs_merged": [
+    {
+      "number": 1,
+      "state": "MERGED",
+      "merge_commit": "90cc221e79fa4822eb4d5ded9c82882e7c22afe4"
+    },
+    {
+      "number": 2,
+      "state": "MERGED",
+      "merge_commit": "52f787b2d260c080b6a8308c190ded6f6dadec84"
+    }
+  ],
+  "zword": {
+    "version": "0.2.6",
+    "commit": "9c99967111a8",
+    "binary_id": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b"
+  },
+  "capability_tests": {
+    "preview_function_inventory": {
+      "status": "partial",
+      "functions": 8681,
+      "named_functions": 524,
+      "names": 1085,
+      "unreached_executable_bytes": 1580360,
+      "index_state": "incomplete"
+    },
+    "sweep_prepare": {
+      "sweep_id": "27e716e2f3589984afe1e2df168f450280820a6c2bc692c74879f0f8e29b6118",
+      "status": "pending",
+      "candidate_count": 8681,
+      "pending": 8681,
+      "decoded_bytes": 2646249,
+      "decoded_instructions": 721278,
+      "unexplored_range_count": 19057,
+      "discovery_status": "partial"
+    },
+    "sweep_run_bounded": {
+      "max_candidates": 8,
+      "processed_this_call": 8,
+      "partial": 8,
+      "pending": 8673,
+      "status": "in_progress"
+    },
+    "inventory_vs_seeds": {
+      "inventory_count": 8681,
+      "in_seeds": 8681,
+      "not_in_seeds": 0,
+      "seed_rows_not_discovered": 540,
+      "undiscovered_seed_rows_with_FUN_name": 0,
+      "undiscovered_seed_rows_already_named": 540
+    },
+    "functions_lookup_limit": 128,
+    "instructions_at": {
+      "status": "complete",
+      "architecture": "i386",
+      "example_entry": "0x40091e0",
+      "example_instruction_count": 32
+    },
+    "search_const_absolute": {
+      "status": "complete",
+      "string_address": "0x42d62a8",
+      "instruction_address": "0x400b937",
+      "function_address": "0x400b800",
+      "instruction": "mov dword ptr [esp+4],42D62A8h"
+    },
+    "search_const_displacement": {
+      "status": "complete",
+      "displacement": "0xfff947ac",
+      "instruction_address": "0x40091ef",
+      "function_address": "0x40091e0",
+      "instruction": "lea eax,[ebx-6B854h]"
+    },
+    "sweep_ranges_first_range": {
+      "start": "0x4000000",
+      "end": "0x4006f50",
+      "first_bytes": "7f45",
+      "interpretation": "ELF header bytes, not hidden function code"
+    }
+  },
+  "unsupported_or_limited": [
+    "strings-xrefs reports unsupported_architecture for this i386 image",
+    "value-origin reg:ebx returns not_found for this i386 function",
+    "analyze/decompile-id/xref-build are documented for x86-64 or AArch64, not this i386 image",
+    "PIC-relative string references require displacement search; absolute string addresses may be duplicate unreferenced copies"
+  ],
+  "disposition": "No new function addresses were found outside OpenRow2 seeds. No names changed. The durable sweep remains partial because of unresolved control flow and indirect calls."
+}
