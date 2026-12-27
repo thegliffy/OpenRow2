@@ -19,7 +19,7 @@ python3 tools/llm_work.py check agent/proposals/<entry>.tsv
 python3 tools/llm_work.py accept agent/proposals/<entry>.tsv
 ```
 
-`check` is the authority. `accept` appends a passing row to `tools/names_batch_llm.tsv` as `current_name<TAB>proposed_name`, which `ApplyNames.java` can apply after batches 2–7. A `hold` or `reject` is not appended.
+`check` is the authority. `accept` appends a passing row to `tools/names_batch_llm.tsv` as `current_name<TAB>proposed_name`, which `ApplyNames.java` can apply after batches 2–7. A `hold` or `reject` is not appended. The batch is an apply log keyed by the names at acceptance time; after a seed re-dump, use `agent/done.tsv` (entry IDs) for attempt history, not old names as a live queue.
 
 `python3 tools/llm_work.py ask` sends that same packet to the local OpenAI-compatible server (`OPENROW_LLM_URL`, default `http://127.0.0.1:18280/v1`) and checks the reply. It does not accept the name.
 
