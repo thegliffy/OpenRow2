@@ -1,0 +1,53 @@
+{
+  "wave": 268,
+  "sweep_id": "b42eba9f1739d33a12ac2fe0e3e9c4bbcdf9ec56f82f3b5b0b81ab9e2a75dc78",
+  "binary_sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+  "outside_seeds": 1813,
+  "classification": {
+    "inside_ghidra_function": 1797,
+    "exact_ghidra_entry": 0,
+    "jump_table_targets": 16,
+    "present_in_seeds": 0,
+    "new_openrow2_functions": 0
+  },
+  "shader_dispatch": {
+    "dispatcher": "0x4050820",
+    "ghidra_name": "ShaderData_DispatchOpcodeHandler",
+    "ghidra_extent": ["0x4050820", "0x4050840"],
+    "next_seed": {"address": "0x4050a40", "name": "ShaderData_ClearCompileState"},
+    "indirect_jump_table": "0x42ea200",
+    "table_entries": [
+      "0x4050860",
+      "0x4050900",
+      "0x4050918",
+      "0x4050930",
+      "0x4050948",
+      "0x4050960",
+      "0x4050978",
+      "0x4050990",
+      "0x40509a8",
+      "0x40509c0",
+      "0x40509d8",
+      "0x40509f0",
+      "0x4050a08",
+      "0x4050a20",
+      "0x40508e8",
+      "0x4050848"
+    ],
+    "all_16_match_outside_ghidra_extent": true,
+    "missing_from_table": [],
+    "table_not_in_outside": []
+  },
+  "evidence": [
+    "openrow2-zword-outside-seeds-classification.json",
+    "openrow2-shader-dispatch-zword.txt",
+    "openrow2-shader-jump-table-bytes.json",
+    "openrow2-shader-jump-table-targets.json"
+  ],
+  "openrow2_authority": {
+    "names_changed": false,
+    "seeds_changed": false,
+    "assert_queue": "0 functions",
+    "checker": "llm_work.py check remains authoritative"
+  }
+}
