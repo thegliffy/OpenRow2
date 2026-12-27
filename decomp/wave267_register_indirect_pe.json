@@ -1,0 +1,221 @@
+{
+  "wave": 267,
+  "binary": {
+    "path": "/mnt/Games/SteamLibrary/steamapps/common/Saints Row 2/saintsrow2.i386",
+    "sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+    "format": "ELF32 i386 stripped"
+  },
+  "trace": {
+    "register_indirect_instruction_addresses": 450,
+    "observed_instruction_addresses": 33,
+    "unobserved_instruction_addresses": 417,
+    "unique_targets": 94,
+    "game_code_targets": 84,
+    "anonymous_pe_targets": 9,
+    "shared_library_targets": 1
+  },
+  "early_targets": {
+    "plt_hypothesis_rejected": true,
+    "plt_last_stub": "0x4009090",
+    "range": [
+      "0x4009600",
+      "0x400a600"
+    ],
+    "targets": [
+      {"target": "0x40096a0", "count": 1, "ghidra": "FUN_040096a0"},
+      {"target": "0x4009730", "count": 1, "ghidra": "FUN_04009730"},
+      {"target": "0x4009780", "count": 1, "ghidra": "FUN_04009780"},
+      {"target": "0x40097b0", "count": 1, "ghidra": "FUN_040097b0"},
+      {"target": "0x40098c0", "count": 1, "ghidra": "FUN_040098c0"},
+      {"target": "0x4009a10", "count": 1, "ghidra": "FUN_04009a10"},
+      {"target": "0x4009a60", "count": 1, "ghidra": "FUN_04009a60"},
+      {"target": "0x4009b60", "count": 1, "ghidra": "FUN_04009b60"},
+      {"target": "0x4009b90", "count": 1, "ghidra": "FUN_04009b90"},
+      {"target": "0x4009bc0", "count": 1, "ghidra": "FUN_04009bc0"},
+      {"target": "0x4009c00", "count": 1, "ghidra": "FUN_04009c00"},
+      {"target": "0x4009c50", "count": 1, "ghidra": "FUN_04009c50"},
+      {"target": "0x4009ca0", "count": 1, "ghidra": "FUN_04009ca0"},
+      {"target": "0x4009cf0", "count": 1, "ghidra": "FUN_04009cf0"},
+      {"target": "0x4009d40", "count": 1, "ghidra": "FUN_04009d40"},
+      {"target": "0x4009d90", "count": 1, "ghidra": "FUN_04009d90"},
+      {"target": "0x4009f80", "count": 1, "ghidra": "FUN_04009f80"},
+      {"target": "0x400a010", "count": 1, "ghidra": "FUN_0400a010"},
+      {"target": "0x400a0b0", "count": 1, "ghidra": "FUN_0400a0b0"},
+      {"target": "0x400a140", "count": 1, "ghidra": "FUN_0400a140"},
+      {"target": "0x400a180", "count": 1, "ghidra": "FUN_0400a180"},
+      {"target": "0x400a1e0", "count": 1, "ghidra": "FUN_0400a1e0"},
+      {"target": "0x400a240", "count": 1, "ghidra": "FUN_0400a240"},
+      {"target": "0x400a350", "count": 1, "ghidra": "FUN_0400a350"},
+      {"target": "0x400a3a0", "count": 1, "ghidra": "FUN_0400a3a0"},
+      {"target": "0x400a3f0", "count": 1, "ghidra": "FUN_0400a3f0"},
+      {"target": "0x400a420", "count": 1, "ghidra": "FUN_0400a420"},
+      {"target": "0x400a4e0", "count": 1, "ghidra": "FUN_0400a4e0"},
+      {"target": "0x400a530", "count": 1, "ghidra": "FUN_0400a530"}
+    ]
+  },
+  "pe_images": [
+    {
+      "base": "0x400000",
+      "identity": "main Windows PE executable",
+      "evidence": "import table names DSOUND, WSOCK32, KERNEL32, USER32, ADVAPI32, SHELL32, ole32, binkw32, DfEngine, X3DAudio1_4, XINPUT1_3, d3dx9_39, IMM32, d3d9, DINPUT8"
+    },
+    {"base": "0x3560000", "identity": "binkw32.dll"},
+    {"base": "0x35a0000", "identity": "DfEngine.dll"},
+    {"base": "0x3650000", "identity": "X3DAudio1_4.dll"},
+    {"base": "0x3660000", "identity": "MSVCRT.dll"},
+    {"base": "0x36a0000", "identity": "d3dx9_39.dll"},
+    {"base": "0x3a70000", "identity": "XactEngine3_2.dll"}
+  ],
+  "anonymous_targets": [
+    {
+      "image": "main_executable",
+      "image_base": "0x400000",
+      "section": ".text",
+      "target": "0xbf9f70",
+      "rva": "0x7f9f70",
+      "exact_export": [],
+      "nearest_lower_export": null,
+      "lower_delta": null,
+      "nearest_upper_export": null,
+      "upper_delta": null
+    },
+    {
+      "image": "main_executable",
+      "image_base": "0x400000",
+      "section": ".text",
+      "target": "0xbfa000",
+      "rva": "0x7fa000",
+      "exact_export": [],
+      "nearest_lower_export": null,
+      "lower_delta": null,
+      "nearest_upper_export": null,
+      "upper_delta": null
+    },
+    {
+      "image": "main_executable",
+      "image_base": "0x400000",
+      "section": ".text",
+      "target": "0xc9e22e",
+      "rva": "0x89e22e",
+      "exact_export": [],
+      "nearest_lower_export": null,
+      "lower_delta": null,
+      "nearest_upper_export": null,
+      "upper_delta": null
+    },
+    {
+      "image": "binkw32.dll",
+      "image_base": "0x3560000",
+      "section": ".text",
+      "target": "0x35624f0",
+      "rva": "0x24f0",
+      "exact_export": [],
+      "nearest_lower_export": {"index": 26, "name": "_BinkDoFrameAsyncWait@8", "rva": "0x12c0"},
+      "lower_delta": "0x1230",
+      "nearest_upper_export": {"index": 8, "name": "_BinkBufferSetDirectDraw@8", "rva": "0xa8e0"},
+      "upper_delta": "0x83f0"
+    },
+    {
+      "image": "DfEngine.dll",
+      "image_base": "0x35a0000",
+      "section": ".text",
+      "target": "0x35fe5ee",
+      "rva": "0x5e5ee",
+      "exact_export": [],
+      "nearest_lower_export": {"index": 0, "name": "CreateDFEngine", "rva": "0xc560"},
+      "lower_delta": "0x5208e",
+      "nearest_upper_export": null,
+      "upper_delta": null
+    },
+    {
+      "image": "X3DAudio1_4.dll",
+      "image_base": "0x3650000",
+      "section": ".text",
+      "target": "0x3653138",
+      "rva": "0x3138",
+      "exact_export": [],
+      "nearest_lower_export": {"index": 0, "name": "X3DAudioCalculate", "rva": "0x2ae0"},
+      "lower_delta": "0x658",
+      "nearest_upper_export": null,
+      "upper_delta": null
+    },
+    {
+      "image": "MSVCRT.dll",
+      "image_base": "0x3660000",
+      "section": ".text",
+      "target": "0x36617fd",
+      "rva": "0x17fd",
+      "exact_export": [],
+      "nearest_lower_export": {"index": 639, "name": "iswctype", "rva": "0x17c8"},
+      "lower_delta": "0x35",
+      "nearest_upper_export": {"index": 576, "name": "calloc", "rva": "0x18f9"},
+      "upper_delta": "0xfc"
+    },
+    {
+      "image": "d3dx9_39.dll",
+      "image_base": "0x36a0000",
+      "section": ".text",
+      "target": "0x3a07a41",
+      "rva": "0x367a41",
+      "exact_export": [],
+      "nearest_lower_export": {"index": 20, "name": "D3DXComputeIMTFromPerTexelSignal", "rva": "0x2c51f0"},
+      "lower_delta": "0xa2851",
+      "nearest_upper_export": null,
+      "upper_delta": null
+    },
+    {
+      "image": "XactEngine3_2.dll",
+      "image_base": "0x3a70000",
+      "section": ".text",
+      "target": "0x3aa2965",
+      "rva": "0x32965",
+      "exact_export": [],
+      "nearest_lower_export": {"index": 2, "name": "DllRegisterServer", "rva": "0x321c0"},
+      "lower_delta": "0x7a5",
+      "nearest_upper_export": null,
+      "upper_delta": null
+    }
+  ],
+  "libglx_target": {
+    "target": "0xf6a56250",
+    "library": "/usr/lib/i386-linux-gnu/libGLX.so.0.0.0",
+    "base": "0xf6a52000",
+    "offset": "0x4250",
+    "containing": [
+      [16976, 60, "glXGetCurrentDisplay"]
+    ]
+  },
+  "sigabrt": {
+    "root_cause": "ALSA initialization failure in the scratch runtime environment",
+    "evidence": [
+      "AlsaOutput::AlsaOutput at 0x041014f0 calls snd_pcm_open and calls sub_400a810 when its result is zero",
+      "sub_400a810 at 0x400a810 calls sub_402cd10, sub_402cfd0, then abort",
+      "final backtrace contains AlsaOutput::AlsaOutput, XAudio2Imp::XAudio2Imp, xaudio2_full_DllGetClassObject, and eON_CoCreateInstance"
+    ],
+    "backtrace": [
+      {"frame": 4, "address": "0x0400a850", "ghidra": "FUN_0400a850"},
+      {"frame": 5, "address": "0x041015a4", "ghidra": "AlsaOutput::AlsaOutput", "seed_entry": "0x041014f0"},
+      {"frame": 6, "address": "0x0410694f", "ghidra": "XAudio2Imp::XAudio2Imp", "seed_entry": "0x041068f0"},
+      {"frame": 7, "address": "0x04101f57", "ghidra": "xaudio2_full_DllGetClassObject", "seed_entry": "0x04101ed0"},
+      {"frame": 8, "address": "0x0416271e", "ghidra": "eON_CoCreateInstance", "seed_entry": "0x04161f90"},
+      {"frame": 9, "address": "0x00483009", "ghidra": null, "note": "main Windows PE executable .text; no ELF Ghidra mapping"}
+    ],
+    "zword_evidence": [
+      "openrow2-audio-init-zword.txt",
+      "openrow2-audio-fatal-helper-zword.txt"
+    ]
+  },
+  "remaining_blockers": [
+    "417 of 450 register-indirect instruction addresses were not observed by the runtime trace",
+    "No anonymous PE target exactly matches an exported function RVA; their internal .text function identities remain unresolved",
+    "The active compatibility loader/prefix for the Windows PE images is not established",
+    "The 1,813 zword-only starts outside OpenRow2 seeds still require classification",
+    "Existing zword sweep warnings remain unchanged"
+  ],
+  "openrow2_authority": {
+    "names_changed": false,
+    "seeds_changed": false,
+    "assert_queue": "0 functions",
+    "checker": "llm_work.py check remains authoritative"
+  }
+}
