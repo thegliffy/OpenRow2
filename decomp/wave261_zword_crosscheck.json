@@ -1,0 +1,1175 @@
+{
+  "wave": 261,
+  "date": "2026-12-27",
+  "binary": {
+    "path_on_glifftop": "/mnt/Games/SteamLibrary/steamapps/common/Saints Row 2/saintsrow2.i386",
+    "sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+    "format": "ELF32 i386 stripped",
+    "size": 4264848
+  },
+  "zword": {
+    "version": "0.2.6",
+    "commit": "9c99967111a8",
+    "archive_sha256": "4191ebc6cee2c2a2ac8c2f4d3767d8c11aab565e17c660b9229c763c77bc406f",
+    "install_on_glifftop": "/home/gliffy/.cache/zword-install/zword"
+  },
+  "summary": {
+    "targets": 24,
+    "batches": 2,
+    "seed_names_matched": 24,
+    "seed_evidence_rows_total": 41,
+    "zword_reference_matches": 22,
+    "text_decompiles": 24,
+    "reference_index": "unsupported_architecture for i386 strings-xrefs; find-string reference index is partial",
+    "renames": 0,
+    "board": "5,197 / 9,221 (unchanged)"
+  },
+  "results": [
+    {
+      "entry": "040091e0",
+      "current_name": "google_breakpad::LineReader::PopLine",
+      "signature": "google_breakpad::LineReader::PopLine",
+      "evidence": "void google_breakpad::LineReader::PopLine(unsigned int)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 3,
+      "strings": [
+        {
+          "address": "0x439ca80",
+          "functions": [],
+          "references_total": 0,
+          "text": "void google_breakpad::LineReader::PopLine(unsigned int)"
+        },
+        {
+          "address": "0x439cd60",
+          "functions": [],
+          "references_total": 0,
+          "text": "void google_breakpad::LineReader::PopLine(unsigned int)"
+        },
+        {
+          "address": "0x439d320",
+          "functions": [],
+          "references_total": 0,
+          "text": "void google_breakpad::LineReader::PopLine(unsigned int)"
+        }
+      ],
+      "reference_match": false,
+      "reference_matches": [],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 623,
+      "decompile_sha256": "76c85e5d4c8fb2aab45d9943238f9a99cd8b1f230b5a68994155429f7c288f2c",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/040091e0.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 2
+    },
+    {
+      "entry": "040092ee",
+      "current_name": "google_breakpad::ProcCpuInfoReader::GetValueAndLen",
+      "signature": "google_breakpad::ProcCpuInfoReader::GetValueAndLen",
+      "evidence": "const char* google_breakpad::ProcCpuInfoReader::GetValueAndLen(size_t*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x439d380",
+          "functions": [],
+          "references_total": 0,
+          "text": "const char* google_breakpad::ProcCpuInfoReader::GetValueAndLen(size_t*)"
+        }
+      ],
+      "reference_match": false,
+      "reference_matches": [],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 623,
+      "decompile_sha256": "ccaf8df1d29c5ddbbddb550470151c640652975ab1b7e4904744984b95964c94",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/040092ee.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 2
+    },
+    {
+      "entry": "0400f000",
+      "current_name": "eON_Cursor::CursorData::FillInFromFile",
+      "signature": "eON_Cursor::CursorData::FillInFromFile",
+      "evidence": "bool eON_Cursor::CursorData::FillInFromFile(HANDLE)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42d6900",
+          "functions": [
+            {
+              "address": "0x400f000",
+              "confidence": "unwind_table",
+              "end": "0x400f350",
+              "extent": "next_start",
+              "sites": [
+                "0x400f274"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "bool eON_Cursor::CursorData::FillInFromFile(HANDLE)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42d6900",
+          "function_address": "0x400f000",
+          "sites": [
+            "0x400f274"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 7627,
+      "decompile_sha256": "73d0051e45afc465b83e27e76662db56d0d844ce803c6deece3781027285d2a6",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/0400f000.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0400f690",
+      "current_name": "eON_FileSystem::winToPosixPath",
+      "signature": "eON_FileSystem::winToPosixPath",
+      "evidence": "std::string eON_FileSystem::winToPosixPath(const string&)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42d6b00",
+          "functions": [
+            {
+              "address": "0x400f690",
+              "confidence": "unwind_table",
+              "end": "0x400f6e0",
+              "extent": "next_start",
+              "sites": [
+                "0x400f69a"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "std::string eON_FileSystem::winToPosixPath(const string&)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42d6b00",
+          "function_address": "0x400f690",
+          "sites": [
+            "0x400f69a"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 415,
+      "decompile_sha256": "75c0e129d2f757e140cc18ab759dfd7f18e69f1c3330d8a84fe166d997003521",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/0400f690.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "04010020",
+      "current_name": "GamepadMapping::InitializeFromMappingString",
+      "signature": "GamepadMapping::InitializeFromMappingString",
+      "evidence": "bool GamepadMapping::InitializeFromMappingString(const char*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42da000",
+          "functions": [
+            {
+              "address": "0x4010020",
+              "confidence": "unwind_table",
+              "end": "0x4010440",
+              "extent": "next_start",
+              "sites": [
+                "0x40103ea"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "bool GamepadMapping::InitializeFromMappingString(const char*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42da000",
+          "function_address": "0x4010020",
+          "sites": [
+            "0x40103ea"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 10936,
+      "decompile_sha256": "a43747b974882112634e54cbdaa7a4f5769c8f2cb35bfa7b225ba658e03bbec5",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/04010020.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "04015720",
+      "current_name": "eON_CursorLinux::CreateFromARGBData",
+      "signature": "eON_CursorLinux::CreateFromARGBData",
+      "evidence": "virtual bool eON_CursorLinux::CreateFromARGBData(const void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dc400",
+          "functions": [
+            {
+              "address": "0x4015720",
+              "confidence": "unwind_table",
+              "end": "0x40159d0",
+              "extent": "next_start"
+            }
+          ],
+          "references_total": 3,
+          "text": "virtual bool eON_CursorLinux::CreateFromARGBData(const void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dc400",
+          "function_address": "0x4015720",
+          "sites": []
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 9303,
+      "decompile_sha256": "c3b8d0496bb8de41ba5b3512f2ffb98668223b539ff794ee69ab7a5eded6d963",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/04015720.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 3
+    },
+    {
+      "entry": "04015140",
+      "current_name": "eON_CursorLinux::CreateFromBitPlanes",
+      "signature": "eON_CursorLinux::CreateFromBitPlanes",
+      "evidence": "virtual bool eON_CursorLinux::CreateFromBitPlanes(const void*, const void*, uint32_t, uint32_t, uint32_t, uint32_t)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dc4c0",
+          "functions": [
+            {
+              "address": "0x4015140",
+              "confidence": "unwind_table",
+              "end": "0x4015370",
+              "extent": "next_start"
+            }
+          ],
+          "references_total": 3,
+          "text": "virtual bool eON_CursorLinux::CreateFromBitPlanes(const void*, const void*, uint32_t, uint32_t, uint32_t, uint32_t)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dc4c0",
+          "function_address": "0x4015140",
+          "sites": []
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 6401,
+      "decompile_sha256": "0057d0b53973a5f7138a95b055092e6ae4c3c6b14c7e21cc0d2d14a434064a5e",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/04015140.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 3
+    },
+    {
+      "entry": "04015370",
+      "current_name": "eON_CursorLinux::CreateFromHIcon",
+      "signature": "eON_CursorLinux::CreateFromHIcon",
+      "evidence": "virtual int32_t eON_CursorLinux::CreateFromHIcon(HICON)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dc480",
+          "functions": [
+            {
+              "address": "0x4015370",
+              "confidence": "unwind_table",
+              "end": "0x4015720",
+              "extent": "next_start"
+            }
+          ],
+          "references_total": 3,
+          "text": "virtual int32_t eON_CursorLinux::CreateFromHIcon(HICON)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dc480",
+          "function_address": "0x4015370",
+          "sites": []
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 13006,
+      "decompile_sha256": "779e4debbfebb7094567ecf4cfd7b752ee3e7028f8244f72f328c6436dd277b8",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/04015370.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 3
+    },
+    {
+      "entry": "04015ba0",
+      "current_name": "eON_CursorLinux::LoadCursorImageFromOpenFile",
+      "signature": "eON_CursorLinux::LoadCursorImageFromOpenFile",
+      "evidence": "virtual bool eON_CursorLinux::LoadCursorImageFromOpenFile(HANDLE, int32_t, int32_t, uint32_t)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dc540",
+          "functions": [
+            {
+              "address": "0x4015ba0",
+              "confidence": "unwind_table",
+              "end": "0x4016990",
+              "extent": "next_start"
+            }
+          ],
+          "references_total": 8,
+          "text": "virtual bool eON_CursorLinux::LoadCursorImageFromOpenFile(HANDLE, int32_t, int32_t, uint32_t)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dc540",
+          "function_address": "0x4015ba0",
+          "sites": []
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 43168,
+      "decompile_sha256": "b45c52886f784316f9ee158c8e090b4857f6ab62f38cb2036f9a2e0344988be5",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/04015ba0.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 8
+    },
+    {
+      "entry": "04015a50",
+      "current_name": "eON_CursorLinux::SetStandardCursor",
+      "signature": "eON_CursorLinux::SetStandardCursor",
+      "evidence": "virtual void eON_CursorLinux::SetStandardCursor()",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dc3c0",
+          "functions": [
+            {
+              "address": "0x4015a50",
+              "confidence": "unwind_table",
+              "end": "0x4015ab0",
+              "extent": "next_start",
+              "sites": [
+                "0x4015a70"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "virtual void eON_CursorLinux::SetStandardCursor()"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dc3c0",
+          "function_address": "0x4015a50",
+          "sites": [
+            "0x4015a70"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 621,
+      "decompile_sha256": "4eebe984e54adb24c6dfe7e5b2ae0ac0fd3dac43ada6514f85090f063f272149",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/04015a50.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401a1a0",
+      "current_name": "eON_FileSystem::windowsRegistryPathMacPlist",
+      "signature": "eON_FileSystem::windowsRegistryPathMacPlist",
+      "evidence": "const char* eON_FileSystem::windowsRegistryPathMacPlist()",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dcc00",
+          "functions": [
+            {
+              "address": "0x401a1a0",
+              "confidence": "unwind_table",
+              "end": "0x401a1d0",
+              "extent": "next_start",
+              "sites": [
+                "0x401a1a6"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "const char* eON_FileSystem::windowsRegistryPathMacPlist()"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dcc00",
+          "function_address": "0x401a1a0",
+          "sites": [
+            "0x401a1a6"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 383,
+      "decompile_sha256": "f9ff2300ba44dce60d860c3302278bb884d404dfb5334a5ea02a1ed0ebe5dfde",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/0401a1a0.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401bb90",
+      "current_name": "LinuxDevice::UpdateControlValues",
+      "signature": "LinuxDevice::UpdateControlValues",
+      "evidence": "void LinuxDevice::UpdateControlValues(eON_GamepadLinux*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dd880",
+          "functions": [
+            {
+              "address": "0x401bb90",
+              "confidence": "unwind_table",
+              "end": "0x401bef0",
+              "extent": "next_start",
+              "sites": [
+                "0x401beaf"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "void LinuxDevice::UpdateControlValues(eON_GamepadLinux*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dd880",
+          "function_address": "0x401bb90",
+          "sites": [
+            "0x401beaf"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 10181,
+      "decompile_sha256": "aecbae47550cc53638376e6d9d20178282a4d9e1dda0da2573f486678c2539a5",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck/0401bb90.txt",
+      "batch": 1,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401a1e0",
+      "current_name": "LinuxDevice::UpdateForceFeedback",
+      "signature": "LinuxDevice::UpdateForceFeedback",
+      "evidence": "void LinuxDevice::UpdateForceFeedback(WORD, WORD)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dd900",
+          "functions": [
+            {
+              "address": "0x401a1e0",
+              "confidence": "unwind_table",
+              "end": "0x401a590",
+              "extent": "next_start",
+              "sites": [
+                "0x401a458"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "void LinuxDevice::UpdateForceFeedback(WORD, WORD)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dd900",
+          "function_address": "0x401a1e0",
+          "sites": [
+            "0x401a458"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 8561,
+      "decompile_sha256": "03acf53c7d76b4123c50b06c9f6e69594ddc8a6179a1f0aca67d46b189b845e8",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0401a1e0.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401b730",
+      "current_name": "eON_GamepadLinux::ControlValueUpdate",
+      "signature": "eON_GamepadLinux::ControlValueUpdate",
+      "evidence": "void eON_GamepadLinux::ControlValueUpdate(int, int, int)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42dd8c0",
+          "functions": [
+            {
+              "address": "0x401b730",
+              "confidence": "unwind_table",
+              "end": "0x401baf0",
+              "extent": "next_start",
+              "sites": [
+                "0x401b95b"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "void eON_GamepadLinux::ControlValueUpdate(int, int, int)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42dd8c0",
+          "function_address": "0x401b730",
+          "sites": [
+            "0x401b95b"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 10494,
+      "decompile_sha256": "f049b17df325c7533417d9b70dc13498f2dc9a3cdb8b207969634239dcfefd98",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0401b730.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "040201a0",
+      "current_name": "OpenGLWrapperLinux::ChangeWindow",
+      "signature": "OpenGLWrapperLinux::ChangeWindow",
+      "evidence": "virtual bool OpenGLWrapperLinux::ChangeWindow(eON_Window*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e07c0",
+          "functions": [
+            {
+              "address": "0x40201a0",
+              "confidence": "unwind_table",
+              "end": "0x4020320",
+              "extent": "next_start",
+              "sites": [
+                "0x4020282"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "virtual bool OpenGLWrapperLinux::ChangeWindow(eON_Window*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e07c0",
+          "function_address": "0x40201a0",
+          "sites": [
+            "0x4020282"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 4378,
+      "decompile_sha256": "880136c0549760dd61a649dc69129c938410ca52536b5be2224b3c07f926b5b5",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/040201a0.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401f930",
+      "current_name": "OpenGLWrapperLinux::EnableDebugOutput",
+      "signature": "OpenGLWrapperLinux::EnableDebugOutput",
+      "evidence": "virtual void OpenGLWrapperLinux::EnableDebugOutput()",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e0900",
+          "functions": [
+            {
+              "address": "0x401f930",
+              "confidence": "unwind_table",
+              "end": "0x401fb60",
+              "extent": "next_start",
+              "sites": [
+                "0x401fa28"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "virtual void OpenGLWrapperLinux::EnableDebugOutput()"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e0900",
+          "function_address": "0x401f930",
+          "sites": [
+            "0x401fa28"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 4618,
+      "decompile_sha256": "70a95cc710bcae3d5d57ce600339a69c93a63bd0618aff47903155672d306025",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0401f930.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401fb60",
+      "current_name": "OpenGLWrapperLinux::MakeCurrent",
+      "signature": "OpenGLWrapperLinux::MakeCurrent",
+      "evidence": "virtual void OpenGLWrapperLinux::MakeCurrent(OpenGLContext*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e0800",
+          "functions": [
+            {
+              "address": "0x401fb60",
+              "confidence": "unwind_table",
+              "end": "0x401fc10",
+              "extent": "next_start",
+              "sites": [
+                "0x401fb9c"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "virtual void OpenGLWrapperLinux::MakeCurrent(OpenGLContext*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e0800",
+          "function_address": "0x401fb60",
+          "sites": [
+            "0x401fb9c"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 2274,
+      "decompile_sha256": "149b097c4433930391ea49cc6b07af368b28f4dbd35781f32f0a9cd89523a48b",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0401fb60.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "040237f0",
+      "current_name": "OpenGLWrapperLinux::Open",
+      "signature": "OpenGLWrapperLinux::Open",
+      "evidence": "OpenGLWrapperLinux::Open: Window = %p, NeedColorToBeFloat = %s, ColorSize = %d, AlphaSize = %d, DepthSize = %d, StencilSize = %d, %susing OpenGL Core",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e0300",
+          "functions": [
+            {
+              "address": "0x40237f0",
+              "confidence": "unwind_table",
+              "end": "0x40239c0",
+              "extent": "next_start",
+              "sites": [
+                "0x402384f"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "OpenGLWrapperLinux::Open: Window = %p, NeedColorToBeFloat = %s, ColorSize = %d, AlphaSize = %d, DepthSize = %d, StencilSize = %d, %susing OpenGL Core"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e0300",
+          "function_address": "0x40237f0",
+          "sites": [
+            "0x402384f"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 6265,
+      "decompile_sha256": "758dc919709c5b8a62d61b7bd825504a77d4b0560c1de661ce263004b3c07a40",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/040237f0.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0401f850",
+      "current_name": "OpenGLWrapperLinux::ReleaseContext",
+      "signature": "OpenGLWrapperLinux::ReleaseContext",
+      "evidence": "virtual void OpenGLWrapperLinux::ReleaseContext(OpenGLContext*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e0840",
+          "functions": [
+            {
+              "address": "0x401f850",
+              "confidence": "unwind_table",
+              "end": "0x401f910",
+              "extent": "next_start",
+              "sites": [
+                "0x401f8ae"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "virtual void OpenGLWrapperLinux::ReleaseContext(OpenGLContext*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e0840",
+          "function_address": "0x401f850",
+          "sites": [
+            "0x401f8ae"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 2222,
+      "decompile_sha256": "3e02a4ac35affeb4a6fd7a470f568f109601660c55c440a5e283eb21955a2765",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0401f850.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0402df70",
+      "current_name": "eON_MapOfBits::ClearRange",
+      "signature": "eON_MapOfBits::ClearRange",
+      "evidence": "void eON_MapOfBits::ClearRange(DWORD, DWORD)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e21c0",
+          "functions": [
+            {
+              "address": "0x402df70",
+              "confidence": "unwind_table",
+              "end": "0x402e0a0",
+              "extent": "next_start"
+            }
+          ],
+          "references_total": 2,
+          "text": "void eON_MapOfBits::ClearRange(DWORD, DWORD)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e21c0",
+          "function_address": "0x402df70",
+          "sites": []
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 2196,
+      "decompile_sha256": "88146af56c60f350dbb1b162f15a861997b55b9fee04f64190f48e440927e230",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0402df70.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 2
+    },
+    {
+      "entry": "0402de50",
+      "current_name": "eON_MapOfBits::SetRange",
+      "signature": "eON_MapOfBits::SetRange",
+      "evidence": "void eON_MapOfBits::SetRange(DWORD, DWORD)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e2180",
+          "functions": [
+            {
+              "address": "0x402de50",
+              "confidence": "unwind_table",
+              "end": "0x402df70",
+              "extent": "next_start"
+            }
+          ],
+          "references_total": 2,
+          "text": "void eON_MapOfBits::SetRange(DWORD, DWORD)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e2180",
+          "function_address": "0x402de50",
+          "sites": []
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 2208,
+      "decompile_sha256": "a2f78731d5452c2dd25cbcfd41c1819bd2acd9f8eb59a20a9e36bd2099b6781e",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0402de50.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 2
+    },
+    {
+      "entry": "04030280",
+      "current_name": "eON_TrackingManager::GetIndent",
+      "signature": "eON_TrackingManager::GetIndent",
+      "evidence": "unsigned int eON_TrackingManager::GetIndent()",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e2a20",
+          "functions": [
+            {
+              "address": "0x4030280",
+              "confidence": "unwind_table",
+              "end": "0x4030320",
+              "extent": "next_start",
+              "sites": [
+                "0x40302df"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "unsigned int eON_TrackingManager::GetIndent()"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e2a20",
+          "function_address": "0x4030280",
+          "sites": [
+            "0x40302df"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 1773,
+      "decompile_sha256": "71a86f3b43b582eb1b441b7c7d6e5e5f5f871da8b931a41dd3094a6167ff7f1d",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/04030280.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "040312e0",
+      "current_name": "AES::KeyExpansion",
+      "signature": "AES::KeyExpansion",
+      "evidence": "void AES::KeyExpansion(const uint8_t*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42e2b80",
+          "functions": [
+            {
+              "address": "0x40312e0",
+              "confidence": "unwind_table",
+              "end": "0x4031570",
+              "extent": "next_start",
+              "sites": [
+                "0x403153e"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "void AES::KeyExpansion(const uint8_t*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42e2b80",
+          "function_address": "0x40312e0",
+          "sites": [
+            "0x403153e"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 4695,
+      "decompile_sha256": "94d6f412841c42042d8f011b7133c3673b1de3e7452fc937c2d7b7d50bd2808c",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/040312e0.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    },
+    {
+      "entry": "0405b220",
+      "current_name": "eON_ShaderData::GenerateGLSLDeclarations",
+      "signature": "eON_ShaderData::GenerateGLSLDeclarations",
+      "evidence": "void eON_ShaderData::GenerateGLSLDeclarations(TextBuffer*)",
+      "find_string_rc": 0,
+      "find_string_status": "partial",
+      "find_string_total": 1,
+      "strings": [
+        {
+          "address": "0x42eb5e0",
+          "functions": [
+            {
+              "address": "0x405b220",
+              "confidence": "unwind_table",
+              "end": "0x405bf50",
+              "extent": "next_start",
+              "sites": [
+                "0x405bce7"
+              ]
+            }
+          ],
+          "references_total": 1,
+          "text": "void eON_ShaderData::GenerateGLSLDeclarations(TextBuffer*)"
+        }
+      ],
+      "reference_match": true,
+      "reference_matches": [
+        {
+          "string_address": "0x42eb5e0",
+          "function_address": "0x405b220",
+          "sites": [
+            "0x405bce7"
+          ]
+        }
+      ],
+      "decompile_rc": 0,
+      "decompile_kind": "text",
+      "decompile_status": null,
+      "decompile_message": null,
+      "decompile_bytes": 42740,
+      "decompile_sha256": "a069f6f45ccce9ec8adc0f0ffe689214b5deca7b968ab54884eba6ee860a1cbf",
+      "evidence_in_decompile": false,
+      "signature_in_decompile": false,
+      "decompile_stderr": "",
+      "body_path": "/home/gliffy/.cache/zword-crosscheck2/0405b220.txt",
+      "batch": 2,
+      "seed_name_ok": true,
+      "seed_evidence_rows": 1
+    }
+  ]
+}
