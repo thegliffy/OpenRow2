@@ -1,0 +1,101 @@
+{
+  "wave": 286,
+  "status": "BOUNDED_COMPILED_BEHAVIOURAL_MATCH",
+  "scope": "Internal helper 0x00cb2720 with nonzero signed 64-bit numerator and divisor. The 64-bit-divisor path is limited to quotients fitting 32 bits. Zero divisors, division overflow, and INT64_MIN edge cases are excluded.",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "calling_convention": {
+    "entry": "0x00cb2720",
+    "arguments": "Four stack dwords: numerator low/high, divisor low/high (16 bytes total)",
+    "return": "EDX:EAX = quotient high/low",
+    "cleanup": "stdcall ret 0x10",
+    "expected_final_esp": "0x10018014",
+    "observed_callers": ["0x00c19544", "0x00c195b1"]
+  },
+  "helper_evidence": [
+    "0x00cb2720 pushes edi/esi/ebx and initializes edi as a negative-input count",
+    "0x00cb2725 tests numerator high dword sign and negates the 64-bit numerator when negative",
+    "0x00cb2741 tests divisor high dword sign and negates the 64-bit divisor when negative",
+    "0x00cb275d with divisor high=0 uses high-first 32-bit div instructions",
+    "0x00cb2779 with divisor high!=0 shifts numerator/divisor right until divisor high=0, divides, then corrects the quotient by multiplying by the original divisor",
+    "0x00cb27ba restores a negative quotient when exactly one input was negative",
+    "0x00cb27c7 ret 0x10"
+  ],
+  "arithmetic": {
+    "model": "Compute unsigned magnitudes, divide magnitude(numerator) by magnitude(divisor), and negate the quotient bit pattern when exactly one input is negative.",
+    "cases_1_to_5": "32-bit-divisor path after magnitude normalization",
+    "case_6": "64-bit-divisor path with quotient 1"
+  },
+  "emulation": {
+    "engine": "Unicorn 2.1.4, x86 32-bit",
+    "section_mapping": "All six raw PE sections mapped at preferred virtual addresses",
+    "mapped_sections": [".text", ".rdata", ".data", ".tls", ".rsrc", ".reloc"],
+    "stack": "0x10000000, 0x20000 bytes",
+    "entry_esp": "0x10018000",
+    "return_sentinel": "0x30000000",
+    "external_stubs": "None; the bounded case invokes the internal helper directly"
+  },
+  "compiled_model": {
+    "source": "tools/wave286_timing_division_model.c",
+    "harness": "tools/wave286_timing_division_diff.py",
+    "toolchain": "i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror",
+    "execution": "Wine on glifftop"
+  },
+  "cases": [
+    {
+      "case": {"numerator": 1000, "divisor": 10, "numeratorLow": "0x000003e8", "numeratorHigh": "0x00000000", "divisorLow": "0x0000000a", "divisorHigh": "0x00000000"},
+      "original": {"numerator": "0x00000000000003e8", "divisor": "0x000000000000000a", "quotientLow": "0x00000064", "quotientHigh": "0x00000000", "eip": "0x30000000", "esp": "0x10018014", "instructionCount": 27},
+      "compiled": {"numeratorLow": "0x000003e8", "numeratorHigh": "0x00000000", "divisorLow": "0x0000000a", "divisorHigh": "0x00000000", "quotientLow": "0x00000064", "quotientHigh": "0x00000000"},
+      "expectedQuotient": "0x0000000000000064",
+      "match": true
+    },
+    {
+      "case": {"numerator": -1000, "divisor": 10, "numeratorLow": "0xfffffc18", "numeratorHigh": "0xffffffff", "divisorLow": "0x0000000a", "divisorHigh": "0x00000000"},
+      "original": {"numerator": "0xfffffffffffffc18", "divisor": "0x000000000000000a", "quotientLow": "0xffffff9c", "quotientHigh": "0xffffffff", "eip": "0x30000000", "esp": "0x10018014", "instructionCount": 37},
+      "compiled": {"numeratorLow": "0xfffffc18", "numeratorHigh": "0xffffffff", "divisorLow": "0x0000000a", "divisorHigh": "0x00000000", "quotientLow": "0xffffff9c", "quotientHigh": "0xffffffff"},
+      "expectedQuotient": "0xffffffffffffff9c",
+      "match": true
+    },
+    {
+      "case": {"numerator": 1000, "divisor": -10, "numeratorLow": "0x000003e8", "numeratorHigh": "0x00000000", "divisorLow": "0xfffffff6", "divisorHigh": "0xffffffff"},
+      "original": {"numerator": "0x00000000000003e8", "divisor": "0xfffffffffffffff6", "quotientLow": "0xffffff9c", "quotientHigh": "0xffffffff", "eip": "0x30000000", "esp": "0x10018014", "instructionCount": 37},
+      "compiled": {"numeratorLow": "0x000003e8", "numeratorHigh": "0x00000000", "divisorLow": "0xfffffff6", "divisorHigh": "0xffffffff", "quotientLow": "0xffffff9c", "quotientHigh": "0xffffffff"},
+      "expectedQuotient": "0xffffffffffffff9c",
+      "match": true
+    },
+    {
+      "case": {"numerator": -1000, "divisor": -10, "numeratorLow": "0xfffffc18", "numeratorHigh": "0xffffffff", "divisorLow": "0xfffffff6", "divisorHigh": "0xffffffff"},
+      "original": {"numerator": "0xfffffffffffffc18", "divisor": "0xfffffffffffffff6", "quotientLow": "0x00000064", "quotientHigh": "0x00000000", "eip": "0x30000000", "esp": "0x10018014", "instructionCount": 41},
+      "compiled": {"numeratorLow": "0xfffffc18", "numeratorHigh": "0xffffffff", "divisorLow": "0xfffffff6", "divisorHigh": "0xffffffff", "quotientLow": "0x00000064", "quotientHigh": "0x00000000"},
+      "expectedQuotient": "0x0000000000000064",
+      "match": true
+    },
+    {
+      "case": {"numerator": 4294967296, "divisor": 16, "numeratorLow": "0x00000000", "numeratorHigh": "0x00000001", "divisorLow": "0x00000010", "divisorHigh": "0x00000000"},
+      "original": {"numerator": "0x0000000100000000", "divisor": "0x0000000000000010", "quotientLow": "0x10000000", "quotientHigh": "0x00000000", "eip": "0x30000000", "esp": "0x10018014", "instructionCount": 27},
+      "compiled": {"numeratorLow": "0x00000000", "numeratorHigh": "0x00000001", "divisorLow": "0x00000010", "divisorHigh": "0x00000000", "quotientLow": "0x10000000", "quotientHigh": "0x00000000"},
+      "expectedQuotient": "0x0000000010000000",
+      "match": true
+    },
+    {
+      "case": {"numerator": 4294967296, "divisor": 4294967296, "numeratorLow": "0x00000000", "numeratorHigh": "0x00000001", "divisorLow": "0x00000000", "divisorHigh": "0x00000001"},
+      "original": {"numerator": "0x0000000100000000", "divisor": "0x0000000100000000", "quotientLow": "0x00000001", "quotientHigh": "0x00000000", "eip": "0x30000000", "esp": "0x10018014", "instructionCount": 43},
+      "compiled": {"numeratorLow": "0x00000000", "numeratorHigh": "0x00000001", "divisorLow": "0x00000000", "divisorHigh": "0x00000001", "quotientLow": "0x00000001", "quotientHigh": "0x00000000"},
+      "expectedQuotient": "0x0000000000000001",
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "limitations": [
+    "Only the six listed nonzero-divisor cases are claimed.",
+    "Zero divisors, division overflow, and INT64_MIN edge cases are excluded.",
+    "The 64-bit-divisor path is claimed only for a quotient fitting 32 bits.",
+    "No camera mathematics or other game subsystem is claimed.",
+    "No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project are changed."
+  ]
+}
