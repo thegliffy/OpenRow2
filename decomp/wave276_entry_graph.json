@@ -1,0 +1,105 @@
+{
+  "wave": 276,
+  "title": "Bounded main-PE entry graph and runtime callback baseline",
+  "scope": "Documentation/evidence only; no OpenRow2 names or seeds changed.",
+  "images": {
+    "disk_pe": {
+      "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+      "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+      "format": "PE32 i386",
+      "image_base": "0x00400000",
+      "entry_rva": "0x0089e22e",
+      "entry_preferred_address": "0x00c9e22e"
+    },
+    "runtime_dump": {
+      "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/dump-main-pe-full.bin",
+      "sha256": "963781dced3df2a860eea2603648c2fdf1d373ee9144e8e213f4bda16d7e5e98",
+      "mapping_base": "0x00400000",
+      "size": "0x3159000"
+    }
+  },
+  "address_mapping": "preferred VA = image_base + section RVA; runtime dump offset = runtime VA - 0x00400000. Disk PE raw offsets are not interchangeable with runtime offsets for virtual-only .data bytes.",
+  "nodes": [
+    {
+      "address": "0x00c9e22e",
+      "role": "image entry / CRT startup candidate",
+      "identity_confidence": "inferred",
+      "evidence": "PE AddressOfEntryPoint RVA 0x89e22e; zword role image_entry; CRT labels are not observed symbols."
+    },
+    {
+      "address": "0x00520ba0",
+      "role": "CRT-called application routine candidate",
+      "identity_confidence": "candidate_not_exact_WinMain_symbol"
+    },
+    {
+      "address": "0x00bf9f70",
+      "role": "IME helper window procedure",
+      "identity_confidence": "runtime-registration evidence"
+    },
+    {
+      "address": "0x00bfa000",
+      "role": "SR2 main window procedure",
+      "identity_confidence": "runtime-registration evidence"
+    },
+    {
+      "address": "0x00c10cd0",
+      "role": "input/message callback",
+      "identity_confidence": "runtime table pointer"
+    },
+    {
+      "address": "0x00c1eff0",
+      "role": "input/message callback",
+      "identity_confidence": "runtime table pointer"
+    }
+  ],
+  "verified_edges": [
+    {
+      "from": "0x00c9e22e",
+      "via": "0x00c9e1c0",
+      "to": "0x00520ba0",
+      "kind": "direct_call",
+      "evidence": "objdump: call 0x520ba0; preceding pushes include 0x00400000 and other application arguments. Exact WinMain/main symbol is not established."
+    },
+    {
+      "from": "0x00bfa000",
+      "via": "0x0520ff4-0x521063",
+      "to": "0x00c10cd0",
+      "kind": "callback_registration_write",
+      "evidence": "disassembly loads 0xc10cd0 into esi and writes it through table base 0x2346d18 indexed by count at 0x252a420; mapped dump count=2 and table[0]=0xc10cd0."
+    },
+    {
+      "from": "0x00bfa000",
+      "via": "0x0520ff4-0x521063",
+      "to": "0x00c1eff0",
+      "kind": "callback_table_runtime_entry",
+      "evidence": "mapped dump table[1] at 0x2346d1c contains 0xc1eff0; registration site for this second entry was not fully traced in this bounded pass."
+    },
+    {
+      "from": "0x00bfa000",
+      "via": "0xbfa024-0xbfa029",
+      "to": "indirect callback table entries",
+      "kind": "indirect_call",
+      "evidence": "objdump: mov (%edi),%ecx; push arguments; call *%ecx; loop bound is dword at 0x252a420."
+    }
+  ],
+  "runtime_table": {
+    "count_address": "0x0252a420",
+    "count": 2,
+    "table_address": "0x02346d18",
+    "entries": [
+      {"index": 0, "address": "0x02346d18", "pointer": "0x00c10cd0", "rva": "0x00810cd0"},
+      {"index": 1, "address": "0x02346d1c", "pointer": "0x00c1eff0", "rva": "0x0081eff0"}
+    ],
+    "source": "dump-main-pe-full.bin offsets 0x212a420 and 0x1f46d18"
+  },
+  "window_evidence": [
+    "0x00bf9f70 and 0x00bfa000 were previously resolved by RegisterClassExA/CreateWindowExA runtime evidence; this pass does not claim exact source-level symbol names.",
+    "0x00bfa000 disassembly contains stdcall-shaped ret 0x10 paths and indirect dispatch through the callback table.",
+    "0x00bf9f70 disassembly contains message comparisons and helper calls; its exact source-level symbol remains unconfirmed."
+  ],
+  "limitations": [
+    "Bounded graph only; not a complete main-PE execution graph.",
+    "The second callback's registration instruction sequence was not fully traced; only its runtime table pointer is verified.",
+    "No original Windows release comparison, runtime baseline beyond the saved dump, type recovery, input-flow reconstruction, or compiled subsystem proof is claimed."
+  ]
+}
