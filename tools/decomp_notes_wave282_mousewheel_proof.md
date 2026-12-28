@@ -4,9 +4,11 @@
 
 The callback-1 `WM_MOUSEWHEEL` path was reconstructed, compiled as a Windows i386
 executable, and behaviourally compared with the original main PE under Unicorn.
-All eight cases matched the accumulator, target-path flag, and critical-section
-stub counts. This is a bounded proof for message `0x020a`, not a reconstruction
-of the other callback message paths.
+All eight cases matched the accumulator, exact input rows, target-path flag,
+critical-section stub counts, sentinel EIP, and final ESP. Each saved case also
+records the original instruction count and mapped PE sections. This is a bounded
+proof for message `0x020a`, not a reconstruction of the other callback message
+paths.
 
 ## Input and dispatch evidence
 
@@ -30,10 +32,17 @@ https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-mousewheel
 
 ## Differential method
 
-The original PE is mapped section-by-section at preferred virtual addresses.
-The two critical-section IAT slots are redirected to single-`ret` stubs on a
-separate executable page. A return sentinel stops each emulation. The compiled
-C model runs the same eight cases under Wine on glifftop.
+The harness parses the PE header's actual image base (`0x00400000`) and maps all
+six sections (`.text`, `.rdata`, `.data`, `.tls`, `.rsrc`, `.reloc`) at their
+preferred virtual addresses. The two critical-section IAT slots are redirected
+to single-`ret` stubs on a separate executable page. A return sentinel stops
+each emulation, and the final ESP is checked as entry ESP plus four because the
+callback uses a plain `ret`; the caller separately cleans its three arguments.
+The compiled C model runs the same eight cases under Wine on glifftop.
+
+The proof does not claim full register/memory equivalence or exact control-flow
+traces outside this instrumented path. The original trace is bounded to 24
+instructions with one target visit and one enter/leave stub per case.
 
 Cases cover zero delta, ignored low `wParam` bits, positive deltas, the maximum
 positive 16-bit delta, negative deltas, and 32-bit accumulator wraparound.
