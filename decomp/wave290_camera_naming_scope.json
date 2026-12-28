@@ -1,0 +1,30 @@
+{
+  "wave": 290,
+  "title": "Camera precision-scope revalidation and naming-park decision",
+  "status": "SCOPE_REVALIDATED_NAMING_PARKED",
+  "date": "2026-12-28",
+  "camera_scope": {
+    "routine": "0x008a9020",
+    "alternate_rets": ["0x008a9087", "0x008a90a3"],
+    "final_ret": "0x008a90b0",
+    "existing_proof": "decomp/wave287_camera_math_proof.json",
+    "arithmetic_claim": "The existing bounded proof models the observed float32 rounding at each x87 arithmetic step. Hardware 80-bit x87 behavior is excluded; no hardware-exact claim is made.",
+    "fresh_validation": {
+      "compiled_differential": {"all_match": true, "cases": 22},
+      "deterministic_random_probe": {"cases": 50, "mismatches": 0},
+      "sources": "Text harness/model copied from the current repository to /home/gliffy/.cache/zword-wave290 on glifftop; strict i386 build with -mfpmath=387 -fno-fast-math."
+    },
+    "decision": "Keep the existing wave 287 bounded proof and exclusions. No emulator switch, hardware 80-bit x87 claim, or additional camera routine reconstruction is justified by the current evidence."
+  },
+  "naming_decision": {
+    "status": "PARKED",
+    "unnamed_functions": 4024,
+    "decision": "No OpenRow2 function names or seeds are changed. The current work provides no new assert strings, source evidence, runtime cross-references, or project-checker acceptance that would justify renaming any of the 4,024 unnamed functions.",
+    "future_evidence_required": "Exact assert/source strings or runtime cross-references plus acceptance from the project checker on the actual proposal rows.",
+    "checker_queue": 0
+  },
+  "exclusions": [
+    "No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project changes are included.",
+    "Real callee internals, non-finite camera cases, hardware 80-bit x87 claims, other camera routines, and caller identity remain excluded."
+  ]
+}
