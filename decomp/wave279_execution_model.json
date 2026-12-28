@@ -1,0 +1,70 @@
+{
+  "wave": 279,
+  "title": "Bounded main-PE callback execution model",
+  "scope": "Instruction-level model only; no names, seeds, binaries, bin/, vendor/, or Ghidra project changed.",
+  "status": "BOUNDED_STATIC_MODEL",
+  "sources": {
+    "runtime_baseline": "decomp/wave278_runtime_baseline.json",
+    "callback_evidence": "decomp/wave277_callback_flow.json",
+    "window_disassembly": "scratch/wave276-mainwnd.txt",
+    "callback_disassembly": [
+      "scratch/wave277-callback1.txt",
+      "scratch/wave277-callback2.txt"
+    ]
+  },
+  "model": {
+    "entry": {
+      "window_procedure": "0x00bfa000",
+      "callback_count_va": "0x0252a420",
+      "callback_table_va": "0x02346d18",
+      "steps": [
+        "Read callback count at 0x0252a420.",
+        "For each index from 0 through count-1, read the pointer at 0x02346d18 + 4*index.",
+        "Call the pointer with three pushed arguments and discard 12 bytes of arguments after the call.",
+        "Continue until the index reaches the count; then follow the separate window-message path."
+      ],
+      "evidence": "0x00bfa00d-0x00bfa03a; callback count is a signed loop bound in this disassembly."
+    },
+    "callbacks": [
+      {
+        "pointer": "0x00c10cd0",
+        "entry_guard_va": "0x0252a54e",
+        "dispatch": [
+          "If the guard byte is zero, return.",
+          "Derive a byte from the high half of the first stack dword; add 0x80 when nonzero.",
+          "Adjust the second stack dword by -7, require unsigned value <= 0xfe, use the byte table at 0x00c10d78 as an index into the dword table at 0x00c10d68.",
+          "The four raw jump targets are 0x00c10d61, 0x00c10d0d, 0x00c10d2f, and 0x00c10d2d."
+        ],
+        "record_helper": "0x00c10b10",
+        "record_stride": 8,
+        "record_bases": ["0x02348a80", "0x02348980"],
+        "counters": ["0x0252a574", "0x0252a57c"],
+        "unresolved": "Exact message numbers, key meanings, and stack-field roles are not assigned."
+      },
+      {
+        "pointer": "0x00c1eff0",
+        "entry": "EnterCriticalSection through preferred IAT slot 0x00db80cc with 0x0234f9e0.",
+        "dispatch": [
+          "Read the stack dword at 0x8(%ebp), subtract 0x201, require unsigned value <= 9.",
+          "Use the ten raw targets at 0x00c1f110.",
+          "Exit through LeaveCriticalSection through preferred IAT slot 0x00db80d0."
+        ],
+        "helper": "0x00c194d0",
+        "record_stride": 8,
+        "record_base": "0x0234f470",
+        "unresolved": "Exact Win32 message IDs and state-record meanings are not assigned."
+      }
+    ]
+  },
+  "data_layout_observations": {
+    "callback_table": "Array of 32-bit pointers; count is a separate 32-bit value.",
+    "callback_0_records": "Two record arrays with 8-byte stride; the disassembly shows byte and dword writes at offsets 0, 1, and 4 within each record.",
+    "callback_1_records": "An 8-byte-stride array based at 0x0234f470; the helper uses byte fields at offsets 0 and 1 and a dword field at offset 4.",
+    "caution": "These are raw memory-layout observations, not recovered C++ types or source-level struct declarations."
+  },
+  "limitations": [
+    "Bounded static model, not a live trace or complete execution graph.",
+    "No exact source-level symbol identities or C++ type declarations.",
+    "No complete input/message semantics or compiled behavioural proof."
+  ]
+}
