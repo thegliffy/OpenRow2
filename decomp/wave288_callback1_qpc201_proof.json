@@ -1,0 +1,668 @@
+{
+  "all_match": true,
+  "cases": [
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": 0,
+        "initialState": 16777216,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 1000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 0,
+        "last": 0,
+        "leaveStubs": 1,
+        "qpcStubs": 0,
+        "state": 16777216,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 0,
+        "last": 0,
+        "qpcStubs": 0,
+        "state": 16777216
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 40,
+        "internal_calls": 0,
+        "last": 0,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 0,
+        "state": 16777216,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": 100,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 1000,
+        "wParam": 1
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 100,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16842753,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 100,
+        "qpcStubs": 2,
+        "state": 16842753
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 143,
+        "internal_calls": 2,
+        "last": 100,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16842753,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": 100,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 5000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 500,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16777217,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 500,
+        "qpcStubs": 2,
+        "state": 16777217
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 142,
+        "internal_calls": 2,
+        "last": 500,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16777217,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": 101,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 5000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 500,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16842753,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 500,
+        "qpcStubs": 2,
+        "state": 16842753
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 143,
+        "internal_calls": 2,
+        "last": 500,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16842753,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 1000,
+        "divisor": 10,
+        "initialLast": 0,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 500,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 4294967246,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16842753,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 4294967246,
+        "qpcStubs": 2,
+        "state": 16842753
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 163,
+        "internal_calls": 2,
+        "last": 4294967246,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16842753,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": -10,
+        "initialLast": 100,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 1000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 4294967196,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16842753,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 4294967196,
+        "qpcStubs": 2,
+        "state": 16842753
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 163,
+        "internal_calls": 2,
+        "last": 4294967196,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16842753,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 16,
+        "initialLast": 0,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 4294967296,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 268435456,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16777217,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 268435456,
+        "qpcStubs": 2,
+        "state": 16777217
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 142,
+        "internal_calls": 2,
+        "last": 268435456,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16777217,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 4294967296,
+        "initialLast": 0,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 4294967296,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 1,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16842753,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 1,
+        "qpcStubs": 2,
+        "state": 16842753
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 175,
+        "internal_calls": 2,
+        "last": 1,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16842753,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": -400,
+        "initialState": 33554944,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 1000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 100,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16777729,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 100,
+        "qpcStubs": 2,
+        "state": 16777729
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 142,
+        "internal_calls": 2,
+        "last": 100,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16777729,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": 100,
+        "initialState": 33751552,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 5000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 500,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16974337,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 500,
+        "qpcStubs": 2,
+        "state": 16974337
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 142,
+        "internal_calls": 2,
+        "last": 500,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16974337,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "initialLast": -1,
+        "initialState": 16777216,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 1000,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 0,
+        "last": 4294967295,
+        "leaveStubs": 1,
+        "qpcStubs": 0,
+        "state": 16777216,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 0,
+        "last": 4294967295,
+        "qpcStubs": 0,
+        "state": 16777216
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 40,
+        "internal_calls": 0,
+        "last": 4294967295,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 0,
+        "state": 16777216,
+        "target_seen": true
+      }
+    },
+    {
+      "case": {
+        "baseline": -2,
+        "divisor": 9223372036854775807,
+        "initialLast": 0,
+        "initialState": 0,
+        "lParam": 305419896,
+        "message": 513,
+        "qpc": 9223372036854775807,
+        "wParam": 0
+      },
+      "compiled": {
+        "enterStubs": 1,
+        "helperSeen": true,
+        "input_match": true,
+        "internalCalls": 2,
+        "last": 4294967295,
+        "leaveStubs": 1,
+        "qpcStubs": 2,
+        "state": 16842753,
+        "targetSeen": true
+      },
+      "expected": {
+        "internalCalls": 2,
+        "last": 4294967295,
+        "qpcStubs": 2,
+        "state": 16842753
+      },
+      "match": true,
+      "original": {
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_esi": [
+          0
+        ],
+        "helper_seen": true,
+        "image_base": 4194304,
+        "instruction_count": 555,
+        "internal_calls": 2,
+        "last": 4294967295,
+        "leave_stubs": 1,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ],
+        "qpc_stubs": 2,
+        "state": 16842753,
+        "target_seen": true
+      }
+    }
+  ],
+  "comparison": "exact input rows, final last/state, target/helper visitation, ESI=0, enter/leave/QPC/internal stub counts, sentinel EIP, and balanced final ESP",
+  "expected_esp": 268533764,
+  "scope": "callback-1 numeric message 0x201 only, record index 0, helper mode 1, global QPC-disable byte=1; controlled QPC/baseline/divisor and original internal division helper; nonzero divisor and signed-32-bit quotient only"
+}
