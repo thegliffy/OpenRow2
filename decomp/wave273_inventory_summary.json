@@ -1,0 +1,123 @@
+{
+  "generated_by": "tools/wave273_inventory.py",
+  "inputs": {
+    "live_map": {
+      "command": "/home/gliffy/.hermes/bin/mcp-use openrow2 list_functions limit=10000",
+      "count_field": 9221,
+      "path": "decomp/wave273_live_functions.json",
+      "rows": 9221,
+      "sha256": "81782498f139a287243a93e6a257e892afcb636639ed899cc79ca126165d0993",
+      "unique_entries": 9221
+    },
+    "manifest_w254": {
+      "data_rows": 776,
+      "distinct_function_names": 738,
+      "distinct_source_files": 132,
+      "path": "agent/w254_source_files.csv",
+      "sha256": "a8685aaafcf8897276e3e97c68fe5a3c9c5d1fe212536c153b172763de16e3c0"
+    },
+    "recovered_tree": {
+      "files": 132,
+      "path": "recovered",
+      "tree_sha256_sorted_file_hashes": "5b2c4057a07f3e0cc7d849feba632141ed30121ef728d64f0732af0365648f62"
+    },
+    "scoreboard": {
+      "command": "/home/gliffy/.hermes/bin/mcp-use openrow2 scoreboard",
+      "observed": {
+        "named": 5197,
+        "total": 9221,
+        "unnamed": 4024
+      }
+    },
+    "seeds_functions_csv": {
+      "data_rows": 9244,
+      "header": [
+        "entry",
+        "name"
+      ],
+      "path": "seeds/functions.csv",
+      "sha256": "4692c6552629aeaa0a1ace75544d44aa8d42ccc31aad01d6ac36b8be4f3b5282",
+      "unique_entries": 9221
+    }
+  },
+  "inventory": {
+    "columns": [
+      "entry",
+      "current_name",
+      "scoreboard_class",
+      "seed_aliases",
+      "seed_row_count",
+      "recovery_match"
+    ],
+    "path": "decomp/wave273_inventory.csv",
+    "recovery_match_kinds": {
+      "addr": 97,
+      "name": 514,
+      "name-ambiguous": 15,
+      "none": 8595
+    },
+    "rows": 9221,
+    "scoreboard_class_counts": {
+      "named": 5197,
+      "unnamed": 4024
+    },
+    "seed_aliases_nonempty_rows": 201
+  },
+  "live_vs_seed": {
+    "entries_live_only": 0,
+    "entries_seed_only": 0,
+    "live_equals_seed_alias_row": 23,
+    "live_equals_seed_first_row": 9020,
+    "live_name_absent_breakdown": {
+      "live_is_alternate_name_convention": 129,
+      "live_is_stem_addr_placeholder": 49
+    },
+    "live_name_absent_from_seed": 178
+  },
+  "recovery_verification": {
+    "addr_linked_entries": 97,
+    "addr_linked_entries_not_in_live_map": [],
+    "bijection_manifest_paths_to_recovered_files": true,
+    "files_where_rowcount_ne_n_funcs_in_file": [],
+    "manifest_paths_resolved": 132,
+    "manifest_paths_total": 132,
+    "manifest_paths_unresolved": [],
+    "manifest_rows_member_found_in_recovered_file": 776,
+    "manifest_rows_member_missing": [],
+    "manifest_rows_total": 776,
+    "name_ambiguous_entries": 15,
+    "name_ambiguous_manifest_names": [
+      "Direct3DVertexDeclaration9Imp::Direct3DVertexDeclaration9Imp",
+      "TiXmlBase::EncodeString",
+      "TiXmlBase::ReadText",
+      "TiXmlBase::StringEqual",
+      "TiXmlNode::IterateChildren",
+      "XAudio2VoiceImp::GetVoiceDetails",
+      "glDrawArrays"
+    ],
+    "name_linked_entries_unique_name": 514,
+    "named_manifest_functions_with_no_live_name": 120,
+    "recovered_files_orphaned": [],
+    "recovered_files_path_collisions": {}
+  },
+  "scoreboard": {
+    "matches_observed": true,
+    "rule": "unnamed iff name starts with \"FUN_\" or \"thunk_\" (mcp/server.py)",
+    "rule_named": 5197,
+    "rule_total": 9221,
+    "rule_unnamed": 4024
+  },
+  "seeds": {
+    "alias_entries": 23,
+    "alias_entries_max_rows_per_entry": 2,
+    "data_rows": 9244,
+    "duplicate_entry_rows": 23,
+    "unique_entries": 9221
+  },
+  "unresolved": [
+    "178 live names are absent from seeds; naming-wave ownership is not adjudicated here",
+    "Recovery member verification is substring presence, not AST/structural confirmation",
+    "No main-PE function baseline is claimed by this artifact"
+  ],
+  "wave": "273"
+}
