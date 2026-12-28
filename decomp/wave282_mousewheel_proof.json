@@ -1,0 +1,52 @@
+{
+  "status": "BOUNDED_COMPILED_BEHAVIOURAL_MATCH",
+  "scope": "callback-1 WM_MOUSEWHEEL path only; other message paths excluded",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448
+  },
+  "input_flow": {
+    "caller": "0x00bfa000",
+    "callback": "0x00c1eff0",
+    "stack_argument_order": ["message", "wParam", "lParam"],
+    "message": "0x020a",
+    "message_name": "WM_MOUSEWHEEL",
+    "dispatch_index": 9,
+    "target": "0x00c1f0ee",
+    "accumulator": "0x0234f460",
+    "operation": "add sign_extend_int16((wParam >> 16) & 0xffff) to 32-bit accumulator",
+    "critical_section_iat": {
+      "enter": "0x00db80cc",
+      "leave": "0x00db80d0"
+    }
+  },
+  "emulation": {
+    "engine": "Unicorn 2.1.4, x86 32-bit",
+    "section_mapping": "raw PE sections at preferred virtual addresses",
+    "critical_sections": "ret stubs at 0x20000000 and 0x20000004; IAT slots redirected to stubs",
+    "return_sentinel": "0x30000000"
+  },
+  "compiled_model": {
+    "source": "tools/wave282_mousewheel_model.c",
+    "toolchain": "i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror",
+    "format": "PE32 i386 console executable",
+    "execution": "Wine on glifftop"
+  },
+  "cases": [
+    {"wParam": "0x00000000", "lParam": "0x12345678", "initial": "0x00000064", "original": "0x00000064", "compiled": "0x00000064", "match": true},
+    {"wParam": "0x00000001", "lParam": "0xffffffff", "initial": "0x00000064", "original": "0x00000064", "compiled": "0x00000064", "match": true},
+    {"wParam": "0x00010000", "lParam": "0x00000000", "initial": "0x00000064", "original": "0x00000065", "compiled": "0x00000065", "match": true},
+    {"wParam": "0x00080000", "lParam": "0x12345678", "initial": "0x00000064", "original": "0x0000006c", "compiled": "0x0000006c", "match": true},
+    {"wParam": "0x7fff0000", "lParam": "0x00000000", "initial": "0x00000064", "original": "0x00008063", "compiled": "0x00008063", "match": true},
+    {"wParam": "0x80000000", "lParam": "0x12345678", "initial": "0x00000064", "original": "0xffff8064", "compiled": "0xffff8064", "match": true},
+    {"wParam": "0xffff0000", "lParam": "0xffffffff", "initial": "0x00000064", "original": "0x00000063", "compiled": "0x00000063", "match": true},
+    {"wParam": "0x00200000", "lParam": "0x00000000", "initial": "0xfffffff0", "original": "0x00000010", "compiled": "0x00000010", "match": true}
+  ],
+  "all_match": true,
+  "limitations": [
+    "Only message 0x020a is modeled and compared.",
+    "Critical-section API calls are no-op ret stubs; their internal behavior is outside this proof.",
+    "The game executable and compiled model remain on glifftop and are not committed."
+  ]
+}
