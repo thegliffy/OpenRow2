@@ -1,0 +1,80 @@
+{
+  "wave": 284,
+  "title": "Evidence gate: callback-1 numeric 0x202 state transition",
+  "status": "EVIDENCE_GATE_COMPLETED",
+  "proof_artifact": "decomp/wave284_callback1_state_proof.json",
+  "scope": "Callback-1 numeric message 0x202 only. Other messages, dispatch-default, caller identity, authoritative Win32 message names, and real critical-section internals are excluded.",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "dispatch": {
+    "caller_observed": "0x00bfa000",
+    "callback": "0x00c1eff0",
+    "message_bias": 513,
+    "message_index": 1,
+    "pointer_table": "0x00c1f110",
+    "raw_targets": [
+      "0x00c1f01b",
+      "0x00c1f037",
+      "0x00c1f0fd",
+      "0x00c1f062",
+      "0x00c1f081",
+      "0x00c1f0fd",
+      "0x00c1f0a8",
+      "0x00c1f0c7",
+      "0x00c1f0fd",
+      "0x00c1f0ee"
+    ],
+    "target": "0x00c1f037",
+    "numeric_name_caveat": "0x202 matches the numeric value WM_LBUTTONDOWN, but this gate does not establish authoritative Win32 names or caller identity."
+  },
+  "target_evidence": [
+    "0x00c1f037 cmpb $0x0,0x234f473",
+    "0x00c1f03e je 0x00c1f0fd when the guard byte is zero",
+    "0x00c1f044 push 0x0234f9e0 before the non-default path",
+    "0x00c1f049 movb $0x1,0x234f471",
+    "0x00c1f050 movb $0x0,0x234f473",
+    "0x00c1f057 call *0x00db80d0 (LeaveCriticalSection)",
+    "0x00c1f0fd push 0x0234f9e0; 0x00c1f102 call *0x00db80d0"
+  ],
+  "state": {
+    "guard": "0x234f473",
+    "flag": "0x234f471",
+    "zero_guard": "Leave the guard and flag unchanged; take the common LeaveCriticalSection return path.",
+    "nonzero_guard": "Set flag=1 and guard=0, then call LeaveCriticalSection.",
+    "wParam_lParam": "Not read by the selected target."
+  },
+  "imports": {
+    "enter_critical_section": "0x00db80cc",
+    "leave_critical_section": "0x00db80d0"
+  },
+  "completion_gate": {
+    "compiled_model": "Strict i386 C, i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror, run under Wine on glifftop.",
+    "original_pe": "Map raw PE sections at preferred VAs in Unicorn; redirect both critical-section IAT slots to controlled stubs; stop at a return sentinel.",
+    "cases": [
+      "guard=0, flag=0, arbitrary wParam/lParam",
+      "guard=0, flag=1, arbitrary wParam/lParam",
+      "guard=1, flag=0, arbitrary wParam/lParam",
+      "guard=1, flag=1, arbitrary wParam/lParam"
+    ],
+    "required_match": [
+      "Exact input rows and row count",
+      "Final guard and flag bytes",
+      "EnterCriticalSection and LeaveCriticalSection stub counts",
+      "Selected-target visitation",
+      "Sentinel EIP",
+      "Final ESP equal to entry ESP plus 4"
+    ],
+    "pass_condition": "Every original/compiled case matches and the harness exits nonzero on any mismatch."
+  },
+  "exclusions": [
+    "No other callback-1 message is claimed.",
+    "No source-level caller or authoritative message name is claimed.",
+    "Critical-section internals are controlled stubs, not reconstructed Win32 implementations.",
+    "No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project are changed."
+  ]
+}
