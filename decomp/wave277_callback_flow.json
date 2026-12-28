@@ -1,0 +1,122 @@
+{
+  "wave": 277,
+  "title": "Bounded main-PE callback registration and message/input dispatch evidence",
+  "scope": "Documentation/evidence only. No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project changed. This is not a compiled or behaviourally compared subsystem.",
+  "source": {
+    "disk_pe": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "disk_pe_sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "runtime_dump": "/home/gliffy/.cache/zword-crosscheck-full/dump-main-pe-full.bin",
+    "runtime_dump_sha256": "963781dced3df2a860eea2603648c2fdf1d373ee9144e8e213f4bda16d7e5e98",
+    "image_base": "0x00400000"
+  },
+  "address_mapping": "For a preferred virtual address A, import RVA = A - 0x00400000. The objdump import table prints RVAs such as 0x009b82d0; the corresponding preferred IAT slot is 0x00db82d0. Runtime dump offset = runtime VA - 0x00400000.",
+  "runtime_callback_table": {
+    "count_address": "0x0252a420",
+    "count": 2,
+    "table_address": "0x02346d18",
+    "entries": [
+      {"index": 0, "table_address": "0x02346d18", "pointer": "0x00c10cd0", "rva": "0x00810cd0"},
+      {"index": 1, "table_address": "0x02346d1c", "pointer": "0x00c1eff0", "rva": "0x0081eff0"}
+    ],
+    "verification": "wave276-mapped-verification.txt: direct mapped-dump bytes, count 02000000 and pointers d00cc100f0efc100"
+  },
+  "registration_paths": [
+    {
+      "callback": "0x00c10cd0",
+      "helper": "0x00c10e80",
+      "flag_address": "0x0252a54e",
+      "steps": [
+        "0x00c10e80: cmpb $0x0,0x252a54e; if zero, call 0x00c10eb0.",
+        "0x00c10e8e-0x00c10ea1: read count at 0x0252a420, write 0x00c10cd0 to 0x02346d18(count*4), increment count, store count.",
+        "0x00c10ea6: set byte at 0x0252a54e to 1; return."
+      ],
+      "verified": true
+    },
+    {
+      "callback": "0x00c1eff0",
+      "helper": "0x00c1f140",
+      "flag_address": "0x0252a5d5",
+      "critical_section_address": "0x0234f9e0",
+      "steps": [
+        "0x00c1f140: push 0x0234f9e0; call *0x00db80d4 (InitializeCriticalSection, import RVA 0x009b80d4).",
+        "0x00c1f14b-0x00c1f15e: read count at 0x0252a420, write 0x00c1eff0 to 0x02346d18(count*4), increment count, store count.",
+        "0x00c1f163: set byte at 0x0252a5d5 to 1; return."
+      ],
+      "verified": true
+    }
+  ],
+  "dispatch_paths": [
+    {
+      "callback": "0x00c10cd0",
+      "entry_guard": "cmp byte 0x0252a54e; zero returns at 0x00c10d2e.",
+      "stack_processing": [
+        "0x00c10cd9-0x00c10cf1: read stack dword at 0xc(%esp), shift right 16, test 0x100, derive a byte in ebx; nonzero adds 0x80.",
+        "0x00c10cf1-0x00c10d06: read stack dword at 0x8(%esp) after the push, subtract 7, require unsigned value <= 0xfe, index byte table at 0x00c10d78, then indirect jump through dword table at 0x00c10d68."
+      ],
+      "jump_table": {
+        "address": "0x00c10d68",
+        "targets": ["0x00c10d61", "0x00c10d0d", "0x00c10d2f", "0x00c10d2d"]
+      },
+      "verified_calls": [
+        {"call_site": "0x00c10d17", "slot_preferred": "0x00db82d0", "import_rva": "0x009b82d0", "api": "GetAsyncKeyState", "argument": "0xa5", "condition": "reached from target 0x00c10d0d when ebx == 0x1d"},
+        {"call_site": "0x00c10d25", "target": "0x00c10b10", "condition": "common path after the dispatch"}
+      ],
+      "unresolved": "Exact message numbers, key meanings, and which stack fields are wParam/lParam are not established by this bounded pass."
+    },
+    {
+      "callback": "0x00c1eff0",
+      "critical_section": "0x0234f9e0",
+      "entry_calls": [
+        {"call_site": "0x00c1effd", "slot_preferred": "0x00db80cc", "import_rva": "0x009b80cc", "api": "EnterCriticalSection"}
+      ],
+      "message_dispatch": [
+        "0x00c1f003-0x00c1f014: read stack dword at 0x8(%ebp), subtract 0x201, require unsigned value <= 9, then indirect jump through dword table at 0x00c1f110."
+      ],
+      "jump_table": {
+        "address": "0x00c1f110",
+        "targets": ["0x00c1f01b", "0x00c1f037", "0x00c1f0fd", "0x00c1f062", "0x00c1f081", "0x00c1f0fd", "0x00c1f0a8", "0x00c1f0c7", "0x00c1f0fd", "0x00c1f0ee"]
+      },
+      "verified_calls": [
+        {"call_site": "0x00c1f01f", "target": "0x00c194d0", "argument": "1"},
+        {"call_site": "0x00c1f069", "target": "0x00c194d0", "argument": "1", "esi": "2"},
+        {"call_site": "0x00c1f0af", "target": "0x00c194d0", "argument": "1", "esi": "1"},
+        {"call_site": "0x00c1f02c", "slot_preferred": "0x00db80d0", "import_rva": "0x009b80d0", "api": "LeaveCriticalSection"},
+        {"call_site": "0x00c1f0f7", "operation": "sign-extend high 16 bits of stack dword at 0xc(%ebp) and add to dword 0x0234f460"}
+      ],
+      "unresolved": "The exact Win32 message IDs and state-machine meaning of the 0x234f* records are not assigned."
+    }
+  ],
+  "import_slots_verified": [
+    {"preferred": "0x00db82d0", "rva": "0x009b82d0", "api": "GetAsyncKeyState"},
+    {"preferred": "0x00db80cc", "rva": "0x009b80cc", "api": "EnterCriticalSection"},
+    {"preferred": "0x00db80d0", "rva": "0x009b80d0", "api": "LeaveCriticalSection"},
+    {"preferred": "0x00db80d4", "rva": "0x009b80d4", "api": "InitializeCriticalSection"},
+    {"preferred": "0x00db8294", "rva": "0x009b8294", "api": "ClientToScreen"},
+    {"preferred": "0x00db8288", "rva": "0x009b8288", "api": "SetCursorPos"},
+    {"preferred": "0x00db830c", "rva": "0x009b830c", "api": "LoadCursorW"},
+    {"preferred": "0x00db8310", "rva": "0x009b8310", "api": "SetCursor"},
+    {"preferred": "0x00db8304", "rva": "0x009b8304", "api": "GetCursorPos"},
+    {"preferred": "0x00db8298", "rva": "0x009b8298", "api": "GetWindowRect"},
+    {"preferred": "0x00db8308", "rva": "0x009b8308", "api": "GetClientRect"},
+    {"preferred": "0x00db8284", "rva": "0x009b8284", "api": "ClipCursor"},
+    {"preferred": "0x00db8114", "rva": "0x009b8114", "api": "QueryPerformanceCounter"}
+  ],
+  "internal_callees": [
+    {"address": "0x00c10b10", "verified": "Branches on dl, reads a stack byte, writes 8-byte-stride records at 0x02348a80 or 0x02348980 and updates counters 0x00252a574/0x0252a57c; a second body at 0x00c10b80 contains timing/helper calls including 0x00bf9d20. Exact semantics unresolved."},
+    {"address": "0x00c194d0", "verified": "Uses esi-indexed 8-byte records at 0x0234f473, calls through slot 0x00db8114 when global 0x252a404 is nonzero, and calls 0x00cb2720. Exact state semantics unresolved."}
+  ],
+  "evidence_files": {
+    "disassembly_callback_0": "scratch/wave277-callback1.txt",
+    "disassembly_callback_1": "scratch/wave277-callback2.txt",
+    "callee_0": "scratch/wave277-callee1.txt",
+    "callee_1": "scratch/wave277-callee2.txt",
+    "imports": "scratch/wave277-imports.txt",
+    "jump_tables": "scratch/wave277-tables.txt",
+    "runtime_verification": "scratch/wave276-mapped-verification.txt"
+  },
+  "limitations": [
+    "Bounded static evidence only; no repeatable runtime trace, original Windows build comparison, complete type recovery, or behavioural test.",
+    "Jump-table data was decoded from raw bytes, not from objdump's linear disassembly of data.",
+    "The callbacks are in the recovered main PE, but this pass does not classify every internal helper as game-owned versus middleware."
+  ]
+}
