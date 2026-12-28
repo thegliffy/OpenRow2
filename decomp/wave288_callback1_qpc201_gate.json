@@ -1,0 +1,76 @@
+{
+  "wave": 288,
+  "title": "Evidence gate: callback-1 numeric 0x201 QPC-enabled timing path",
+  "status": "EVIDENCE_GATE_COMPLETED",
+  "proof_artifact": "decomp/wave288_callback1_qpc201_proof.json",
+  "scope": "Callback-1 numeric message 0x201 only, record index 0, helper mode 1, and global QPC-disable byte 0x252a404=1. Controlled QPC, baseline, and divisor values are supplied per case; the original internal division helper 0x00cb2720 is emulated. Nonzero divisors and signed-32-bit quotients only. Other messages, real API internals, caller identity, and authoritative names are excluded.",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "calling_convention": {
+    "callback": "0x00c1eff0",
+    "target": "0x00c1f01b",
+    "helper": "0x00c194d0",
+    "internal_helper": "0x00cb2720",
+    "arguments": "The callback target pushes helper mode 1, clears ESI for record index 0, calls the helper, cleans the mode argument, calls LeaveCriticalSection, and returns.",
+    "return": "Helper alternate rets at 0x00c195ca and 0x00c195d5/0x00c195da; callback final ret at 0x00c1f036.",
+    "cleanup": "Callback uses plain ret; expected final ESP is entry ESP plus 4. QPC and internal-division calls use their stdcall cleanup."
+  },
+  "helper_evidence": [
+    "0x00c194d9 reads helper mode from [ebp+8] and compares it with the record guard byte at 0x0234f473+ESI*8.",
+    "0x00c194f0 returns without state writes when guard == mode; the mode==0 path at 0x00c195cb is outside this proof.",
+    "0x00c194fe through 0x00c19517 select the QPC-enabled path when global byte 0x252a404 is nonzero.",
+    "QPC is called through IAT 0x00db8114 with a pointer to a local 64-bit result; the controlled stub writes that result and returns EAX=1 with ret 4.",
+    "Baseline low/high dwords are 0x02346508/0x0234650c; divisor low/high dwords are 0x023464f8/0x023464fc.",
+    "The original internal division helper is called at 0x00c19544 and 0x00c195b1.",
+    "0x00c1954d subtracts the record last dword from the quotient low dword; 0x00c1955b/0x00c19560 signed-compare the delta with 400, and 0x00c19562 writes threshold=1 only when delta < 400.",
+    "The QPC-enabled final path writes quotient low to last at 0x00c195b9 and writes guard=mode at 0x00c195c3."
+  ],
+  "completion_gate": {
+    "compiled_model": "Strict i386 C, i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror, run under Wine on glifftop.",
+    "original_pe": "Map raw PE sections at preferred VAs in Unicorn; redirect critical-section and QPC IAT slots to controlled stubs; emulate the original internal division helper; stop at a return sentinel.",
+    "arithmetic": "For guard != 1, numerator = signed64(QPC - baseline) (the C model wraps with uint64_t subtraction), quotient = trunc_toward_zero(numerator / divisor) using magnitude-based signed division, and delta = signed32(quotient_low - initial_last). If delta < 400, threshold becomes 1; otherwise the initial threshold is preserved. Final last is quotient_low and final guard is 1; flag_a becomes 1 and flag_b is preserved. Guard == 1 is a no-op; returned last is initial_last masked to 32 bits.",
+    "case_count": 12,
+    "cases": [
+      [513, 0, 305419896, 0, 16777216, 1000, 0, 10],
+      [513, 1, 305419896, 100, 0, 1000, 0, 10],
+      [513, 0, 305419896, 100, 0, 5000, 0, 10],
+      [513, 0, 305419896, 101, 0, 5000, 0, 10],
+      [513, 0, 305419896, 0, 0, 500, 1000, 10],
+      [513, 0, 305419896, 100, 0, 1000, 0, -10],
+      [513, 0, 305419896, 0, 0, 4294967296, 0, 16],
+      [513, 0, 305419896, 0, 0, 4294967296, 0, 4294967296],
+      [513, 0, 305419896, -400, 33554944, 1000, 0, 10],
+      [513, 0, 305419896, 100, 33751552, 5000, 0, 10],
+      [513, 0, 305419896, -1, 16777216, 1000, 0, 10],
+      [513, 0, 305419896, 0, 0, 9223372036854775807, -2, 9223372036854775807]
+    ],
+    "case_coverage": [
+      "matching-guard no-op, including negative initial-last",
+      "QPC division with delta below 400",
+      "delta exactly 400 and delta 399 threshold boundaries",
+      "negative numerator and negative divisor",
+      "64-bit numerator and 64-bit divisor paths",
+      "wrapped signed subtraction with magnitude-based division",
+      "guard=2, flag_b, and nonzero threshold preservation"
+    ],
+    "required_match": [
+      "Exact input rows, rejection of any nonempty malformed row, and row count",
+      "Final last/state dwords against the Python expected result",
+      "Target/helper visitation and helper ESI=0",
+      "One enter/leave stub pair",
+      "Zero QPC/internal calls for guard==1; two of each otherwise",
+      "Sentinel EIP and final ESP equal to entry ESP plus 4"
+    ],
+    "pass_condition": "Every original/compiled/expected case matches and the harness exits nonzero on any mismatch."
+  },
+  "exclusions": [
+    "Zero divisors, INT64_MIN, division overflow, and quotients outside signed 32 bits are excluded.",
+    "Other callback messages, helper mode 0, real QueryPerformanceCounter/critical-section/internals, caller identity, and authoritative names are excluded.",
+    "No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project changes are included."
+  ]
+}
