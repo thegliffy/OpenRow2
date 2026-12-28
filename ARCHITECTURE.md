@@ -46,9 +46,25 @@ middleware (live: `ads/dftm.dat`, `ads/dfts.dat`, `ads/engine_log.html` — wave
 | inflate | 11 | both zlib copies' entry points (wave 244 applied return
   types + verbatim pinned-tag prototypes as entry comments) |
 
+## Analysis boundaries (waves 270–274)
+- **Linux ELF (`saintsrow2.i386`)**: the live naming board contains 9,221 scored
+  functions. Wave 273 records the reproducible live inventory and seed-alias
+  reconciliation; its scoreboard is 5,197 named / 4,024 auto-named.
+- **Recovered main PE**: a separate image with preferred base `0x00400000`.
+  Wave 270/271 evidence identifies the CRT entry at preferred address
+  `0x00c9e22e`, the application-entry candidate at `0x00520ba0`, and the two
+  Windows-dispatched window procedures. Runtime addresses must be mapped by RVA;
+  no main-PE game-function baseline is claimed yet (wave 275).
+- **Middleware images**: `binkw32.dll`, `DfEngine.dll`, `X3DAudio1_4.dll`,
+  `MSVCRT.dll`, `d3dx9_39.dll`, and `XactEngine3_2.dll` are separate PE images.
+  Their entry-point identities do not contribute functions to the Linux board.
+- **Shared loader evidence**: VPFS/registry/Win32-loader findings from wave 272
+  remain compatibility-layer evidence, not a main-PE function inventory. The
+  original Windows release has not yet been compared for build equivalence.
+
 ## Naming infrastructure & state
-- **Board**: 5,195 / 9,221 named (56.3%) — wave 240 closure; wave 244 added no
-  names but applied real types.
+- **Board**: 5,197 / 9,221 named (56.4%) — verified against the resident MCP
+  scoreboard and reproduced by `tools/wave273_inventory.py`.
 - **Canonical ledger**: `seeds/functions.csv` (`entry,name`, CRLF) — survived
   the wave-244 persistence incident and drove the full recovery.
 - **Gateway**: single-writer PyGhidra MCP server (moneta, `[REDACTED]`);
