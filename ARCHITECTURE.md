@@ -46,17 +46,20 @@ middleware (live: `ads/dftm.dat`, `ads/dfts.dat`, `ads/engine_log.html` — wave
 | inflate | 11 | both zlib copies' entry points (wave 244 applied return
   types + verbatim pinned-tag prototypes as entry comments) |
 
-## Analysis boundaries (waves 270–275)
+## Analysis boundaries (waves 270–277)
 - **Linux ELF (`saintsrow2.i386`)**: the live naming board contains 9,221 scored
   functions. Wave 273 records the reproducible live inventory and seed-alias
   reconciliation; its scoreboard is 5,197 named / 4,024 auto-named.
 - **Recovered main PE**: a separate image with preferred base `0x00400000`.
   Wave 270/271 evidence identifies the CRT entry at preferred address
   `0x00c9e22e`, the application-entry candidate at `0x00520ba0`, and the two
-  Windows-dispatched window procedures. Runtime addresses must be mapped by RVA.
-  Wave 275 records a bounded partial baseline: 18,182 candidate starts, 37 named
-  import-thunk rows, and 48 decompilation results; it is not a complete game-function
-  census.
+  Windows-dispatched window procedures. Wave 276 corrects the bounded entry graph:
+  the CRT call site at `0x00c9e1c0` is not labeled as an edge from the entry stub,
+  and the registration block is attributed only to the `0x00520ba0` disassembly
+  range. Wave 277 adds raw-byte callback registration/dispatch evidence and exact
+  import slots; exact input/message semantics remain unresolved. Wave 275 records
+  a bounded partial baseline: 18,182 candidate starts, 37 named import-thunk rows,
+  and 48 decompilation results; it is not a complete game-function census.
 - **Middleware images**: `binkw32.dll`, `DfEngine.dll`, `X3DAudio1_4.dll`,
   `MSVCRT.dll`, `d3dx9_39.dll`, and `XactEngine3_2.dll` are separate PE images.
   Their entry-point identities do not contribute functions to the Linux board.
