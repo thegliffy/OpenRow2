@@ -1,0 +1,1197 @@
+{
+  "all_match": true,
+  "cases": [
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 2.0,
+        "stub": 1500
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18OutputBits": 1080033280,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 1500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18Output": 3.5,
+        "field18OutputBits": 1080033280,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 1500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1080033280,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 3.5,
+        "field18Bits": 1080033280,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 5.0,
+        "camera3c": 4.0,
+        "camera40": 1.0,
+        "field18": 2.0,
+        "stub": 1500
+      },
+      "compiled": {
+        "camera38Bits": 1084227584,
+        "camera3cBits": 1082130432,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18OutputBits": 1080033280,
+        "field1cBits": 1078460416,
+        "input_match": true,
+        "stubBits": 1500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1084227584,
+        "camera3cBits": 1082130432,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18Output": 3.5,
+        "field18OutputBits": 1080033280,
+        "field1c": 3.125,
+        "field1cBits": 1078460416,
+        "stubBits": 1500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1080033280,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 3.5,
+        "field18Bits": 1080033280,
+        "field1c": 3.125,
+        "field1cBits": 1078460416,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 1000
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065353216,
+        "field18InputBits": 0,
+        "field18OutputBits": 1065353216,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 1000
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065353216,
+        "field18InputBits": 0,
+        "field18Output": 1.0,
+        "field18OutputBits": 1065353216,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 1000
+      },
+      "match": true,
+      "original": {
+        "ecx": 1065353216,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 1.0,
+        "field18Bits": 1065353216,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 500
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 0,
+        "field18OutputBits": 1056964608,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 0,
+        "field18Output": 0.5,
+        "field18OutputBits": 1056964608,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1056964608,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 0.5,
+        "field18Bits": 1056964608,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 5.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 1001
+      },
+      "compiled": {
+        "camera38Bits": 1084227584,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065361605,
+        "field18InputBits": 0,
+        "field18OutputBits": 1065361605,
+        "field1cBits": 992205056,
+        "input_match": true,
+        "stubBits": 1001
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1084227584,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065361605,
+        "field18InputBits": 0,
+        "field18Output": 1.0010000467300415,
+        "field18OutputBits": 1065361605,
+        "field1c": 0.0025001168251037598,
+        "field1cBits": 992205056,
+        "stubBits": 1001
+      },
+      "match": true,
+      "original": {
+        "ecx": 1065361605,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 1.0010000467300415,
+        "field18Bits": 1065361605,
+        "field1c": 0.0025001168251037598,
+        "field1cBits": 992205056,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 5.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 999
+      },
+      "compiled": {
+        "camera38Bits": 1084227584,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065336439,
+        "field18InputBits": 0,
+        "field18OutputBits": 1065336439,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 999
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1084227584,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065336439,
+        "field18InputBits": 0,
+        "field18Output": 0.9990000128746033,
+        "field18OutputBits": 1065336439,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 999
+      },
+      "match": true,
+      "original": {
+        "ecx": 1065336439,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 0.9990000128746033,
+        "field18Bits": 1065336439,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 1.0,
+        "camera40": 1.0,
+        "field18": 2.0,
+        "stub": 1500
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1065353216,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18OutputBits": 1080033280,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 1500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1065353216,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18Output": 3.5,
+        "field18OutputBits": 1080033280,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 1500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1080033280,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 3.5,
+        "field18Bits": 1080033280,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": -3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 2.0,
+        "stub": 1500
+      },
+      "compiled": {
+        "camera38Bits": 3225419776,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18OutputBits": 1080033280,
+        "field1cBits": 3225419776,
+        "input_match": true,
+        "stubBits": 1500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 3225419776,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18Output": 3.5,
+        "field18OutputBits": 1080033280,
+        "field1c": -3.0,
+        "field1cBits": 3225419776,
+        "stubBits": 1500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1080033280,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 3.5,
+        "field18Bits": 1080033280,
+        "field1c": -3.0,
+        "field1cBits": 3225419776,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 2.0,
+        "stub": -1500
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 1073741824,
+        "field18OutputBits": 1056964608,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 4294965796
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 1073741824,
+        "field18Output": 0.5,
+        "field18OutputBits": 1056964608,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 4294965796
+      },
+      "match": true,
+      "original": {
+        "ecx": 1056964608,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 0.5,
+        "field18Bits": 1056964608,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 4.0,
+        "camera3c": 1.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 2000
+      },
+      "compiled": {
+        "camera38Bits": 1082130432,
+        "camera3cBits": 1065353216,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1073741824,
+        "field18InputBits": 0,
+        "field18OutputBits": 1073741824,
+        "field1cBits": 1082130432,
+        "input_match": true,
+        "stubBits": 2000
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1082130432,
+        "camera3cBits": 1065353216,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1073741824,
+        "field18InputBits": 0,
+        "field18Output": 2.0,
+        "field18OutputBits": 1073741824,
+        "field1c": 4.0,
+        "field1cBits": 1082130432,
+        "stubBits": 2000
+      },
+      "match": true,
+      "original": {
+        "ecx": 1073741824,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 2.0,
+        "field18Bits": 1073741824,
+        "field1c": 4.0,
+        "field1cBits": 1082130432,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": -1.0,
+        "stub": 999
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 3129152000,
+        "field18InputBits": 3212836864,
+        "field18OutputBits": 3129152000,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 999
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 3129152000,
+        "field18InputBits": 3212836864,
+        "field18Output": -0.0009999871253967285,
+        "field18OutputBits": 3129152000,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 999
+      },
+      "match": true,
+      "original": {
+        "ecx": 3129152000,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": -0.0009999871253967285,
+        "field18Bits": 3129152000,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": -1.0,
+        "stub": 1001
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 981668864,
+        "field18InputBits": 3212836864,
+        "field18OutputBits": 981668864,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 1001
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 981668864,
+        "field18InputBits": 3212836864,
+        "field18Output": 0.001000046730041504,
+        "field18OutputBits": 981668864,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 1001
+      },
+      "match": true,
+      "original": {
+        "ecx": 981668864,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 0.001000046730041504,
+        "field18Bits": 981668864,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": -2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 500
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 3221225472,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 0,
+        "field18OutputBits": 1056964608,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 3221225472,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 0,
+        "field18Output": 0.5,
+        "field18OutputBits": 1056964608,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1056964608,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 0.5,
+        "field18Bits": 1056964608,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": -2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 1000
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 3221225472,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065353216,
+        "field18InputBits": 0,
+        "field18OutputBits": 1065353216,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 1000
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 3221225472,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065353216,
+        "field18InputBits": 0,
+        "field18Output": 1.0,
+        "field18OutputBits": 1065353216,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 1000
+      },
+      "match": true,
+      "original": {
+        "ecx": 1065353216,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 1.0,
+        "field18Bits": 1065353216,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": -2.0,
+        "camera40": 1.0,
+        "field18": 2.0,
+        "stub": 1500
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 3221225472,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18OutputBits": 1080033280,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 1500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 3221225472,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1080033280,
+        "field18InputBits": 1073741824,
+        "field18Output": 3.5,
+        "field18OutputBits": 1080033280,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 1500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1080033280,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 3.5,
+        "field18Bits": 1080033280,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": -3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 500
+      },
+      "compiled": {
+        "camera38Bits": 3225419776,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 0,
+        "field18OutputBits": 1056964608,
+        "field1cBits": 2147483648,
+        "input_match": true,
+        "stubBits": 500
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 3225419776,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1056964608,
+        "field18InputBits": 0,
+        "field18Output": 0.5,
+        "field18OutputBits": 1056964608,
+        "field1c": -0.0,
+        "field1cBits": 2147483648,
+        "stubBits": 500
+      },
+      "match": true,
+      "original": {
+        "ecx": 1056964608,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 0.5,
+        "field18Bits": 1056964608,
+        "field1c": -0.0,
+        "field1cBits": 2147483648,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 16777217
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1182995055,
+        "field18InputBits": 0,
+        "field18OutputBits": 1182995055,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 16777217
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1182995055,
+        "field18InputBits": 0,
+        "field18Output": 16777.216796875,
+        "field18OutputBits": 1182995055,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 16777217
+      },
+      "match": true,
+      "original": {
+        "ecx": 1182995055,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 16777.216796875,
+        "field18Bits": 1182995055,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 2147483647
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1241715311,
+        "field18InputBits": 0,
+        "field18OutputBits": 1241715311,
+        "field1cBits": 1077936128,
+        "input_match": true,
+        "stubBits": 2147483647
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1241715311,
+        "field18InputBits": 0,
+        "field18Output": 2147483.75,
+        "field18OutputBits": 1241715311,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "stubBits": 2147483647
+      },
+      "match": true,
+      "original": {
+        "ecx": 1241715311,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 2147483.75,
+        "field18Bits": 1241715311,
+        "field1c": 3.0,
+        "field1cBits": 1077936128,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": -2147483648
+      },
+      "compiled": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 3389198959,
+        "field18InputBits": 0,
+        "field18OutputBits": 3389198959,
+        "field1cBits": 0,
+        "input_match": true,
+        "stubBits": 2147483648
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1077936128,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 3389198959,
+        "field18InputBits": 0,
+        "field18Output": -2147483.75,
+        "field18OutputBits": 3389198959,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "stubBits": 2147483648
+      },
+      "match": true,
+      "original": {
+        "ecx": 3389198959,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": -2147483.75,
+        "field18Bits": 3389198959,
+        "field1c": 0.0,
+        "field1cBits": 0,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": 1.2926687002182007,
+        "camera3c": -4.229030132293701,
+        "camera40": -7.622714996337891,
+        "field18": -3.728137731552124,
+        "stub": 240489151
+      },
+      "compiled": {
+        "camera38Bits": 1067808299,
+        "camera3cBits": 3230094391,
+        "camera40Bits": 3237211464,
+        "ecxBits": 1214962011,
+        "field18InputBits": 3228473807,
+        "field18OutputBits": 1214962011,
+        "field1cBits": 1067808299,
+        "input_match": true,
+        "stubBits": 240489151
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 1067808299,
+        "camera3cBits": 3230094391,
+        "camera40Bits": 3237211464,
+        "ecxBits": 1214962011,
+        "field18InputBits": 3228473807,
+        "field18Output": 240485.421875,
+        "field18OutputBits": 1214962011,
+        "field1c": 1.2926687002182007,
+        "field1cBits": 1067808299,
+        "stubBits": 240489151
+      },
+      "match": true,
+      "original": {
+        "ecx": 1214962011,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 240485.421875,
+        "field18Bits": 1214962011,
+        "field1c": 1.2926687002182007,
+        "field1cBits": 1067808299,
+        "image_base": 4194304,
+        "instruction_count": 36,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": -8.054340362548828,
+        "camera3c": 7.298195838928223,
+        "camera40": 2.465247631072998,
+        "field18": 0.8999351263046265,
+        "stub": -1714568267
+      },
+      "compiled": {
+        "camera38Bits": 3238059668,
+        "camera3cBits": 1089047250,
+        "camera40Bits": 1075693214,
+        "ecxBits": 3385936955,
+        "field18InputBits": 1063674406,
+        "field18OutputBits": 3385936955,
+        "field1cBits": 2147483648,
+        "input_match": true,
+        "stubBits": 2580399029
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 3238059668,
+        "camera3cBits": 1089047250,
+        "camera40Bits": 1075693214,
+        "ecxBits": 3385936955,
+        "field18InputBits": 1063674406,
+        "field18Output": -1714567.375,
+        "field18OutputBits": 3385936955,
+        "field1c": -0.0,
+        "field1cBits": 2147483648,
+        "stubBits": 2580399029
+      },
+      "match": true,
+      "original": {
+        "ecx": 3385936955,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": -1714567.375,
+        "field18Bits": 3385936955,
+        "field1c": -0.0,
+        "field1cBits": 2147483648,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    },
+    {
+      "case": {
+        "camera38": -3.0,
+        "camera3c": 2.0,
+        "camera40": 1.0,
+        "field18": 0.0,
+        "stub": 1000
+      },
+      "compiled": {
+        "camera38Bits": 3225419776,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065353216,
+        "field18InputBits": 0,
+        "field18OutputBits": 1065353216,
+        "field1cBits": 2147483648,
+        "input_match": true,
+        "stubBits": 1000
+      },
+      "compiled_match": true,
+      "expected": {
+        "camera38Bits": 3225419776,
+        "camera3cBits": 1073741824,
+        "camera40Bits": 1065353216,
+        "ecxBits": 1065353216,
+        "field18InputBits": 0,
+        "field18Output": 1.0,
+        "field18OutputBits": 1065353216,
+        "field1c": -0.0,
+        "field1cBits": 2147483648,
+        "stubBits": 1000
+      },
+      "match": true,
+      "original": {
+        "ecx": 1065353216,
+        "eip": 805306368,
+        "esp": 268533760,
+        "field18": 1.0,
+        "field18Bits": 1065353216,
+        "field1c": -0.0,
+        "field1cBits": 2147483648,
+        "image_base": 4194304,
+        "instruction_count": 41,
+        "mapped_sections": [
+          ".text",
+          ".rdata",
+          ".data",
+          ".tls",
+          ".rsrc",
+          ".reloc"
+        ]
+      },
+      "original_expected_match": true
+    }
+  ],
+  "comparison": "exact input rows, field18/field1c float bits, Python expected float32 results, sentinel EIP, final ESP, and final ECX",
+  "expected_esp": 268533760,
+  "precision": "Unicorn-observed float32 rounding at each x87 arithmetic step; hardware 80-bit extended-precision behavior is not claimed",
+  "scope": "camera-math routine 0x008a9020 through final ret 0x008a90b0 (alternate rets 0x008a9087 and 0x008a90a3) with controlled EAX result replacing callee 0xbdd2a0; nonzero finite camera[0x3c], finite inputs and intermediates only; callee internals, non-finite cases, other camera routines, and unobserved x87 stack contents excluded"
+}

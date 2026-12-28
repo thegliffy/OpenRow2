@@ -1,0 +1,93 @@
+{
+  "wave": 287,
+  "title": "Evidence gate: bounded camera factor at 0x008a9020",
+  "status": "EVIDENCE_GATE_COMPLETED",
+  "proof_artifact": "decomp/wave287_camera_math_proof.json",
+  "scope": "Camera-math routine 0x008a9020 through final ret 0x008a90b0, including alternate rets at 0x008a9087 and 0x008a90a3, with a controlled EAX result replacing callee 0xbdd2a0. Nonzero finite camera divisor camera[0x3c] and finite inputs/intermediates only. Precision is the Unicorn-observed float32 rounding at each x87 arithmetic step; hardware 80-bit extended-precision behavior is not claimed.",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "calling_convention": {
+    "entry": "0x008a9020",
+    "arguments": "ESI points to a camera-config struct; global 0x025292f8 supplies the camera struct pointer in ECX",
+    "controlled_callee": "0xbdd2a0 is called with EAX=ESI+4; the differential replaces its 5-byte call with mov eax,imm32 to supply a controlled signed 32-bit result without changing ESP",
+    "return": "alternate rets at 0x008a9087, 0x008a90a3, and final ret at 0x008a90b0; final ECX is observed as the field18 float bits in this bounded emulation",
+    "cleanup": "cdecl ret 0; expected final ESP is entry ESP plus 4"
+  },
+  "helper_evidence": [
+    "0x008a9020 pushes ECX and calls 0xbdd2a0 with EAX=ESI+4",
+    "0x008a902c uses fild on the controlled 32-bit result",
+    "0x008a9035 divides by the double constant 1000.0 at 0x00e5c0d8",
+    "0x008a9041 adds float [ESI+0x18] and stores the rounded float back to [ESI+0x18]",
+    "0x008a904d through 0x008a9076 implement the first difference/divisor comparisons",
+    "0x008a9088 through 0x008a90b0 implement the low/interior/alternate return paths",
+    "0x008a9083, 0x008a909f, and 0x008a90ac store the final factor to [ESI+0x1c] on the three paths"
+  ],
+  "completion_gate": {
+    "compiled_model": "Strict i386 C, i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror -mfpmath=387 -fno-fast-math, run under Wine on glifftop; volatile float stores force the observed float32 rounding points.",
+    "original_pe": "Map raw PE sections at preferred VAs in Unicorn; patch only the emulated call site to mov eax,imm32; place a return sentinel on the stack; stop at the sentinel.",
+    "arithmetic": [
+      "quotient = float32(stub / 1000.0), with the int32 stub exact in binary64 before rounding",
+      "x = float32(quotient + field18)",
+      "diff = float32(x - camera40)",
+      "if camera3c < 0: factor = camera38",
+      "elif diff < 0: factor = float32((0.0 / camera3c) * camera38), preserving signed zero",
+      "elif camera3c < diff: factor = camera38",
+      "else: factor = float32((diff / camera3c) * camera38)"
+    ],
+    "case_count": 22,
+    "cases": [
+      [1500, 2.0, 1.0, 2.0, 3.0],
+      [1500, 2.0, 1.0, 4.0, 5.0],
+      [1000, 0.0, 1.0, 2.0, 3.0],
+      [500, 0.0, 1.0, 2.0, 3.0],
+      [1001, 0.0, 1.0, 2.0, 5.0],
+      [999, 0.0, 1.0, 2.0, 5.0],
+      [1500, 2.0, 1.0, 1.0, 3.0],
+      [1500, 2.0, 1.0, 2.0, -3.0],
+      [-1500, 2.0, 1.0, 2.0, 3.0],
+      [2000, 0.0, 1.0, 1.0, 4.0],
+      [999, -1.0, 1.0, 2.0, 3.0],
+      [1001, -1.0, 1.0, 2.0, 3.0],
+      [500, 0.0, 1.0, -2.0, 3.0],
+      [1000, 0.0, 1.0, -2.0, 3.0],
+      [1500, 2.0, 1.0, -2.0, 3.0],
+      [500, 0.0, 1.0, 2.0, -3.0],
+      [16777217, 0.0, 1.0, 2.0, 3.0],
+      [2147483647, 0.0, 1.0, 2.0, 3.0],
+      [-2147483648, 0.0, 1.0, 2.0, 3.0],
+      [240489151, -3.728137731552124, -7.622714996337891, -4.229030132293701, 1.2926687002182007],
+      [-1714568267, 0.8999351263046265, 2.465247631072998, 7.298195838928223, -8.054340362548828],
+      [1000, 0.0, 1.0, 2.0, -3.0]
+    ],
+    "case_coverage": [
+      "clamp-high and interior paths",
+      "zero and negative differences, including signed zero",
+      "negative divisors and negative multipliers/stubs",
+      "ratio exactly 1",
+      "review regression rows 999/-1 and 1001/-1",
+      "large signed stubs and precision-sensitive random rows"
+    ],
+    "required_match": [
+      "Exact input rows and row count",
+      "field18 float bits after the original rounded store",
+      "field1c float bits from the selected branch path",
+      "Python expected float32 result for every case",
+      "Sentinel EIP and final ESP equal to entry ESP plus 4",
+      "Final ECX equals the field18 float bits"
+    ],
+    "pass_condition": "Every original/compiled/expected case matches and the harness exits nonzero on any mismatch."
+  },
+  "exclusions": [
+    "Zero, NaN, infinite, or otherwise non-finite camera divisors, inputs, or intermediate results are excluded.",
+    "Callee 0xbdd2a0 internals and its recursive path are excluded; only a controlled EAX result is claimed.",
+    "Other camera routines, the larger camera state machines, and authoritative OpenRow2 names are excluded.",
+    "Hardware 80-bit x87 extended-precision behavior is not claimed; the proof targets Unicorn's observed float32 arithmetic path.",
+    "x87 stack contents beyond the compared final memory and registers are excluded.",
+    "No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project are changed."
+  ]
+}
