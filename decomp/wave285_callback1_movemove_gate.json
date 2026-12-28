@@ -1,0 +1,85 @@
+{
+  "wave": 285,
+  "title": "Evidence gate: callback-1 numeric 0x201 QPC-disabled timing-helper path",
+  "status": "EVIDENCE_GATE_COMPLETED",
+  "proof_artifact": "decomp/wave285_callback1_movemove_proof.json",
+  "scope": "Callback-1 numeric message 0x201 only, record index 0, helper mode 1, and global QPC-disable byte 0x252a404=0. QPC-enabled paths, other messages, caller identity, authoritative Win32 names, and real API internals are excluded.",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "dispatch": {
+    "caller_observed": "0x00bfa000",
+    "callback": "0x00c1eff0",
+    "message_bias": 513,
+    "message_index": 0,
+    "pointer_table": "0x00c1f110",
+    "target": "0x00c1f01b",
+    "numeric_name_caveat": "No authoritative Win32 name or caller identity is established by this proof."
+  },
+  "target_evidence": [
+    "0x00c1f01b push 1",
+    "0x00c1f01d xor esi,esi (record index 0)",
+    "0x00c1f01f call 0x00c194d0",
+    "0x00c1f024 add esp,4",
+    "0x00c1f027 push 0x0234f9e0",
+    "0x00c1f02c call *0x00db80d0 (LeaveCriticalSection)",
+    "0x00c1f032 pop esi; 0x00c1f033 mov esp,ebp; 0x00c1f035 pop ebp; 0x00c1f036 ret"
+  ],
+  "helper_evidence": [
+    "0x00c194d9 reads helper mode from ebp+8 into cl",
+    "0x00c194dc compares cl with guard byte 0x234f473+8*esi",
+    "0x00c194f0 equal guard/mode jumps to the common return with no state writes",
+    "0x00c194fe tests global byte 0x252a404",
+    "0x0001950b sets flag byte 0x234f470+8*esi to 1",
+    "0x00c19515 with global=0 sets eax=0 and skips QueryPerformanceCounter and internal call 0x00cb2720",
+    "0x00c1954d subtracts dword 0x234f46c+8*esi from eax",
+    "0x00c1955b signed-compares the delta with 0x190 (400)",
+    "0x00c19560 jge 0x00c1956a skips the threshold write when delta >= 400",
+    "0x00c19562 sets threshold byte 0x234f472+8*esi to 1 when delta < 400",
+    "0x00c19573 with global=0 writes last=0 and guard=mode"
+  ],
+  "state": {
+    "last": "dword 0x234f46c for record index 0",
+    "state_dword": "0x234f470: byte 0 flag_a, byte 1 flag_b, byte 2 threshold, byte 3 guard",
+    "zero_or_nonmatching_guard": "Set flag_a=1 and guard=1; preserve flag_b; set threshold=1 when signed (0-last) < 400, but preserve threshold when delta >= 400; set last=0.",
+    "matching_guard": "Guard=mode=1 returns without state writes.",
+    "wParam_lParam": "Not read by the selected target or helper.",
+    "final_EAX": "Excluded: the target does not explicitly set a return value and real API internals are outside the proof."
+  },
+  "imports": {
+    "enter_critical_section": "0x00db80cc",
+    "leave_critical_section": "0x00db80d0",
+    "query_performance_counter_iat": "0x00db8114",
+    "internal_helper": "0x00cb2720"
+  },
+  "completion_gate": {
+    "compiled_model": "Strict i386 C, i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror, run under Wine on glifftop.",
+    "original_pe": "Map raw PE sections at preferred VAs in Unicorn; redirect critical-section and QPC IAT slots to controlled stubs; stop at a return sentinel.",
+    "cases": [
+      "guard=1, last=0, wParam=0: matching-guard no-op",
+      "guard=0, last=100, wParam=1: delta=-100 sets threshold and resets last",
+      "guard=0, last=-400, wParam=0: delta=400 preserves threshold",
+      "guard=2, last=-401, wParam=1: nonmatching guard, delta=401 preserves threshold and flag_b"
+    ],
+    "required_match": [
+      "Exact input rows and row count",
+      "Final last dword and packed state dword",
+      "Selected-target and helper visitation",
+      "One enter and one leave critical-section stub per case",
+      "Zero QPC and internal-helper calls",
+      "Sentinel EIP and final ESP equal to entry ESP plus 4"
+    ],
+    "pass_condition": "Every original/compiled case matches and the harness exits nonzero on any mismatch."
+  },
+  "exclusions": [
+    "No QPC-enabled path or real QueryPerformanceCounter/internal-helper implementation is claimed.",
+    "No other callback-1 message is claimed.",
+    "No source-level caller or authoritative message name is claimed.",
+    "Final EAX is not compared because the target does not explicitly define it.",
+    "No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project are changed."
+  ]
+}
