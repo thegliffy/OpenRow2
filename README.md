@@ -12,7 +12,7 @@ Decompilation of the **Saints Row 2** PC executable — continuation of the orig
 - **zstream** (Volition's own name, from debug strings) is a zlib 1.2.3.4 wrapper. VPFS does not call it. The archive directory and the file bodies are AES blocks (`decomp/vpfs_zstream_note.txt`).
 - All 18 VPP package indexes parse (53,969 asset names) via a Python port of gibbed's reader. Entry bytes start after the aligned extension pool.
 
-### Recent documentation waves
+### Recent analysis waves
 
 - **Wave 271:** zword cross-check of the recovered PE images, including CRT entry points, the CRT-called `WinMain`/`main` candidate, both window procedures, and related input callbacks. See [`decomp/wave271_pe_zword_crosscheck.json`](decomp/wave271_pe_zword_crosscheck.json) and [`tools/decomp_notes_wave271_pe_zword_crosscheck.md`](tools/decomp_notes_wave271_pe_zword_crosscheck.md).
 - **Wave 272:** exact ELF string/disassembly evidence for VPFS setup, registry handling, and `GetModuleHandleA`/`LoadLibraryExA` wrappers, plus the VPFS header layout and unresolved 16-byte regions. See [`decomp/wave272_vpfs_loader_evidence.json`](decomp/wave272_vpfs_loader_evidence.json) and [`tools/decomp_notes_wave272_vpfs_loader_evidence.md`](tools/decomp_notes_wave272_vpfs_loader_evidence.md).
@@ -21,8 +21,9 @@ Decompilation of the **Saints Row 2** PC executable — continuation of the orig
 - **Wave 275:** bounded independent main-PE baseline: 18,182 discovered candidate starts, 37 named import-thunk rows, and 48 decompilation results with 18,134 pending. Partial discovery is explicit; this is not a verified game-function census. See [`decomp/wave275_main_pe_baseline.json`](decomp/wave275_main_pe_baseline.json) and [`tools/decomp_notes_wave275_main_pe_baseline.md`](tools/decomp_notes_wave275_main_pe_baseline.md).
 - **Wave 276:** corrected bounded entry graph and mapped-dump callback baseline; the CRT call site and registration ownership are explicitly distinguished from unproven routine boundaries. See [`decomp/wave276_entry_graph.json`](decomp/wave276_entry_graph.json) and [`tools/decomp_notes_wave276_entry_graph.md`](tools/decomp_notes_wave276_entry_graph.md).
 - **Wave 277:** bounded raw-byte callback registration and message/input dispatch map, including exact import slots and jump-table targets; input semantics and a compiled reconstruction remain open. See [`decomp/wave277_callback_flow.json`](decomp/wave277_callback_flow.json) and [`tools/decomp_notes_wave277_callback_flow.md`](tools/decomp_notes_wave277_callback_flow.md).
+- **Wave 282:** bounded callback-1 `WM_MOUSEWHEEL` reconstruction with verified caller stack roles, message ID, dispatch target, and critical-section boundaries. A compiled i386 C model matched original main-PE Unicorn emulation in 8/8 cases; other message paths and critical-section internals remain excluded. See [`decomp/wave282_mousewheel_proof.json`](decomp/wave282_mousewheel_proof.json) and [`tools/decomp_notes_wave282_mousewheel_proof.md`](tools/decomp_notes_wave282_mousewheel_proof.md).
 
-These waves are documentation/evidence-only: no OpenRow2 names or seeds changed, and the checker queue remains empty.
+These waves change no OpenRow2 names or seeds, and the checker queue remains empty. Wave 282 keeps its compiled executable and original PE on glifftop; only text sources and evidence are committed.
 
 ## Scoreboard
 
