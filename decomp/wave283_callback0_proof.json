@@ -1,0 +1,73 @@
+{
+  "status": "BOUNDED_COMPILED_BEHAVIOURAL_MATCH",
+  "scope": "callback-0 numeric messages 0x100 and 0x101 only; dispatch-default, 0x104/0x105, and caller identity excluded",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "input_flow": {
+    "caller": "not established by this bounded proof",
+    "callback": "0x00c10cd0",
+    "stack_argument_order_at_callback_entry": ["message", "wParam", "lParam"],
+    "stack_argument_offsets": [4, 8, 12],
+    "dispatch": "message - 7 selects a 255-entry byte table; non-default entries map to targets 0x00c10d0d, 0x00c10d2f, or the default return path",
+    "bounded_messages": {
+      "0x100": {"decimal": 256, "target": "0x00c10d0d", "path": "derived-key helper path"},
+      "0x101": {"decimal": 257, "target": "0x00c10d2f", "path": "direct counter/record path"}
+    },
+    "message_name_caveat": "The numeric values match WM_KEYDOWN and WM_KEYUP, but caller identity and authoritative Win32 names are not established by this proof."
+  },
+  "key_derivation": {
+    "instruction_sequence": "lParam >> 16; test bit 0x100; take low byte; conditionally add 0x80",
+    "formula": "((lParam >> 16) & 0xff) + (0x80 if ((lParam >> 16) & 0x100) else 0)",
+    "record_value": "key & 0xff",
+    "special_case": "derived key 0x1d calls the key-state API; a negative result returns without a helper call"
+  },
+  "memory_layout": {
+    "guard": "0x0252a54e",
+    "down_counter": "0x0252a574",
+    "up_counter": "0x0252a57c",
+    "down_records": "0x02348a80",
+    "up_records": "0x02348980",
+    "record_stride": 8,
+    "counter_wrap": "31 -> 0"
+  },
+  "emulation": {
+    "engine": "Unicorn 2.1.4, x86 32-bit",
+    "section_mapping": "raw PE sections at preferred virtual addresses",
+    "key_state_stub": "0x20000000: mov ax, imm16 ; ret 4",
+    "key_state_iat": "0x00db82d0",
+    "return_sentinel": "0x30000000",
+    "stack_check": "ESP must equal 0x10018004 after return"
+  },
+  "compiled_model": {
+    "source": "tools/wave283_callback0_model.c",
+    "harness": "tools/wave283_callback0_diff.py",
+    "toolchain": "i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror",
+    "format": "PE32 i386 console executable",
+    "execution": "Wine on glifftop"
+  },
+  "cases": [
+    {"message": "0x100", "wParam": "0x12345678", "lParam": "0x001d0000", "initialCounter": 0, "negativeKeyState": 0, "original": {"counter": 1, "recordDword": 29, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 1}, "compiled": {"counter": 1, "recordDword": 29, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 1}, "match": true},
+    {"message": "0x100", "wParam": "0x12345678", "lParam": "0x001d0000", "initialCounter": 0, "negativeKeyState": 1, "original": {"counter": 0, "recordDword": 0, "recordByte": 0, "helperCalls": 0, "keyStateCalls": 1}, "compiled": {"counter": 0, "recordDword": 0, "recordByte": 0, "helperCalls": 0, "keyStateCalls": 1}, "match": true},
+    {"message": "0x100", "wParam": "0x00000000", "lParam": "0x00010000", "initialCounter": 0, "negativeKeyState": 0, "original": {"counter": 1, "recordDword": 1, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "compiled": {"counter": 1, "recordDword": 1, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "match": true},
+    {"message": "0x100", "wParam": "0x00000000", "lParam": "0x011d0000", "initialCounter": 0, "negativeKeyState": 0, "original": {"counter": 1, "recordDword": 157, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "compiled": {"counter": 1, "recordDword": 157, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "match": true},
+    {"message": "0x100", "wParam": "0x00000000", "lParam": "0x001d1234", "initialCounter": 31, "negativeKeyState": 0, "original": {"counter": 0, "recordDword": 29, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 1}, "compiled": {"counter": 0, "recordDword": 29, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 1}, "match": true},
+    {"message": "0x100", "wParam": "0x00000000", "lParam": "0x00010000", "initialCounter": 31, "negativeKeyState": 0, "original": {"counter": 0, "recordDword": 1, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "compiled": {"counter": 0, "recordDword": 1, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "match": true},
+    {"message": "0x100", "wParam": "0x00000000", "lParam": "0x01ff0000", "initialCounter": 0, "negativeKeyState": 0, "original": {"counter": 1, "recordDword": 127, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "compiled": {"counter": 1, "recordDword": 127, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "match": true},
+    {"message": "0x100", "wParam": "0x00000000", "lParam": "0x00000000", "initialCounter": 0, "negativeKeyState": 0, "original": {"counter": 1, "recordDword": 0, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "compiled": {"counter": 1, "recordDword": 0, "recordByte": 1, "helperCalls": 1, "keyStateCalls": 0}, "match": true},
+    {"message": "0x101", "wParam": "0x00000000", "lParam": "0x001d0000", "initialCounter": 0, "negativeKeyState": 0, "original": {"counter": 1, "recordDword": 29, "recordByte": 1, "helperCalls": 0, "keyStateCalls": 0}, "compiled": {"counter": 1, "recordDword": 29, "recordByte": 1, "helperCalls": 0, "keyStateCalls": 0}, "match": true},
+    {"message": "0x101", "wParam": "0x00000000", "lParam": "0x011d0000", "initialCounter": 31, "negativeKeyState": 1, "original": {"counter": 0, "recordDword": 157, "recordByte": 1, "helperCalls": 0, "keyStateCalls": 0}, "compiled": {"counter": 0, "recordDword": 157, "recordByte": 1, "helperCalls": 0, "keyStateCalls": 0}, "match": true},
+    {"message": "0x101", "wParam": "0x00000000", "lParam": "0x001d0000", "initialCounter": 0, "negativeKeyState": 1, "original": {"counter": 1, "recordDword": 29, "recordByte": 1, "helperCalls": 0, "keyStateCalls": 0}, "compiled": {"counter": 1, "recordDword": 29, "recordByte": 1, "helperCalls": 0, "keyStateCalls": 0}, "match": true}
+  ],
+  "all_match": true,
+  "limitations": [
+    "Only numeric messages 0x100 and 0x101 are modeled and compared.",
+    "Dispatch-default, messages 0x104/0x105, and caller identity are excluded.",
+    "The key-state API is a controlled stub; its real Windows implementation is outside this proof.",
+    "The game executable, compiled model, and analysis output remain on glifftop and are not committed."
+  ]
+}
