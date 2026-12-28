@@ -37,37 +37,43 @@ STUB_ENTER = 0x20000000
 STUB_LEAVE = 0x20000004
 IAT_ENTER = 0x00DB80CC
 IAT_LEAVE = 0x00DB80D0
+EXPECTED_ESP = STACK_TOP + 4
 
 
 def align_page(value):
     return (value + 0xFFF) & ~0xFFF
 
 
-def pe_sections(data):
+def pe_layout(data):
+    """Return the PE image base and every section's mapping metadata."""
     pe = struct.unpack_from("<I", data, 0x3C)[0]
     opt = pe + 24
+    magic = struct.unpack_from("<H", data, opt)[0]
+    if magic != 0x10B:
+        raise ValueError(f"expected PE32, got optional-header magic {magic:#x}")
+    image_base = struct.unpack_from("<I", data, opt + 28)[0]
     count = struct.unpack_from("<H", data, pe + 6)[0]
     table = opt + struct.unpack_from("<H", data, pe + 20)[0]
-    result = []
+    sections = []
     for index in range(count):
         offset = table + 40 * index
         name = data[offset:offset + 8].rstrip(b"\0")
         virtual_size, rva, raw_size, raw_offset = struct.unpack_from(
             "<IIII", data, offset + 8
         )
-        result.append((name, rva, virtual_size, raw_offset, raw_size))
-    return result
+        sections.append((name, rva, virtual_size, raw_offset, raw_size))
+    return image_base, sections
 
 
 def emulate_original(pe_path, case):
     message, wparam, lparam, initial = case
     data = Path(pe_path).read_bytes()
+    image_base, sections = pe_layout(data)
     uc = Uc(UC_ARCH_X86, UC_MODE_32)
-    for name, rva, virtual_size, raw_offset, raw_size in pe_sections(data):
-        if name not in (b".text", b".rdata", b".data"):
-            continue
-        preferred = 0x00400000 + rva
-        uc.mem_map(preferred, align_page(max(virtual_size, raw_size)), UC_PROT_ALL)
+    for name, rva, virtual_size, raw_offset, raw_size in sections:
+        preferred = image_base + rva
+        mapping_size = align_page(max(virtual_size, raw_size))
+        uc.mem_map(preferred, mapping_size, UC_PROT_ALL)
         uc.mem_write(preferred, data[raw_offset:raw_offset + raw_size])
 
     uc.mem_map(0x20000000, 0x1000, UC_PROT_ALL)
@@ -86,9 +92,11 @@ def emulate_original(pe_path, case):
 
     target_seen = False
     stub_counts = {STUB_ENTER: 0, STUB_LEAVE: 0}
+    instruction_count = 0
 
     def hook(uc, address, size, user_data):
-        nonlocal target_seen
+        nonlocal target_seen, instruction_count
+        instruction_count += 1
         if address == WHEEL_TARGET:
             target_seen = True
         if address in stub_counts:
@@ -106,6 +114,9 @@ def emulate_original(pe_path, case):
         "target_seen": target_seen,
         "enter_stubs": stub_counts[STUB_ENTER],
         "leave_stubs": stub_counts[STUB_LEAVE],
+        "instruction_count": instruction_count,
+        "image_base": image_base,
+        "mapped_sections": [name.decode("latin1") for name, *_ in sections],
     }
 
 
@@ -143,6 +154,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pe", required=True)
     parser.add_argument("--model-exe", required=True)
+    parser.add_argument("--output", required=True)
     args = parser.parse_args()
     if not Path(args.model_exe).is_file():
         raise SystemExit(f"compiled model is missing: {args.model_exe}")
@@ -152,13 +164,16 @@ def main():
     comparisons = []
     for case, original_result, model_row in zip(CASES, original, compiled):
         message, wparam, lparam, initial = case
+        input_match = model_row[:3] == [message, wparam, lparam]
         model_acc, model_handled, model_enters, model_leaves = model_row[3:7]
         match = (
-            original_result["accumulator"] == model_acc
+            input_match
+            and original_result["accumulator"] == model_acc
             and original_result["target_seen"] == bool(model_handled)
             and original_result["enter_stubs"] == model_enters
             and original_result["leave_stubs"] == model_leaves
             and original_result["eip"] == SENTINEL
+            and original_result["esp"] == EXPECTED_ESP
         )
         comparisons.append({
             "case": {
@@ -169,10 +184,14 @@ def main():
             },
             "original": original_result,
             "compiled": {
+                "message": model_row[0],
+                "wParam": model_row[1],
+                "lParam": model_row[2],
                 "accumulator": model_acc,
                 "handled": model_handled,
                 "enter_stubs": model_enters,
                 "leave_stubs": model_leaves,
+                "input_match": input_match,
             },
             "match": match,
         })
@@ -180,8 +199,11 @@ def main():
         "scope": "callback-1 WM_MOUSEWHEEL path only; other message paths excluded",
         "cases": comparisons,
         "all_match": all(item["match"] for item in comparisons),
+        "expected_esp": EXPECTED_ESP,
+        "comparison": "input rows, accumulator, target/stub counts, sentinel EIP, and final ESP",
     }
-    print(json.dumps(result, indent=2, sort_keys=True))
+    Path(args.output).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({"all_match": result["all_match"], "cases": len(comparisons), "output": args.output}))
     return 0 if result["all_match"] else 1
 
 
