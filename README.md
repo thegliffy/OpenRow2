@@ -17,9 +17,10 @@ Decompilation of the **Saints Row 2** PC executable — continuation of the orig
 - **Wave 271:** zword cross-check of the recovered PE images, including CRT entry points, the CRT-called `WinMain`/`main` candidate, both window procedures, and related input callbacks. See [`decomp/wave271_pe_zword_crosscheck.json`](decomp/wave271_pe_zword_crosscheck.json) and [`tools/decomp_notes_wave271_pe_zword_crosscheck.md`](tools/decomp_notes_wave271_pe_zword_crosscheck.md).
 - **Wave 272:** exact ELF string/disassembly evidence for VPFS setup, registry handling, and `GetModuleHandleA`/`LoadLibraryExA` wrappers, plus the VPFS header layout and unresolved 16-byte regions. See [`decomp/wave272_vpfs_loader_evidence.json`](decomp/wave272_vpfs_loader_evidence.json) and [`tools/decomp_notes_wave272_vpfs_loader_evidence.md`](tools/decomp_notes_wave272_vpfs_loader_evidence.md).
 - **Wave 273:** reproducible Linux live-inventory reconciliation: 9,221 unique entries, 5,197 named / 4,024 auto-named, 9,244 seed rows with 23 alias rows preserved, and 776/776 recovery-manifest member checks across 132 recovered files. See [`decomp/wave273_inventory_summary.json`](decomp/wave273_inventory_summary.json) and [`tools/decomp_notes_wave273_inventory_reconciliation.md`](tools/decomp_notes_wave273_inventory_reconciliation.md).
-- **Wave 274:** analysis boundaries for the Linux ELF, recovered main PE, middleware images, and shared loader evidence; main-PE build equivalence and game-function baseline remain open for wave 275. See [`ARCHITECTURE.md`](ARCHITECTURE.md).
+- **Wave 274:** analysis boundaries for the Linux ELF, recovered main PE, middleware images, and shared loader evidence. See [`ARCHITECTURE.md`](ARCHITECTURE.md).
+- **Wave 275:** bounded independent main-PE baseline: 18,182 discovered candidate starts, 37 named import-thunk rows, and 48 decompilation results with 18,134 pending. Partial discovery is explicit; this is not a verified game-function census. See [`decomp/wave275_main_pe_baseline.json`](decomp/wave275_main_pe_baseline.json) and [`tools/decomp_notes_wave275_main_pe_baseline.md`](tools/decomp_notes_wave275_main_pe_baseline.md).
 
-These waves are documentation-only: no OpenRow2 names or seeds changed, and the checker queue remains empty.
+These waves are documentation/evidence-only: no OpenRow2 names or seeds changed, and the checker queue remains empty.
 
 ## Scoreboard
 
