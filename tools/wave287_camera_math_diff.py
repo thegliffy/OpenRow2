@@ -32,6 +32,18 @@ CASES = [
     (1500, 2.0, 1.0, 2.0, -3.0),
     (-1500, 2.0, 1.0, 2.0, 3.0),
     (2000, 0.0, 1.0, 1.0, 4.0),
+    (999, -1.0, 1.0, 2.0, 3.0),
+    (1001, -1.0, 1.0, 2.0, 3.0),
+    (500, 0.0, 1.0, -2.0, 3.0),
+    (1000, 0.0, 1.0, -2.0, 3.0),
+    (1500, 2.0, 1.0, -2.0, 3.0),
+    (500, 0.0, 1.0, 2.0, -3.0),
+    (16777217, 0.0, 1.0, 2.0, 3.0),
+    (2147483647, 0.0, 1.0, 2.0, 3.0),
+    (-2147483648, 0.0, 1.0, 2.0, 3.0),
+    (240489151, -3.728137731552124, -7.622714996337891, -4.229030132293701, 1.2926687002182007),
+    (-1714568267, 0.8999351263046265, 2.465247631072998, 7.298195838928223, -8.054340362548828),
+    (1000, 0.0, 1.0, 2.0, -3.0),
 ]
 
 ENTRY = 0x008A9020
@@ -80,18 +92,25 @@ def float_bits(value):
 
 def expected_case(case):
     stub, field18, camera40, camera3c, camera38 = case
+    if camera3c == 0.0:
+        raise ValueError("zero camera divisor is outside the bounded proof")
     field18 = f32(field18)
     camera40 = f32(camera40)
     camera3c = f32(camera3c)
     camera38 = f32(camera38)
-    x = f32(stub / 1000.0 + field18)
-    diff = x - camera40
-    ratio = diff / camera3c
-    if ratio < 0.0:
-        ratio = 0.0
-    elif ratio > 1.0:
-        ratio = 1.0
-    factor = f32(ratio * camera38)
+    # Unicorn's observed x87 path rounds each arithmetic step to float32.
+    # The int32 stub is exact in binary64 before the division is rounded.
+    quotient = f32(stub / 1000.0)
+    x = f32(quotient + field18)
+    diff = f32(x - camera40)
+    if camera3c < 0.0:
+        factor = camera38
+    elif diff < 0.0:
+        factor = f32(f32(0.0 / camera3c) * camera38)
+    elif camera3c < diff:
+        factor = camera38
+    else:
+        factor = f32(f32(diff / camera3c) * camera38)
     return {
         "stubBits": stub & 0xFFFFFFFF,
         "field18InputBits": float_bits(field18),
@@ -247,7 +266,8 @@ def main():
             "match": input_match and original_expected_match and compiled_match,
         })
     result = {
-        "scope": "camera-math routine 0x008a9020 through ret 0x008a9087 with controlled EAX result replacing callee 0xbdd2a0; nonzero finite camera[0x3c] and finite inputs only; callee internals, non-finite cases, other camera routines, and unobserved x87 stack contents excluded",
+        "scope": "camera-math routine 0x008a9020 through final ret 0x008a90b0 (alternate rets 0x008a9087 and 0x008a90a3) with controlled EAX result replacing callee 0xbdd2a0; nonzero finite camera[0x3c], finite inputs and intermediates only; callee internals, non-finite cases, other camera routines, and unobserved x87 stack contents excluded",
+        "precision": "Unicorn-observed float32 rounding at each x87 arithmetic step; hardware 80-bit extended-precision behavior is not claimed",
         "cases": comparisons,
         "all_match": all(item["match"] for item in comparisons),
         "expected_esp": EXPECTED_ESP,
