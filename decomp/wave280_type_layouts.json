@@ -1,0 +1,81 @@
+{
+  "wave": 280,
+  "title": "Bounded callback data-layout recovery",
+  "scope": "Raw memory-layout observations only; no source-level type or symbol claims, no OpenRow2 name or seed changes.",
+  "status": "BOUNDED_LAYOUT",
+  "sources": {
+    "runtime_baseline": "decomp/wave278_runtime_baseline.json",
+    "execution_model": "decomp/wave279_execution_model.json",
+    "callback_disassembly": [
+      "scratch/wave277-callback1.txt",
+      "scratch/wave277-callback2.txt",
+      "scratch/wave277-callee1.txt",
+      "scratch/wave277-callee2.txt"
+    ]
+  },
+  "runtime_snapshot": {
+    "dump": "/home/gliffy/.cache/zword-crosscheck-full/dump-main-pe-full.bin",
+    "image_base": "0x00400000",
+    "callback_count": 2,
+    "callback_0_counters": {
+      "0x0252a574": 0,
+      "0x0252a57c": 0
+    },
+    "callback_1_aux_counters": {
+      "0x0234897c": 0,
+      "0x02349800": 0
+    },
+    "record_regions_zeroed_in_snapshot": [
+      "0x02348b80",
+      "0x02348980",
+      "0x02348a80",
+      "0x0234f470"
+    ],
+    "caution": "A zeroed snapshot does not prove the source types or all possible runtime states."
+  },
+  "layouts": [
+    {
+      "name": "callback_table",
+      "base_va": "0x02346d18",
+      "element_size": 4,
+      "element": "32-bit callback pointer",
+      "count_va": "0x0252a420",
+      "observed_count": 2,
+      "observed_pointers": ["0x00c10cd0", "0x00c1eff0"]
+    },
+    {
+      "name": "callback_0_record_arrays",
+      "bases_va": ["0x02348a80", "0x02348980"],
+      "stride": 8,
+      "observed_fields": [
+        {"offset": 0, "width": 1, "access": "byte"},
+        {"offset": 1, "width": 1, "access": "byte"},
+        {"offset": 4, "width": 4, "access": "dword"}
+      ],
+      "counter_vas": ["0x0252a574", "0x0252a57c"],
+      "caution": "Field names and signedness are not established."
+    },
+    {
+      "name": "callback_1_record_array",
+      "base_va": "0x0234f470",
+      "stride": 8,
+      "observed_fields": [
+        {"offset": 0, "width": 1, "access": "byte"},
+        {"offset": 1, "width": 1, "access": "byte"},
+        {"offset": 2, "width": 1, "access": "byte"},
+        {"offset": 4, "width": 4, "access": "dword"}
+      ],
+      "auxiliary_scalars": {
+        "0x0234f458": "32-bit scalar written by another routine",
+        "0x0234f45c": "32-bit scalar written by another routine",
+        "0x0234f460": "32-bit accumulator updated by callback dispatch"
+      },
+      "caution": "These are raw offsets, not recovered C++ struct declarations."
+    }
+  ],
+  "limitations": [
+    "Bounded static layout evidence only.",
+    "No exact C++ type declarations, field names, or complete array bounds.",
+    "No behavioural test or original Windows release comparison."
+  ]
+}
