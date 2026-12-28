@@ -12,6 +12,13 @@ Decompilation of the **Saints Row 2** PC executable — continuation of the orig
 - **zstream** (Volition's own name, from debug strings) is a zlib 1.2.3.4 wrapper. VPFS does not call it. The archive directory and the file bodies are AES blocks (`decomp/vpfs_zstream_note.txt`).
 - All 18 VPP package indexes parse (53,969 asset names) via a Python port of gibbed's reader. Entry bytes start after the aligned extension pool.
 
+### Recent documentation waves
+
+- **Wave 271:** zword cross-check of the recovered PE images, including CRT entry points, the CRT-called `WinMain`/`main` candidate, both window procedures, and related input callbacks. See [`decomp/wave271_pe_zword_crosscheck.json`](decomp/wave271_pe_zword_crosscheck.json) and [`tools/decomp_notes_wave271_pe_zword_crosscheck.md`](tools/decomp_notes_wave271_pe_zword_crosscheck.md).
+- **Wave 272:** exact ELF string/disassembly evidence for VPFS setup, registry handling, and `GetModuleHandleA`/`LoadLibraryExA` wrappers, plus the VPFS header layout and unresolved 16-byte regions. See [`decomp/wave272_vpfs_loader_evidence.json`](decomp/wave272_vpfs_loader_evidence.json) and [`tools/decomp_notes_wave272_vpfs_loader_evidence.md`](tools/decomp_notes_wave272_vpfs_loader_evidence.md).
+
+These waves are documentation-only: no OpenRow2 names or seeds changed, and the checker queue remains empty.
+
 ## Scoreboard
 
 **5,197 / 9,221 functions carry a project name (56.4%).** A name is kept when that function references a matching assert signature, a single source file, or a D3D9 vtable slot locked by those signatures. Module prefixes name the file, not the function. Message-style strings do not replace a signature name. Convention `thunk_*` names (graph-unique wrapper pairing, wave 248) are real names but count as auto-named by scoreboard design.
