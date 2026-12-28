@@ -6,6 +6,7 @@
     "disk_pe": {
       "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
       "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+      "size": "0xb93000",
       "format": "PE32 i386",
       "image_base": "0x00400000",
       "entry_rva": "0x0089e22e",
@@ -22,14 +23,15 @@
   "nodes": [
     {
       "address": "0x00c9e22e",
-      "role": "image entry / CRT startup candidate",
-      "identity_confidence": "inferred",
-      "evidence": "PE AddressOfEntryPoint RVA 0x89e22e; zword role image_entry; CRT labels are not observed symbols."
+      "role": "PE entry stub / CRT startup candidate",
+      "identity_confidence": "exact PE entry; CRT role inferred",
+      "evidence": "PE AddressOfEntryPoint RVA 0x89e22e; entry stub calls 0xcb4ad9 and jumps to 0x00c9e04e. CRT labels are not observed symbols."
     },
     {
       "address": "0x00520ba0",
-      "role": "CRT-called application routine candidate",
-      "identity_confidence": "candidate_not_exact_WinMain_symbol"
+      "role": "application routine candidate",
+      "identity_confidence": "candidate_not_exact_WinMain_symbol",
+      "evidence": "CRT disassembly contains a direct call to this address at 0x00c9e1c0; its registration block is in the disassembly range beginning at 0x00520ba0, but exact function extent is not independently proven."
     },
     {
       "address": "0x00bf9f70",
@@ -44,42 +46,49 @@
     {
       "address": "0x00c10cd0",
       "role": "input/message callback",
-      "identity_confidence": "runtime table pointer"
+      "identity_confidence": "runtime table pointer and application-routine registration write"
     },
     {
       "address": "0x00c1eff0",
       "role": "input/message callback",
-      "identity_confidence": "runtime table pointer"
+      "identity_confidence": "runtime table pointer only"
     }
   ],
-  "verified_edges": [
+  "verified_control_flow": [
     {
       "from": "0x00c9e22e",
+      "via": "0x00c9e233",
+      "to": "0x00c9e04e",
+      "kind": "jmp",
+      "evidence": "entry stub: call 0xcb4ad9; jmp 0xc9e04e."
+    },
+    {
+      "from": "CRT disassembly range containing 0x00c9e1c0; containing routine not proven",
       "via": "0x00c9e1c0",
       "to": "0x00520ba0",
-      "kind": "direct_call",
-      "evidence": "objdump: call 0x520ba0; preceding pushes include 0x00400000 and other application arguments. Exact WinMain/main symbol is not established."
+      "kind": "direct_call_site",
+      "evidence": "objdump: call 0x520ba0; preceding pushes include 0x00400000 and other application arguments. This is not labeled as an edge from the entry stub at 0x00c9e22e. Exact WinMain/main symbol is not established."
     },
     {
-      "from": "0x00bfa000",
-      "via": "0x0520ff4-0x521063",
+      "from": "application disassembly range beginning at 0x00520ba0; exact function extent not proven",
+      "via": "0x0520ff4-0x00521063",
       "to": "0x00c10cd0",
       "kind": "callback_registration_write",
-      "evidence": "disassembly loads 0xc10cd0 into esi and writes it through table base 0x2346d18 indexed by count at 0x252a420; mapped dump count=2 and table[0]=0xc10cd0."
+      "evidence": "disassembly loads 0xc10cd0 into esi at 0x520ffa and writes it through table base 0x2346d18 indexed by count at 0x252a420 at 0x521041; count is incremented at 0x521063. Mapped dump count=2 and table[0]=0xc10cd0."
     },
     {
-      "from": "0x00bfa000",
-      "via": "0x0520ff4-0x521063",
+      "from": "runtime mapped dump",
+      "via": "0x02346d1c",
       "to": "0x00c1eff0",
-      "kind": "callback_table_runtime_entry",
-      "evidence": "mapped dump table[1] at 0x2346d1c contains 0xc1eff0; registration site for this second entry was not fully traced in this bounded pass."
+      "kind": "runtime_table_entry",
+      "evidence": "mapped dump table[1] contains 0xc1eff0; no registration instruction sequence for this second entry is claimed."
     },
     {
       "from": "0x00bfa000",
       "via": "0xbfa024-0xbfa029",
       "to": "indirect callback table entries",
       "kind": "indirect_call",
-      "evidence": "objdump: mov (%edi),%ecx; push arguments; call *%ecx; loop bound is dword at 0x252a420."
+      "evidence": "objdump: mov (%edi),%ecx at 0xbfa024; push arguments; call *%ecx at 0xbfa029; loop bound is dword at 0x252a420."
     }
   ],
   "runtime_table": {
@@ -90,7 +99,7 @@
       {"index": 0, "address": "0x02346d18", "pointer": "0x00c10cd0", "rva": "0x00810cd0"},
       {"index": 1, "address": "0x02346d1c", "pointer": "0x00c1eff0", "rva": "0x0081eff0"}
     ],
-    "source": "dump-main-pe-full.bin offsets 0x212a420 and 0x1f46d18"
+    "source": "dump-main-pe-full.bin offsets 0x212a420 and 0x1f46d18; deterministic verification output saved in scratch as wave276-mapped-verification.txt"
   },
   "window_evidence": [
     "0x00bf9f70 and 0x00bfa000 were previously resolved by RegisterClassExA/CreateWindowExA runtime evidence; this pass does not claim exact source-level symbol names.",
@@ -98,8 +107,9 @@
     "0x00bf9f70 disassembly contains message comparisons and helper calls; its exact source-level symbol remains unconfirmed."
   ],
   "limitations": [
-    "Bounded graph only; not a complete main-PE execution graph.",
-    "The second callback's registration instruction sequence was not fully traced; only its runtime table pointer is verified.",
-    "No original Windows release comparison, runtime baseline beyond the saved dump, type recovery, input-flow reconstruction, or compiled subsystem proof is claimed."
+    "Bounded graph only; not a complete main-PE execution graph or proof of routine boundaries.",
+    "The CRT call site at 0x00c9e1c0 is not proven to be inside the entry stub at 0x00c9e22e.",
+    "The second callback's registration instruction sequence was not traced; only its runtime table pointer is verified.",
+    "No original Windows release comparison, repeatable runtime baseline, type recovery, input-flow reconstruction, or compiled subsystem proof is claimed."
   ]
 }
