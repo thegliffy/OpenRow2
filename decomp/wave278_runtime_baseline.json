@@ -1,0 +1,48 @@
+{
+  "wave": 278,
+  "title": "Deterministic bounded main-PE runtime baseline",
+  "scope": "Executable verification only; no OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project changed.",
+  "status": "PASS",
+  "command": "python3 /home/gliffy/.cache/zword-wave275/wave278_runtime_baseline.py",
+  "host": "glifftop",
+  "disk_pe": {
+    "path": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32",
+    "machine": "i386",
+    "image_base": "0x00400000",
+    "entry_rva": "0x0089e22e",
+    "entry_preferred_va": "0x00c9e22e",
+    "entry_stub_bytes": "e8a6680100e916feffff558bec83ec20"
+  },
+  "runtime_dump": {
+    "path": "/home/gliffy/.cache/zword-crosscheck-full/dump-main-pe-full.bin",
+    "sha256": "963781dced3df2a860eea2603648c2fdf1d373ee9144e8e213f4bda16d7e5e98",
+    "size": 51744768,
+    "mapping_base": "0x00400000",
+    "offset_rule": "runtime_VA - image_base"
+  },
+  "sections": [
+    {"name": ".text", "rva": "0x00001000", "virtual_size": "0x009b61f4", "raw_size": "0x009b7000", "raw_offset": "0x00001000", "preferred_va": "0x00401000"},
+    {"name": ".rdata", "rva": "0x009b8000", "virtual_size": "0x000c7c28", "raw_size": "0x000c8000", "raw_offset": "0x009b8000", "preferred_va": "0x00db8000"},
+    {"name": ".data", "rva": "0x00a80000", "virtual_size": "0x0262639c", "raw_size": "0x00061000", "raw_offset": "0x00a80000", "preferred_va": "0x00e80000"},
+    {"name": ".tls", "rva": "0x030a7000", "virtual_size": "0x00001085", "raw_size": "0x00002000", "raw_offset": "0x00ae1000", "preferred_va": "0x034a7000"},
+    {"name": ".rsrc", "rva": "0x030a9000", "virtual_size": "0x0000b9c0", "raw_size": "0x0000c000", "raw_offset": "0x00ae3000", "preferred_va": "0x034a9000"},
+    {"name": ".reloc", "rva": "0x030b5000", "virtual_size": "0x000a32fc", "raw_size": "0x000a4000", "raw_offset": "0x00aef000", "preferred_va": "0x034b5000"}
+  ],
+  "callback_table": {
+    "count_va": "0x0252a420",
+    "count": 2,
+    "table_va": "0x02346d18",
+    "entries": [
+      {"index": 0, "table_va": "0x02346d18", "pointer": "0x00c10cd0", "rva": "0x00810cd0"},
+      {"index": 1, "table_va": "0x02346d1c", "pointer": "0x00c1eff0", "rva": "0x0081eff0"}
+    ]
+  },
+  "limitations": [
+    "Static bounded baseline only; this is not a repeatable live trace.",
+    "No complete function census or exact source-level symbol identity.",
+    "No original Windows release comparison or behavioural test."
+  ]
+}
