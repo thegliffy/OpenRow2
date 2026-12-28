@@ -1,0 +1,486 @@
+{
+  "all_match": true,
+  "cases": [
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 1900544,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 305419896
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 1,
+        "key": 29,
+        "keyStateCalls": 1,
+        "recordByte": 1,
+        "recordDword": 29,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 1,
+        "counter": 1,
+        "helper": 1,
+        "key": 29,
+        "record": 29,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 1,
+        "record_byte": 1,
+        "record_dword": 29,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 1900544,
+        "message": 261,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 0,
+        "key": 29,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 29,
+        "target": 12651823
+      },
+      "expected": {
+        "api": 0,
+        "counter": 1,
+        "helper": 0,
+        "key": 29,
+        "record": 29,
+        "record_byte": 1,
+        "target": 12651823
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 0,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 29,
+        "target_address": 12651823
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 1900544,
+        "message": 260,
+        "negativeKeyState": 1,
+        "wParam": 305419896
+      },
+      "compiled": {
+        "counter": 0,
+        "helperCalls": 0,
+        "key": 29,
+        "keyStateCalls": 1,
+        "recordByte": 0,
+        "recordDword": 0,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 1,
+        "counter": 0,
+        "helper": 0,
+        "key": 29,
+        "record": 0,
+        "record_byte": 0,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 0,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 0,
+        "key_state_calls": 1,
+        "record_byte": 0,
+        "record_dword": 0,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 65536,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 1,
+        "key": 1,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 1,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 0,
+        "counter": 1,
+        "helper": 1,
+        "key": 1,
+        "record": 1,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 1,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 18677760,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 1,
+        "key": 157,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 157,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 0,
+        "counter": 1,
+        "helper": 1,
+        "key": 157,
+        "record": 157,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 157,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 31,
+        "lParam": 1905204,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 0,
+        "helperCalls": 1,
+        "key": 29,
+        "keyStateCalls": 1,
+        "recordByte": 1,
+        "recordDword": 29,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 1,
+        "counter": 0,
+        "helper": 1,
+        "key": 29,
+        "record": 29,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 0,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 1,
+        "record_byte": 1,
+        "record_dword": 29,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 31,
+        "lParam": 65536,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 0,
+        "helperCalls": 1,
+        "key": 1,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 1,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 0,
+        "counter": 0,
+        "helper": 1,
+        "key": 1,
+        "record": 1,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 0,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 1,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 33488896,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 1,
+        "key": 383,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 127,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 0,
+        "counter": 1,
+        "helper": 1,
+        "key": 383,
+        "record": 127,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 127,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 0,
+        "message": 260,
+        "negativeKeyState": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 1,
+        "key": 0,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 0,
+        "target": 12651789
+      },
+      "expected": {
+        "api": 0,
+        "counter": 1,
+        "helper": 1,
+        "key": 0,
+        "record": 0,
+        "record_byte": 1,
+        "target": 12651789
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 1,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 0,
+        "target_address": 12651789
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 31,
+        "lParam": 1900544,
+        "message": 261,
+        "negativeKeyState": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 0,
+        "helperCalls": 0,
+        "key": 29,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 29,
+        "target": 12651823
+      },
+      "expected": {
+        "api": 0,
+        "counter": 0,
+        "helper": 0,
+        "key": 29,
+        "record": 29,
+        "record_byte": 1,
+        "target": 12651823
+      },
+      "match": true,
+      "original": {
+        "counter": 0,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 0,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 29,
+        "target_address": 12651823
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 31,
+        "lParam": 18677760,
+        "message": 261,
+        "negativeKeyState": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 0,
+        "helperCalls": 0,
+        "key": 157,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 157,
+        "target": 12651823
+      },
+      "expected": {
+        "api": 0,
+        "counter": 0,
+        "helper": 0,
+        "key": 157,
+        "record": 157,
+        "record_byte": 1,
+        "target": 12651823
+      },
+      "match": true,
+      "original": {
+        "counter": 0,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 0,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 157,
+        "target_address": 12651823
+      }
+    },
+    {
+      "case": {
+        "initialCounter": 0,
+        "lParam": 1900544,
+        "message": 261,
+        "negativeKeyState": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "counter": 1,
+        "helperCalls": 0,
+        "key": 29,
+        "keyStateCalls": 0,
+        "recordByte": 1,
+        "recordDword": 29,
+        "target": 12651823
+      },
+      "expected": {
+        "api": 0,
+        "counter": 1,
+        "helper": 0,
+        "key": 29,
+        "record": 29,
+        "record_byte": 1,
+        "target": 12651823
+      },
+      "match": true,
+      "original": {
+        "counter": 1,
+        "eip": 805306368,
+        "esp": 268533764,
+        "helper_calls": 0,
+        "key_state_calls": 0,
+        "record_byte": 1,
+        "record_dword": 29,
+        "target_address": 12651823
+      }
+    }
+  ],
+  "dispatch": {
+    "byte_entries": {
+      "0x10": 3,
+      "0x100": 1,
+      "0x101": 2,
+      "0x104": 1,
+      "0x105": 2,
+      "0x11": 3,
+      "0xc": 3,
+      "0xd": 3
+    },
+    "jump_table": [
+      12651873,
+      12651789,
+      12651823,
+      12651821
+    ]
+  },
+  "downTarget": 12651789,
+  "expected_esp": 268533764,
+  "helper": 12651280,
+  "keyStateIat": 14385872,
+  "originalEntry": 12651728,
+  "scope": "callback-0 numeric messages 0x104/0x105 only; aliases of the 0x100/0x101 paths; dispatch-default, other messages, caller identity, real key-state API internals, and authoritative names excluded",
+  "upTarget": 12651823
+}
