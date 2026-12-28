@@ -1,0 +1,101 @@
+{
+  "wave": 285,
+  "status": "BOUNDED_COMPILED_BEHAVIOURAL_MATCH",
+  "scope": "Callback-1 numeric message 0x201 only, record index 0, helper mode 1, and global QPC-disable byte 0x252a404=0. QPC-enabled paths, other messages, caller identity, authoritative Win32 names, real API internals, and final EAX are excluded.",
+  "source": {
+    "path_on_glifftop": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+    "sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+    "size": 12136448,
+    "format": "PE32 i386",
+    "image_base": "0x00400000"
+  },
+  "input_flow": {
+    "caller_observed": "0x00bfa000",
+    "caller_identity_established": false,
+    "callback": "0x00c1eff0",
+    "dispatch_bias": 513,
+    "message_index": 0,
+    "pointer_table": "0x00c1f110",
+    "target": "0x00c1f01b",
+    "helper": "0x00c194d0",
+    "numeric_name_caveat": "0x201 matches the numeric value WM_MOUSEMOVE, but authoritative Win32 names and caller identity are not established."
+  },
+  "state_transition": {
+    "last": "dword 0x234f46c for record index 0",
+    "state_dword": "0x234f470: byte 0 flag_a, byte 1 flag_b, byte 2 threshold, byte 3 guard",
+    "matching_guard": "Guard=mode=1 returns without state writes.",
+    "nonmatching_guard": "Set flag_a=1 and guard=1; preserve flag_b; set last=0; set threshold=1 when signed (0-last) < 400, but preserve threshold when delta >= 400.",
+    "wParam_lParam": "Not read by the selected target or helper.",
+    "final_EAX": "Excluded because the target does not explicitly define a return value."
+  },
+  "emulation": {
+    "engine": "Unicorn 2.1.4, x86 32-bit",
+    "section_mapping": "All six raw PE sections mapped at preferred virtual addresses",
+    "mapped_sections": [".text", ".rdata", ".data", ".tls", ".rsrc", ".reloc"],
+    "enter_critical_section_iat": "0x00db80cc",
+    "leave_critical_section_iat": "0x00db80d0",
+    "query_performance_counter_iat": "0x00db8114",
+    "internal_helper": "0x00cb2720",
+    "stub": "single ret",
+    "return_sentinel": "0x30000000",
+    "expected_final_esp": "0x10018004"
+  },
+  "compiled_model": {
+    "source": "tools/wave285_callback1_movemove_model.c",
+    "harness": "tools/wave285_callback1_movemove_diff.py",
+    "toolchain": "i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror",
+    "format": "PE32 i386 console executable",
+    "execution": "Wine on glifftop"
+  },
+  "cases": [
+    {
+      "message": "0x201",
+      "wParam": "0x00000000",
+      "lParam": "0x12345678",
+      "initialLast": "0x00000000",
+      "initialState": "0x01000000",
+      "original": {"last": "0x00000000", "state": "0x01000000", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0, "instructionCount": 40},
+      "compiled": {"last": "0x00000000", "state": "0x01000000", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0},
+      "match": true
+    },
+    {
+      "message": "0x201",
+      "wParam": "0x00000001",
+      "lParam": "0xffffffff",
+      "initialLast": "0x00000064",
+      "initialState": "0x00000000",
+      "original": {"last": "0x00000000", "state": "0x01010001", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0, "instructionCount": 60},
+      "compiled": {"last": "0x00000000", "state": "0x01010001", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0},
+      "match": true
+    },
+    {
+      "message": "0x201",
+      "wParam": "0x00000000",
+      "lParam": "0x12345678",
+      "initialLast": "0xfffffe70",
+      "initialState": "0x00000000",
+      "original": {"last": "0x00000000", "state": "0x01000001", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0, "instructionCount": 59},
+      "compiled": {"last": "0x00000000", "state": "0x01000001", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0},
+      "match": true
+    },
+    {
+      "message": "0x201",
+      "wParam": "0x00000001",
+      "lParam": "0x12345678",
+      "initialLast": "0xfffffe6f",
+      "initialState": "0x02000200",
+      "original": {"last": "0x00000000", "state": "0x01000201", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0, "instructionCount": 59},
+      "compiled": {"last": "0x00000000", "state": "0x01000201", "targetSeen": true, "helperSeen": true, "enterStubs": 1, "leaveStubs": 1, "qpcStubs": 0, "internalCalls": 0},
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "limitations": [
+    "Only numeric message 0x201 with record index 0, helper mode 1, and global QPC-disable byte=0 is modeled and compared.",
+    "QPC-enabled paths and real QueryPerformanceCounter/internal-helper implementations are excluded.",
+    "Other callback-1 messages and dispatch-default are excluded.",
+    "Caller identity and authoritative Win32 message names are not established.",
+    "Final EAX is not compared because the target does not explicitly define it.",
+    "The game executable, compiled model, and analysis output remain on glifftop and are not committed."
+  ]
+}
