@@ -18,8 +18,7 @@ other callback messages.
 - The callback subtracts `0x201` and accepts an unsigned index through `9`.
 - Raw dwords at `0x00c1f110` select index `0` (numeric message `0x201`) to target
   `0x00c1f01b`.
-- The numeric value matches `WM_MOUSEMOVE`, but authoritative Win32 names and caller
-  identity are not established.
+- No authoritative Win32 name or caller identity is established by this proof.
 
 The target pushes mode `1`, selects record index `0`, calls helper `0x00c194d0`, cleans
 one argument, calls `LeaveCriticalSection` through IAT slot `0x00db80d0`, and returns.

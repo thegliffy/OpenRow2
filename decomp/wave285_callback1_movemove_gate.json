@@ -18,7 +18,7 @@
     "message_index": 0,
     "pointer_table": "0x00c1f110",
     "target": "0x00c1f01b",
-    "numeric_name_caveat": "0x201 matches the numeric value WM_MOUSEMOVE, but this gate does not establish authoritative Win32 names or caller identity."
+    "numeric_name_caveat": "No authoritative Win32 name or caller identity is established by this proof."
   },
   "target_evidence": [
     "0x00c1f01b push 1",
@@ -27,7 +27,7 @@
     "0x00c1f024 add esp,4",
     "0x00c1f027 push 0x0234f9e0",
     "0x00c1f02c call *0x00db80d0 (LeaveCriticalSection)",
-    "0x00c1f032 pop esi; 0x00c1f033 mov ebp,esp; 0x00c1f035 pop ebp; 0x00c1f036 ret"
+    "0x00c1f032 pop esi; 0x00c1f033 mov esp,ebp; 0x00c1f035 pop ebp; 0x00c1f036 ret"
   ],
   "helper_evidence": [
     "0x00c194d9 reads helper mode from ebp+8 into cl",
