@@ -1,0 +1,80 @@
+{
+  "wave": 281,
+  "title": "Bounded input/message dispatch evidence",
+  "scope": "Address-based static evidence only. No OpenRow2 names, seeds, binaries, bin/, vendor/, or Ghidra project changed.",
+  "status": "BOUNDED_NOT_COMPLETE",
+  "sources": {
+    "window_disassembly": "scratch/wave276-mainwnd.txt",
+    "callback_disassembly": [
+      "scratch/wave277-callback1.txt",
+      "scratch/wave277-callback2.txt"
+    ],
+    "execution_model": "decomp/wave279_execution_model.json",
+    "type_layouts": "decomp/wave280_type_layouts.json"
+  },
+  "checker": {
+    "command": "python3 tools/llm_work.py next && python3 tools/llm_work.py queue",
+    "result": "queue empty; 0 functions",
+    "naming_proposal": null
+  },
+  "window_procedure": {
+    "address": "0x00bfa000",
+    "callback_loop": {
+      "count_va": "0x0252a420",
+      "table_va": "0x02346d18",
+      "call_site": "0x00bfa029",
+      "argument_cleanup": "0x00bfa02e adds 0xc to esp",
+      "table_step": "0x00bfa031 adds 4 to edi"
+    },
+    "message_ranges": [
+      {"comparison": "ebp <= 0x100", "branch": "0x00bfa053-0x00bfa05d"},
+      {"comparison": "ebp == 6", "branch": "0x00bfa07f"},
+      {"comparison": "unsigned (ebp - 2) <= 0x7c", "byte_table_va": "0x00bfa1a0", "pointer_table_va": "0x00bfa190"},
+      {"comparison": "ebp > 0x100 and <= 0x30f", "special_cases": ["0x30f", "0x104", "0x10e"]},
+      {"comparison": "unsigned (ebp - 0x310) == 0 or (ebp - 0x310 - 1) == 0", "branch": "0x00bfa164-0x00bfa174"}
+    ],
+    "raw_pointer_table": {
+      "address": "0x00bfa190",
+      "entries": ["0x00bfa0fd", "0x00bfa07f", "0x00bfa0a5", "0x00bfa17a"]
+    },
+    "unresolved": "The exact Win32 message IDs, wParam/lParam roles, and source-level window-procedure symbol are not established."
+  },
+  "callbacks": [
+    {
+      "pointer": "0x00c10cd0",
+      "dispatch": {
+        "guard_va": "0x0252a54e",
+        "stack_dword_offsets": ["0x8(%esp)", "0xc(%esp)"],
+        "byte_table_va": "0x00c10d78",
+        "pointer_table_va": "0x00c10d68",
+        "raw_targets": ["0x00c10d61", "0x00c10d0d", "0x00c10d2f", "0x00c10d2d"]
+      },
+      "api_evidence": {
+        "slot_preferred": "0x00db82d0",
+        "api": "GetAsyncKeyState",
+        "condition": "target 0x00c10d0d with ebx == 0x1d"
+      },
+      "unresolved": "Exact message numbers and key meanings are not assigned."
+    },
+    {
+      "pointer": "0x00c1eff0",
+      "dispatch": {
+        "critical_section_va": "0x0234f9e0",
+        "message_bias": 513,
+        "accepted_range": "0..9 after unsigned subtraction",
+        "pointer_table_va": "0x00c1f110",
+        "raw_targets": ["0x00c1f01b", "0x00c1f037", "0x00c1f0fd", "0x00c1f062", "0x00c1f081", "0x00c1f0fd", "0x00c1f0a8", "0x00c1f0c7", "0x00c1f0fd", "0x00c1f0ee"]
+      },
+      "api_evidence": [
+        {"slot_preferred": "0x00db80cc", "api": "EnterCriticalSection"},
+        {"slot_preferred": "0x00db80d0", "api": "LeaveCriticalSection"}
+      ],
+      "unresolved": "Exact Win32 message IDs and state-record meanings are not assigned."
+    }
+  ],
+  "limitations": [
+    "Bounded static evidence; not a complete input/message flow.",
+    "Raw jump-table bytes do not prove Win32 message identities.",
+    "No compiled subsystem or behavioural comparison has been performed."
+  ]
+}
