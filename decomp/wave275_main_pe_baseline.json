@@ -1,0 +1,47 @@
+{
+  "binary_id": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+  "artifact_sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+  "image": "main-pe-full-disk.exe",
+  "format": "PE32 i386",
+  "image_base": "0x00400000",
+  "sections": [
+    {"name":".text","rva":4096,"virtual_size":10183156,"raw_size":10186752,"executable":true},
+    {"name":".rdata","rva":10190848,"virtual_size":818216,"raw_size":819200,"executable":false},
+    {"name":".data","rva":11010048,"virtual_size":40002460,"raw_size":397312,"executable":false},
+    {"name":".tls","rva":51015680,"virtual_size":4229,"raw_size":8192,"executable":false},
+    {"name":".rsrc","rva":51023872,"virtual_size":47552,"raw_size":49152,"executable":false},
+    {"name":".reloc","rva":51073024,"virtual_size":668412,"raw_size":671744,"executable":false}
+  ],
+  "candidate_count": 18182,
+  "candidate_address_min": "00401010",
+  "candidate_address_max": "00db30c0",
+  "candidate_confidence": {"speculative":17782,"inferred":399,"image_entry":1},
+  "evidence_kinds": {"direct_call":15248,"prologue_pattern":4833,"image_entry":1},
+  "result_status": {"complete":11,"partial":37,"pending":18134},
+  "pending": 18134,
+  "discovery_status": "partial",
+  "decoded_bytes": 6094242,
+  "scanned_bytes": 10114398,
+  "unexplored_bytes": 4088914,
+  "named_only_total": 37,
+  "named_only_rows": 37,
+  "named_only_import_thunks": 37,
+  "named_only_libraries": {"DSOUND.dll":1,"WSOCK32.dll":27,"XINPUT1_3.dll":2,"d3dx9_39.dll":2,"IMM32.dll":2,"d3d9.dll":1,"DINPUT8.dll":1,"KERNEL32.dll":1},
+  "coverage_note": "Partial discovery and partial decompilation. Candidate count is not a verified game-function total; missing rows are not evidence of absence.",
+  "import_dll_count": 17,
+  "import_row_count_approx": 273,
+  "export_table_markers": 0,
+  "known_role_evidence": [
+    "0x00c9e22e CRT startup role inferred",
+    "0x00520ba0 application-entry candidate",
+    "0x00bf9f70 and 0x00bfa000 Windows-dispatched window procedures",
+    "0x00c10cd0 and 0x00c1eff0 callbacks"
+  ],
+  "bounded_export": {"rows":32,"complete":11,"partial":21,"sweep_id":"66087ce995f82e40b224bf6beb0c91f72772a108c297532baaf60d7003acddaa"},
+  "artifacts": {
+    "candidate_csv": "decomp/wave275_main_pe_candidates.csv",
+    "bounded_pseudocode_tsv": "decomp/wave275_main_pe_bounded_export.tsv",
+    "candidate_csv_sha256": "8d70cb56dbc7056f35302dbbc5e40820bd821bba473eb9cdd1fbee8b991ca028",
+    "bounded_export_sha256": "63f7631cc2f7d202ac2300a8b86341239884269e8c9a254b8bde48c63fd786ca"
+  }
+}
