@@ -1,0 +1,94 @@
+{
+  "wave": 271,
+  "title": "zword cross-check of recovered PE images and CRT-called application routine",
+  "source_binary_sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+  "zword_store": "/home/gliffy/.cache/zword-pe-crosscheck/.zword",
+  "entry_points": [
+    {
+      "image": "main PE executable",
+      "preferred_address": "0xc9e22e",
+      "rva": "0x89e22e",
+      "zword_name": "WinMainCRTStartup",
+      "pdb": "g:\\Projects\\SaintsRow\\sr2\\main\\code\\SR2___Win32_Final\\SR2_pc_final.pdb",
+      "pdb_guid": "0A2DDA9A-3BE0-4E55-A9B7-2FE103E22B89"
+    },
+    {
+      "image": "binkw32.dll",
+      "preferred_address": "0x180024f0",
+      "rva": "0x24f0",
+      "zword_name": "_DllMainCRTStartup",
+      "pdb": "C:\\devel\\projects\\bink\\build\\binkw32.pdb",
+      "pdb_guid": "C834EE8E-BA2C-4B87-9788-AB4AA5E84C57"
+    },
+    {
+      "image": "DfEngine.dll",
+      "preferred_address": "0x1005e5ee",
+      "rva": "0x5e5ee",
+      "zword_name": "_DllMainCRTStartup",
+      "pdb": null
+    },
+    {
+      "image": "X3DAudio1_4.dll",
+      "preferred_address": "0x403138",
+      "rva": "0x3138",
+      "zword_name": "_DllMainCRTStartup",
+      "pdb": "X3DAudio1_4.pdb",
+      "pdb_guid": "97014279-4BF8-4605-A2C8-038C41238BB2"
+    },
+    {
+      "image": "MSVCRT.dll",
+      "preferred_address": "0x780017fd",
+      "rva": "0x17fd",
+      "zword_name": "_DllMainCRTStartup",
+      "pdb": null
+    },
+    {
+      "image": "d3dx9_39.dll",
+      "preferred_address": "0x767a41",
+      "rva": "0x367a41",
+      "zword_name": "_DllMainCRTStartup",
+      "pdb": "d3dx9_39.pdb",
+      "pdb_guid": "70C6308A-3435-460B-BF2F-79645F564FE0"
+    },
+    {
+      "image": "XactEngine3_2.dll",
+      "preferred_address": "0x432965",
+      "rva": "0x32965",
+      "zword_name": "_DllMainCRTStartup",
+      "pdb": "XactEngine3_2.pdb",
+      "pdb_guid": "67E66B56-0DF7-4229-B12C-FE3292A07DCA"
+    }
+  ],
+  "application_routine": {
+    "address": "0x520ba0",
+    "identity": "WinMain/main candidate (CRT-called application routine)",
+    "evidence": [
+      "WinMainCRTStartup at 0xc9e22e calls 0x520ba0 with hInstance 0x400000 and the remaining WinMain arguments.",
+      "Pseudocode initializes COM, system parameters, the current directory, folders, worker threads, and enters a Sleep/message loop.",
+      "zword named-function lookup for WinMain/main returned no matches because the function index is partial; this is not evidence of absence."
+    ]
+  },
+  "window_procedures": [
+    {
+      "address": "0xbf9f70",
+      "identity": "SaintsRow2PCIMEClass window procedure",
+      "evidence": "Handles 0x10d/0x10e/0x10f and calls ImmGetContext and ImmGetCompositionStringW."
+    },
+    {
+      "address": "0xbfa000",
+      "identity": "SR2 main window procedure",
+      "evidence": "Handles keyboard/input messages, calls DefWindowProcA, SetFocus, and XINPUT1_3_ordinal_5, and dispatches through the callback table at 0x2346d18."
+    }
+  ],
+  "related_callbacks": [
+    {
+      "address": "0xc10cd0",
+      "description": "Keyboard/input event callback; uses GetAsyncKeyState and a jump table."
+    },
+    {
+      "address": "0xc1eff0",
+      "description": "Critical-section-protected input/message callback; adjusts a global by the high word of lParam."
+    }
+  ],
+  "scope": "Documentation only; no OpenRow2 names or seeds changed."
+}
