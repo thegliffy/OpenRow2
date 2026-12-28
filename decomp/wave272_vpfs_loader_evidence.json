@@ -1,0 +1,92 @@
+{
+  "wave": 272,
+  "title": "ELF VPFS setup, registry, and Windows loader API cross-check",
+  "source_binary_sha256": "ba6ec97afa437cf179a872b3cd8b98416a9ee063cd9abf490fe58950107f9c3b",
+  "evidence_files": {
+    "strings": "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-elf-loader-strings.txt",
+    "targeted_decompiles": "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-elf-loader-targeted.txt",
+    "vpfs_disassembly": "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-elf-vpfs-disassembly.txt",
+    "registry_decompiles": "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-elf-vpfs-registry.txt",
+    "vpfs_layout": "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-vpfs-layout.txt",
+    "vpfs_binkw32_comparison": "/home/gliffy/.hermes/profiles/trevor/cache/scratch/openrow2-vpfs-binkw32-compare.txt"
+  },
+  "functions": [
+    {
+      "address": "0x400bcf0",
+      "role": "top-level VPFS setup",
+      "evidence": "References VPFS_Setup() failed! and VPFS_OpenExec() failed! at 0x400bf00 and 0x400bed8; calls 0x4048720 and 0x40428c0."
+    },
+    {
+      "address": "0x4048720",
+      "role": "VPFS archive setup",
+      "evidence": "Reads a 0x20-byte header, checks magic 0x53465056 (VPFS), consumes header fields, opens .vpfs files, and handles additional %d.vpfs archives."
+    },
+    {
+      "address": "0x40491e0",
+      "role": "near-duplicate VPFS archive setup",
+      "evidence": "Same header validation, block reads, registry construction, and additional-archive loop as 0x4048720."
+    },
+    {
+      "address": "0x4018d60",
+      "role": "VPFS registry path construction",
+      "evidence": "References VPFS_registry.vpfsdb at 0x4018dc4."
+    },
+    {
+      "address": "0x4048510",
+      "role": "case-insensitive VPFS path normalization",
+      "evidence": "Uses ctype tolower and path string comparisons."
+    },
+    {
+      "address": "0x404bc90",
+      "role": "registry backup and cleanup",
+      "evidence": "Creates .backup paths and performs unlink/rename operations."
+    },
+    {
+      "address": "0x403d5d0",
+      "role": "VPFS registry record processing",
+      "evidence": "Uses a 0x10-byte record stride, qsort, and string comparisons."
+    },
+    {
+      "address": "0x41531d0",
+      "role": "GetModuleHandleA wrapper",
+      "evidence": "The rodata record at 0x43318d4 pairs this code pointer with the GetModuleHandleA string; non-null names call 0x4152fd0."
+    },
+    {
+      "address": "0x4152080",
+      "role": "LoadLibraryExA wrapper",
+      "evidence": "The rodata record at 0x43318d4 pairs this code pointer with the LoadLibraryExA string; calls 0x4151a30 and returns with stdcall ret 0xc."
+    },
+    {
+      "address": "0x4151a30",
+      "role": "eON_LoadLibraryExA wrapper",
+      "evidence": "References eON_LoadLibraryExA() assert strings at 0x4151ad8 and 0x4151ca2 and calls 0x4152fd0."
+    }
+  ],
+  "vpfs_header": {
+    "file_size": "0x1689558",
+    "magic": "0x53465056",
+    "fields": {
+      "+0x04": "0x00000001",
+      "+0x08": "0x01688fea",
+      "+0x0c": "0x00000520",
+      "+0x10": "0x000003eb",
+      "+0x14": "0x0000002e",
+      "+0x18": "0x0000000a",
+      "+0x1c": "0x00000000"
+    },
+    "main_block_boundary_remaining": "0x56e"
+  },
+  "first_embedded_image": {
+    "vpfs_offset": "0x20",
+    "pe_signature_offset": "0x110",
+    "e_lfanew": "0xf0",
+    "comparison": "Matches the recovered binkw32 header outside 16-byte regions at relative offsets 0x00, 0xa0, 0x140, 0x1e0, and 0x280.",
+    "unresolved": "The transformation/decryption for those regions was not recovered."
+  },
+  "limits": [
+    "Exact semantics of header fields +0x10, +0x14, +0x18, and +0x1c remain unmapped.",
+    "No plain VPFSDB or VPFS_registry.vpfsdb marker occurs in the archive.",
+    "zword function/reference indexes are partial; zero matches are not evidence of absence."
+  ],
+  "scope": "Documentation only; no OpenRow2 names or seeds changed."
+}
