@@ -1,0 +1,7 @@
+{
+  "cases": [
+    {"name": "post_message_standard", "globalValue": 305419896, "postMessageResult": 2309737967},
+    {"name": "post_message_zero", "globalValue": 0, "postMessageResult": 1},
+    {"name": "post_message_high_bit", "globalValue": 4294967295, "postMessageResult": 2147483648}
+  ]
+}

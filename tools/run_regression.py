@@ -123,6 +123,26 @@ def suite_manifest():
             ],
         },
         {
+            "wave": 300,
+            "remote": "zword-wave300-helper",
+            "harness": "wave300_helper20_diff.py",
+            "model": "wave300_helper20_model.c",
+            "flags": [],
+            "persistent": False,
+            "spec": "wave300_helper20_cases.json",
+            "proof": "wave300_helper20_proof.json",
+            "run_spec": True,
+            "focused_test": "test_wave300_helper20_diff.py",
+            "generator": "wave300_generate_helper20_cases.py",
+            "generated": "wave300_helper20_cases_generated.h",
+            "model_metadata": True,
+            "header_flag": "--output-header",
+            "copy_sources": [
+                "tools/wave300_generate_helper20_cases.py",
+                "tools/test_wave300_generate_helper20_cases.py",
+            ],
+        },
+        {
             "wave": 299,
             "remote": "zword-wave299-composed",
             "harness": "wave299_composed_input_diff.py",
@@ -174,21 +194,22 @@ def remote_command(suite):
     model = suite["model"]
     executable = f"{remote}/{model[:-2]}.exe"
     flags = " ".join(suite["flags"])
-    if suite.get("persistent"):
-        header_flag = suite.get("header_flag", "--output")
+    if suite.get("persistent") or suite.get("generator"):
+        header_flag = suite.get("header_flag", "--output" if suite.get("persistent") else "--output-header")
         generate = (
             f"python3 {suite['generator']} --spec {suite['spec']} "
             f"{header_flag} {suite['generated']}"
         )
         output = f"{remote}/{suite['proof']}"
-        sources = " ".join(f"{remote}/{source}" for source in suite["sources"])
+        sources = " ".join(f"{remote}/{source}" for source in suite.get("sources", []))
         compile_command = (
             f"i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror {flags} "
             f"{sources} {remote}/{model} -o {executable} -I{remote}"
         )
     else:
         generate = ""
-        output = f"{remote}/{harness[:-3]}_fresh.json"
+        output = (f"{remote}/{suite['proof']}" if suite.get("run_spec") and suite.get("proof")
+                  else f"{remote}/{harness[:-3]}_fresh.json")
         compile_command = (
             f"i686-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror {flags} "
             f"{remote}/{model} -o {executable}"
@@ -199,6 +220,9 @@ def remote_command(suite):
     )
     if suite.get("run_spec"):
         run_command += f" --spec {suite['spec']}"
+    if suite.get("model_metadata"):
+        run_command += (f" --model-source {remote}/{model} "
+                        f"--generated-header {remote}/{suite['generated']}")
     parts = [f"cd {remote}"]
     if suite.get("focused_test"):
         parts.append(f"{REMOTE_PYTHON} {remote}/{suite['focused_test']}")
@@ -248,6 +272,8 @@ def run_local_checks():
         [sys.executable, "tools/test_wave296_generate_dispatch_cases.py"],
         [sys.executable, "tools/test_wave298_generate_window_consumer_cases.py"],
         [sys.executable, "tools/test_wave299_generate_composed_input_cases.py"],
+        [sys.executable, "tools/test_wave300_helper20_diff.py"],
+        [sys.executable, "tools/test_wave300_generate_helper20_cases.py"],
         [sys.executable, "tools/test_wave291_generate_model_cases.py"],
         [sys.executable, "tools/test_wave296_generate_model_cases.py"],
         [sys.executable, "tools/llm_work.py", "queue"],
@@ -270,8 +296,11 @@ def copy_suite_sources(suite, remote_host):
         TOOLS / suite["model"],
         TOOLS / "pe_differential_common.py",
     ]
-    if suite.get("persistent"):
-        sources.extend(REPO / source for source in suite["copy_sources"])
+    sources.extend(REPO / source for source in suite.get("copy_sources", []))
+    for key in ("spec", "focused_test", "generator"):
+        source = TOOLS / suite[key] if suite.get(key) else None
+        if source is not None and source not in sources:
+            sources.append(source)
     command = ["scp", "-q", *[str(source) for source in sources], f"{remote_host}:{remote}/"]
     result = run_process(command)
     if result["exit"] != 0:

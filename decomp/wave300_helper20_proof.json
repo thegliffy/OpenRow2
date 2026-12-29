@@ -1,0 +1,106 @@
+{
+  "all_match": true,
+  "cases": 3,
+  "generated_header": "/home/gliffy/.cache/zword-wave300-helper/wave300_helper20_cases_generated.h",
+  "generated_header_sha256": "2b7d03687526bc86d3d7f95c80f1f801d5aad6f3e7847f23ba74d93a8ac2245a",
+  "harness": "/home/gliffy/.cache/zword-wave300-helper/wave300_helper20_diff.py",
+  "harness_sha256": "6c7b1bbc7fe161db9220f603a0c46ec74302c3120c0d5feab1c43b755ab9275f",
+  "mismatches": [],
+  "model": [
+    {
+      "numbers": [
+        0,
+        305419896,
+        2309737967,
+        305419896,
+        16,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "numbers": [
+        1,
+        0,
+        1,
+        0,
+        16,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "numbers": [
+        2,
+        4294967295,
+        2147483648,
+        4294967295,
+        16,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "model_exe_sha256": "4d66ab70928601642fcac7bfd883734fe769776c6537e78f37f4a2728d260eff",
+  "model_source": "/home/gliffy/.cache/zword-wave300-helper/wave300_helper20_model.c",
+  "model_source_sha256": "fe3e2ad77f58c647ebbb7c95add5ffbcb7798495bbe539db693c5ba79dbc5613",
+  "original": [
+    {
+      "eip": 69206016,
+      "esp": 67112964,
+      "name": "post_message_standard",
+      "numbers": [
+        0,
+        305419896,
+        2309737967,
+        305419896,
+        16,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "eip": 69206016,
+      "esp": 67112964,
+      "name": "post_message_zero",
+      "numbers": [
+        1,
+        0,
+        1,
+        0,
+        16,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "eip": 69206016,
+      "esp": 67112964,
+      "name": "post_message_high_bit",
+      "numbers": [
+        2,
+        4294967295,
+        2147483648,
+        4294967295,
+        16,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "pe": "/home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+  "pe_sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+  "run": {
+    "host": "glifftop",
+    "python": "audit-venv"
+  },
+  "scope": "0x00bf9f20 PostMessageW wrapper only; 0x00bf9f50 remains opaque",
+  "spec": "wave300_helper20_cases.json",
+  "spec_sha256": "b94fb7364493901a5c52c337f03b3230b6862b31506acaf1791553922b9cee32"
+}

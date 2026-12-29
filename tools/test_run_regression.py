@@ -12,11 +12,11 @@ class RegressionRunnerTest(unittest.TestCase):
         self.assertIsNotNone(spec, "run_regression module is missing")
         return importlib.import_module("run_regression")
 
-    def test_manifest_covers_all_thirteen_differential_suites(self):
+    def test_manifest_covers_all_fourteen_differential_suites(self):
         runner = self.load_runner()
         suites = runner.suite_manifest()
-        self.assertEqual(len(suites), 13)
-        self.assertEqual({suite["wave"] for suite in suites}, set(range(282, 290)) | {291, 296, 297, 298, 299})
+        self.assertEqual(len(suites), 14)
+        self.assertEqual({suite["wave"] for suite in suites}, set(range(282, 290)) | {291, 296, 297, 298, 299, 300})
 
     def test_every_suite_copies_the_shared_pe_helper(self):
         runner = self.load_runner()
@@ -89,6 +89,43 @@ class RegressionRunnerTest(unittest.TestCase):
         self.assertIn("-Wall -Wextra -Werror", command)
         self.assertLess(command.index("wave299_generate_composed_input_cases.py"),
                         command.index("i686-w64-mingw32-gcc"))
+
+    def test_wave300_command_compiles_model_and_runs_spec(self):
+        runner = self.load_runner()
+        suite = next(item for item in runner.suite_manifest() if item["wave"] == 300)
+        command = runner.remote_command(suite)
+        self.assertIn("wave300_helper20_model.c", command)
+        self.assertIn("wave300_generate_helper20_cases.py", command)
+        self.assertIn("--output-header", command)
+        self.assertIn("--model-source", command)
+        self.assertIn("--generated-header", command)
+        self.assertIn("test_wave300_helper20_diff.py", command)
+        self.assertIn("--spec wave300_helper20_cases.json", command)
+        self.assertIn("-Wall -Wextra -Werror", command)
+        self.assertLess(command.index("i686-w64-mingw32-gcc"),
+                        command.index("wave300_helper20_diff.py --pe"))
+
+    def test_wave300_command_publishes_the_fresh_proof(self):
+        runner = self.load_runner()
+        suite = next(item for item in runner.suite_manifest() if item["wave"] == 300)
+        command = runner.remote_command(suite)
+        self.assertIn(
+            "--output /home/gliffy/.cache/zword-wave300-helper/wave300_helper20_proof.json",
+            command,
+        )
+        self.assertNotIn("wave300_helper20_diff_fresh.json", command)
+
+    def test_wave300_copies_spec_and_focused_test(self):
+        runner = self.load_runner()
+        suite = next(item for item in runner.suite_manifest() if item["wave"] == 300)
+        with mock.patch.object(
+            runner, "run_process", return_value={"exit": 0, "stderr": ""}
+        ) as run_process:
+            runner.copy_suite_sources(suite, "glifftop")
+        command = run_process.call_args.args[0]
+        self.assertTrue(any(str(source).endswith("wave300_helper20_cases.json") for source in command))
+        self.assertTrue(any(str(source).endswith("test_wave300_helper20_diff.py") for source in command))
+        self.assertTrue(any(str(source).endswith("wave300_generate_helper20_cases.py") for source in command))
 
     def test_wave291_proof_has_stable_local_name(self):
         runner = self.load_runner()
