@@ -1,0 +1,12 @@
+{
+  "wave": 299,
+  "observed_on": "glifftop",
+  "command": "timeout 20s wine /home/gliffy/.cache/zword-crosscheck-full/main-pe-full-disk.exe",
+  "timeout_seconds": 20,
+  "exit": 5,
+  "original_pe_sha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+  "log": "decomp/wave299_boot_attempt.log",
+  "log_sha256": "d13856df5c89b2af361e42998ef1569f7428f8227b0658fa38d0c301b562a005",
+  "live_boot_baseline": false,
+  "bound": "failed Wine launch with unhandled c0000005; no boot or gameplay claim"
+}

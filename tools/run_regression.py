@@ -122,6 +122,49 @@ def suite_manifest():
                 "src/input/window_consumer.c",
             ],
         },
+        {
+            "wave": 299,
+            "remote": "zword-wave299-composed",
+            "harness": "wave299_composed_input_diff.py",
+            "model": "wave299_composed_input_model.c",
+            "flags": [],
+            "persistent": True,
+            "generator": "wave299_generate_composed_input_cases.py",
+            "spec": "wave299_composed_input_cases.json",
+            "generated": "wave299_composed_input_cases_generated.h",
+            "proof": "wave299_composed_input_proof.json",
+            "header_flag": "--output-header",
+            "run_spec": True,
+            "focused_test": "test_wave299_composed_input_diff.py",
+            "sources": [
+                "composed_input.c", "input_dispatch.c", "keyboard.c",
+                "callback1.c", "input_state.c", "window_consumer.c",
+            ],
+            "copy_sources": [
+                "tools/wave299_composed_input_cases.json",
+                "tools/wave299_generate_composed_input_cases.py",
+                "tools/test_wave299_composed_input_diff.py",
+                "tools/test_wave299_generate_composed_input_cases.py",
+                "tools/wave296_callback1_dispatch_cases.json",
+                "tools/wave298_window_consumer_cases.json",
+                "tools/wave296_generate_dispatch_cases.py",
+                "tools/wave291_callback0_persistent_diff.py",
+                "tools/wave291_callback0_persistent_cases.json",
+                "tools/wave296_callback1_persistent_diff.py",
+                "tools/wave296_callback1_persistent_cases.json",
+                "src/input/composed_input.h",
+                "src/input/composed_input.c",
+                "src/input/input_dispatch.h",
+                "src/input/input_dispatch.c",
+                "src/input/keyboard.c",
+                "src/input/callback1.h",
+                "src/input/callback1.c",
+                "src/input/input_state.h",
+                "src/input/input_state.c",
+                "src/input/window_consumer.h",
+                "src/input/window_consumer.c",
+            ],
+        },
     ]
 
 
@@ -187,11 +230,11 @@ def validate_local_result(command, result):
         )
         if result["exit"] != 0 or len(matches) != 1:
             return {**result, "command": command_text, "exit": 1,
-                    "stderr": "CTest did not report exactly one unambiguous 3/3 summary"}
+                    "stderr": "CTest did not report exactly one unambiguous 4/4 summary"}
         passed, failed, total = (int(value) for value in matches[0])
-        if passed != 100 or failed != 0 or total != 3:
+        if passed != 100 or failed != 0 or total != 4:
             return {**result, "command": command_text, "exit": 1,
-                    "stderr": "CTest did not report exactly 3/3 passing tests"}
+                    "stderr": "CTest did not report exactly 4/4 passing tests"}
     return {**result, "command": command_text}
 
 
@@ -204,6 +247,7 @@ def run_local_checks():
         [sys.executable, "tools/test_run_regression.py"],
         [sys.executable, "tools/test_wave296_generate_dispatch_cases.py"],
         [sys.executable, "tools/test_wave298_generate_window_consumer_cases.py"],
+        [sys.executable, "tools/test_wave299_generate_composed_input_cases.py"],
         [sys.executable, "tools/test_wave291_generate_model_cases.py"],
         [sys.executable, "tools/test_wave296_generate_model_cases.py"],
         [sys.executable, "tools/llm_work.py", "queue"],

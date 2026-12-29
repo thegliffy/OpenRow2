@@ -43,9 +43,9 @@ callback loop at `0x00bfa000`: counts 0–2, table-order preservation, and
 forwarding of the three message arguments through the existing keyboard and
 callback-1 modules. Counts above two, invalid callback values, and duplicate
 entries are rejected through `result.invalid`. The table and count constants
-are recorded as `0x02346d18` and `0x0252a420`. This adapter does not reconstruct
-the trailing window-procedure path or the downstream consumer, and it does not
-establish full subsystem integration.
+are recorded as `0x02346d18` and `0x0252a420`. The trailing window-procedure
+path and downstream consumer are covered separately by the bounded consumer
+module and the composed adapter below; full subsystem integration is not claimed.
 
 Build the reusable library and run its tests independently:
 
@@ -62,7 +62,7 @@ no generated header is committed to the repository.
 
 `window_consumer.h` and `window_consumer.c` model the observed post-dispatcher
 path at `0x00bfa000` with callback count zero. The reusable adapter remains a
-separate module; this consumer model does not claim full keyboard/mouse-plus-
+separate module; the consumer model alone does not claim full keyboard/mouse-plus-
 consumer integration. Controlled stubs cover `ImmIsUIMessageW`,
 `DefWindowProcA`, `SetFocus`, `GetAsyncKeyState`, the extra thunk, and the
 opaque helpers at `0x00bf9f50` and `0x00bf9f20`. The 21-case spec covers IME
@@ -70,18 +70,38 @@ early return, default fallback, special flags, focus/helper ordering, async
 sign handling, and explicit return values. Every case also checks the return
 sentinel and balanced final stack pointer.
 
+## Composed keyboard/mouse-plus-consumer adapter
+
+`composed_input.h` and `composed_input.c` compose the existing dispatcher and
+window-consumer modules while preserving keyboard, callback-1, and consumer
+state across each sequence. The Wave 299 fixture contains 33 sequences and 144
+events: the original 120 dispatcher events, 21 consumer cases, and three targeted
+keyboard/mouse-plus-consumer cases. Each event uses a fresh controlled-stub
+address, and the original and compiled models both check the return sentinel,
+balanced stack pointer, 43 numeric fields, and 583 bytes of combined state.
+The fresh glifftop result is `all_match: true`, `cases: 144`, `mismatches: 0`;
+see `decomp/wave299_composed_input_proof.json` with SHA-256
+`025c44f5bb4ff9509e563fc677be6b9f409d7c9baa73bae03dbd04209d1fbce4`.
+Generated headers and executables remain in scratch; no generated header or
+binary is committed.
+
 ## Fresh verification
 
 On 2026-12-28, glifftop reported `all_match: true` for 34 callback-1 persistent
 cases, 120 composed dispatcher cases across nine sequences, and 21 window
-consumer cases. The full `python3 tools/run_regression.py` run reported 12/12
-differential suites, 11/11 local checks, and `failed: 0`; CTest reported 3/3
-input tests passing. The published proofs are
+consumer cases. On 2026-12-29, Wave 299 reported 144/144 matching composed
+cases across 33 sequences. The full `python3 tools/run_regression.py` run
+reported 13/13 differential suites, 12/12 local checks, and `failed: 0`;
+CTest reported 4/4 input tests passing. The published proofs are
 `decomp/wave296_callback1_persistent_proof.json` with SHA-256
 `92390610e21be7a3a92e027f52c6476acaafab6dddf009809acdbb327cbf0f78`,
 `decomp/wave296_callback1_dispatch_proof.json` with SHA-256
-`8315dd3b379fda3ed9b5074c01590edce4a713df33578d36d4a408d8e0dc37d6`, and
+`8315dd3b379fda3ed9b5074c01590edce4a713df33578d36d4a408d8e0dc37d6`,
 `decomp/wave298_window_consumer_proof.json` with SHA-256
-`bfb86c7bdfc703bf358bef0cef954810fe6d2c9418a1621a322299ba6cd6c6b4`.
-A separate 20-second Wine launch attempt exited 5 with an unhandled
-`c0000005` exception; no live boot or gameplay baseline is claimed.
+`bfb86c7bdfc703bf358bef0cef954810fe6d2c9418a1621a322299ba6cd6c6b4`, and
+`decomp/wave299_composed_input_proof.json` with SHA-256
+`025c44f5bb4ff9509e563fc677be6b9f409d7c9baa73bae03dbd04209d1fbce4`.
+A fresh 20-second Wine launch attempt exited 5 with an unhandled `c0000005`
+exception; no live boot or gameplay baseline is claimed. The boot bound and log
+hash are recorded in `decomp/wave299_boot_bound.json` and
+`decomp/wave299_boot_attempt.log`.

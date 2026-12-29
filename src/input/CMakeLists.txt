@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(openrow2_input LANGUAGES C)
 
-add_library(openrow2_input keyboard.c input_state.c callback1.c input_dispatch.c window_consumer.c)
+add_library(openrow2_input keyboard.c input_state.c callback1.c input_dispatch.c window_consumer.c composed_input.c)
 target_include_directories(openrow2_input PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 set_target_properties(openrow2_input PROPERTIES
     C_STANDARD 99
@@ -49,4 +49,16 @@ if(BUILD_TESTING)
         target_compile_options(test_window_consumer PRIVATE -Wall -Wextra -Werror)
     endif()
     add_test(NAME window_consumer_unit COMMAND test_window_consumer)
+
+    add_executable(test_composed_input test_composed_input.c composed_input.c input_dispatch.c keyboard.c callback1.c input_state.c window_consumer.c)
+    target_include_directories(test_composed_input PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    set_target_properties(test_composed_input PROPERTIES
+        C_STANDARD 99
+        C_STANDARD_REQUIRED YES
+        C_EXTENSIONS NO
+    )
+    if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+        target_compile_options(test_composed_input PRIVATE -Wall -Wextra -Werror)
+    endif()
+    add_test(NAME composed_input_unit COMMAND test_composed_input)
 endif()

@@ -12,11 +12,11 @@ class RegressionRunnerTest(unittest.TestCase):
         self.assertIsNotNone(spec, "run_regression module is missing")
         return importlib.import_module("run_regression")
 
-    def test_manifest_covers_all_twelve_differential_suites(self):
+    def test_manifest_covers_all_thirteen_differential_suites(self):
         runner = self.load_runner()
         suites = runner.suite_manifest()
-        self.assertEqual(len(suites), 12)
-        self.assertEqual({suite["wave"] for suite in suites}, set(range(282, 290)) | {291, 296, 297, 298})
+        self.assertEqual(len(suites), 13)
+        self.assertEqual({suite["wave"] for suite in suites}, set(range(282, 290)) | {291, 296, 297, 298, 299})
 
     def test_every_suite_copies_the_shared_pe_helper(self):
         runner = self.load_runner()
@@ -75,6 +75,21 @@ class RegressionRunnerTest(unittest.TestCase):
         self.assertLess(command.index("wave298_generate_window_consumer_cases.py"),
                         command.index("i686-w64-mingw32-gcc"))
 
+    def test_wave299_command_generates_composed_header_and_runs_spec(self):
+        runner = self.load_runner()
+        suite = next(item for item in runner.suite_manifest() if item["wave"] == 299)
+        command = runner.remote_command(suite)
+        self.assertIn("wave299_generate_composed_input_cases.py", command)
+        self.assertIn("--output-header", command)
+        self.assertIn("--spec wave299_composed_input_cases.json", command)
+        self.assertIn("test_wave299_composed_input_diff.py", command)
+        self.assertIn("composed_input.c", command)
+        self.assertIn("input_dispatch.c", command)
+        self.assertIn("window_consumer.c", command)
+        self.assertIn("-Wall -Wextra -Werror", command)
+        self.assertLess(command.index("wave299_generate_composed_input_cases.py"),
+                        command.index("i686-w64-mingw32-gcc"))
+
     def test_wave291_proof_has_stable_local_name(self):
         runner = self.load_runner()
         suite = next(item for item in runner.suite_manifest() if item["wave"] == 291)
@@ -123,7 +138,17 @@ class RegressionRunnerTest(unittest.TestCase):
         ctest = next(result for result in results if result["command"].startswith("ctest"))
         self.assertNotEqual(ctest["exit"], 0)
 
-    def test_ctest_accepts_exact_three(self):
+    def test_ctest_accepts_exact_four(self):
+        runner = self.load_runner()
+        with mock.patch.object(
+            runner, "run_process",
+            return_value={"exit": 0, "stdout": "100% tests passed, 0 tests failed out of 4", "stderr": ""}
+        ):
+            results = runner.run_local_checks()
+        ctest = next(result for result in results if result["command"].startswith("ctest"))
+        self.assertEqual(ctest["exit"], 0)
+
+    def test_ctest_rejects_exact_three(self):
         runner = self.load_runner()
         with mock.patch.object(
             runner, "run_process",
@@ -131,7 +156,7 @@ class RegressionRunnerTest(unittest.TestCase):
         ):
             results = runner.run_local_checks()
         ctest = next(result for result in results if result["command"].startswith("ctest"))
-        self.assertEqual(ctest["exit"], 0)
+        self.assertNotEqual(ctest["exit"], 0)
 
     def test_ctest_rejects_conflicting_summaries(self):
         runner = self.load_runner()
