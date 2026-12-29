@@ -1,0 +1,149 @@
+{
+  "hashes": {
+    "binkw32-disk.dll": "468af3da400031a6648f2a67f28e893650c847dbee1d19cd2e031259574b4101",
+    "dump-binkw32.bin": "8119cfe3510755981f06b349fc52b992ca0787ac8a6b6158253696971093fc0d"
+  },
+  "full_memory_layout_equal": false,
+  "layout_difference_count": 2719,
+  "layout_first_differences": [
+    "0x400",
+    "0x401",
+    "0x402",
+    "0x403",
+    "0x404",
+    "0x405",
+    "0x406",
+    "0x407",
+    "0x40a",
+    "0x40b",
+    "0x40c",
+    "0x40e",
+    "0x40f",
+    "0x410",
+    "0x411",
+    "0x412",
+    "0x413",
+    "0x414",
+    "0x415",
+    "0x416"
+  ],
+  "pe": {
+    "image_base": "0x18000000",
+    "entry": "0x24f0",
+    "image_size": "0x37000",
+    "sections": [
+      {
+        "name": ".text",
+        "vsize": 6332,
+        "rva": 4096,
+        "raw_size": 6656,
+        "raw_offset": 1024
+      },
+      {
+        "name": "BINKY12",
+        "vsize": 432,
+        "rva": 12288,
+        "raw_size": 512,
+        "raw_offset": 7680
+      },
+      {
+        "name": "BINKY16",
+        "vsize": 2264,
+        "rva": 16384,
+        "raw_size": 2560,
+        "raw_offset": 8192
+      },
+      {
+        "name": "BINKP8",
+        "vsize": 2297,
+        "rva": 20480,
+        "raw_size": 2560,
+        "raw_offset": 10752
+      },
+      {
+        "name": "BINK16",
+        "vsize": 4107,
+        "rva": 24576,
+        "raw_size": 4608,
+        "raw_offset": 13312
+      },
+      {
+        "name": "BINK32",
+        "vsize": 4938,
+        "rva": 32768,
+        "raw_size": 5120,
+        "raw_offset": 17920
+      },
+      {
+        "name": "BINK",
+        "vsize": 89922,
+        "rva": 40960,
+        "raw_size": 90112,
+        "raw_offset": 23040
+      },
+      {
+        "name": ".rdata",
+        "vsize": 5849,
+        "rva": 131072,
+        "raw_size": 6144,
+        "raw_offset": 113152
+      },
+      {
+        "name": ".data",
+        "vsize": 21476,
+        "rva": 139264,
+        "raw_size": 512,
+        "raw_offset": 119296
+      },
+      {
+        "name": "BINKBSS",
+        "vsize": 20464,
+        "rva": 163840,
+        "raw_size": 20480,
+        "raw_offset": 119808
+      },
+      {
+        "name": "BINKDATA",
+        "vsize": 16524,
+        "rva": 184320,
+        "raw_size": 16896,
+        "raw_offset": 140288
+      },
+      {
+        "name": ".rsrc",
+        "vsize": 8568,
+        "rva": 204800,
+        "raw_size": 8704,
+        "raw_offset": 157184
+      },
+      {
+        "name": ".reloc",
+        "vsize": 4748,
+        "rva": 217088,
+        "raw_size": 5120,
+        "raw_offset": 165888
+      }
+    ]
+  },
+  "dump": {
+    "base": "0x3560000",
+    "length": 225280,
+    "target": "0x3580000",
+    "target_rva": "0x20000"
+  },
+  "target_section": {
+    "name": ".rdata",
+    "vsize": 5849,
+    "rva": 131072,
+    "raw_size": 6144,
+    "raw_offset": 113152
+  },
+  "dump_offset": "0x20000",
+  "section_offset": "0x0",
+  "compared_length": 5849,
+  "full_vsize_equal": true,
+  "first_difference": null,
+  "target_prefix": "30e61104b03a12044021120480d61104c0db110430311204e0311204e0211204",
+  "live_mapping_proof": false,
+  "note": "Saved-artifact correlation only; no fresh process mapping was captured."
+}

@@ -1,0 +1,38 @@
+{
+  "repository_regression": {
+    "host": "glifftop",
+    "repository": "/home/gliffy/.cache/zword-wave284-main-20261228",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/test_llm_work.py",
+    "exit_code": 0,
+    "result": "Ran 12 tests in 0.001s; OK",
+    "git_status": "## main...origin/main",
+    "git_diff_stat": "empty",
+    "log": "/home/gliffy/.cache/openrow2-eon-diagnosis/repository-regression.log"
+  },
+  "mapping_proof": {
+    "proof": "/home/gliffy/.cache/openrow2-eon-diagnosis/map-binkw32-proof-final.json",
+    "disk_sha256": "468af3da400031a6648f2a67f28e893650c847dbee1d19cd2e031259574b4101",
+    "dump_sha256": "8119cfe3510755981f06b349fc52b992ca0787ac8a6b6158253696971093fc0d",
+    "dump_base": "0x3560000",
+    "target": "0x03580000",
+    "target_rva": "0x20000",
+    "target_section": ".rdata",
+    "section_virtual_size": 5849,
+    "full_section_equal": true,
+    "full_memory_layout_equal": false,
+    "full_memory_layout_difference_count": 2719,
+    "live_mapping_proof": false
+  },
+  "runtime_probe": {
+    "performed": false,
+    "reason": "Saved artifacts do not identify a mapper for 0x03580000 or establish that VirtualAlloc/DLL override is required; direct allocator disassembly and decompilation contain no references to the target region.",
+    "wine_fault": "Saved log only: binkw32 PROCESS_ATTACH AV at eip=0x18002060 writing 0x03582004; this is a different address from 0x03580000.",
+    "standalone_cpu_harness_used_as_original_binary_proof": false
+  },
+  "limits": [
+    "No fresh info proc mappings or original-process execution was captured.",
+    "The saved dump identifies binkw32 .rdata at 0x03580000, not the mapper that allocated the region.",
+    "Full image/layout equivalence was not established.",
+    "Partial zword output and stripped ELF indexes do not prove absence or control flow."
+  ]
+}
