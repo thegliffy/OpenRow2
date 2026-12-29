@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {"name": "ime_nonzero", "message": 256, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 1, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "default_7f", "message": 127, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "default_100", "message": 256, "wParam": 0, "lParam": 1900544, "hwnd": 591751049, "immResult": 0, "defResult": 591751049, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "default_101", "message": 257, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 591751049, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "special_02", "message": 2, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "special_10", "message": 16, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "special_12", "message": 18, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg6_low1", "message": 6, "wParam": 65537, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg6_low2", "message": 6, "wParam": 65538, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg6_other", "message": 6, "wParam": 65539, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg1c_nonzero", "message": 28, "wParam": 65536, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg1c_zero", "message": 28, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg104_async_pos", "message": 260, "wParam": 115, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg104_async_neg", "message": 260, "wParam": 115, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 32768, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg104_wrong", "message": 260, "wParam": 116, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 32768, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg112_equal", "message": 274, "wParam": 61760, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg112_wrong", "message": 274, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg30f", "message": 783, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 305419896, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg113", "message": 275, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 591751049, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg310", "message": 784, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 591751049, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90},
+    {"name": "msg400", "message": 1024, "wParam": 0, "lParam": 0, "hwnd": 305419896, "immResult": 0, "defResult": 591751049, "asyncResult": 0, "initialFocusFlag": 165, "initial41cFlag": 90}
+  ]
+}

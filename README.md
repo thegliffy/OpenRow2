@@ -31,7 +31,21 @@ Decompilation of the **Saints Row 2** PC executable — continuation of the orig
 - **Wave 289:** bounded callback-0 numeric `0x104`/`0x105` alias reconstruction with independently asserted raw jump/byte tables, covering down/up aliases, negative key-state early return, key derivation, counter wrap, zero/extended keys, and up-path updates. A compiled i386 C model matched original main-PE Unicorn emulation in 12/12 cases; a deterministic 50-case random probe had zero mismatches. Dispatch-default messages, other messages, caller identity, real key-state API internals, and authoritative names remain excluded. See [`decomp/wave289_callback0_alias_proof.json`](decomp/wave289_callback0_alias_proof.json) and [`tools/decomp_notes_wave289_callback0_alias_proof.md`](tools/decomp_notes_wave289_callback0_alias_proof.md).
 - **Wave 290:** documentation-only camera precision-scope revalidation and naming-park decision. Fresh wave 287 differential passed 22/22 and the deterministic precision probe passed 50 cases with zero mismatches; hardware 80-bit x87 behavior remains excluded. Naming remains parked for 4,024 unnamed functions pending assert/source/runtime evidence and project-checker acceptance. See [`decomp/wave290_camera_naming_scope.json`](decomp/wave290_camera_naming_scope.json) and [`tools/decomp_notes_wave290_camera_naming_scope.md`](tools/decomp_notes_wave290_camera_naming_scope.md).
 
-These waves change no OpenRow2 names or seeds, and the checker queue remains empty. Their compiled executables and original PE remain on glifftop; only text sources and evidence are committed.
+- **Waves 291, 296, 297, and 298:** persistent-state callback-0, callback-1, composed-dispatcher, and post-dispatcher window-consumer differential proofs with reusable `src/input` modules, shared JSON fixtures, shared PE helpers, and one-command regression automation. Wave 291 has six sequences and 82/82 matching cases; Wave 296 has six sequences and 34/34 matching cases; Wave 297 has nine sequences and 120/120 matching composed cases; Wave 298 has 21/21 matching consumer cases from the real `0x00bfa000` entry with callback count zero. The eight legacy suites remain fresh-green at 79/79, and the complete regression run is 12/12 suites green. See [`decomp/wave291_callback0_persistent_proof.json`](decomp/wave291_callback0_persistent_proof.json), [`decomp/wave296_callback1_persistent_proof.json`](decomp/wave296_callback1_persistent_proof.json), [`decomp/wave296_callback1_dispatch_proof.json`](decomp/wave296_callback1_dispatch_proof.json), [`decomp/wave298_window_consumer_proof.json`](decomp/wave298_window_consumer_proof.json), [`tools/decomp_notes_wave291_callback0_persistent.md`](tools/decomp_notes_wave291_callback0_persistent.md), [`tools/decomp_notes_wave293_shared_infrastructure.md`](tools/decomp_notes_wave293_shared_infrastructure.md), and [`tools/decomp_notes_wave296_integration_boundary.md`](tools/decomp_notes_wave296_integration_boundary.md).
+
+These waves change no OpenRow2 names or seeds, and the checker queue remains empty. Their compiled executables and original PE remain on glifftop; only text sources and evidence are published locally. The current Wave 291/296/297/298 changes remain uncommitted.
+
+### Wave 291–298 dashboard (2026-12-28)
+
+- Linux ELF named functions: **5,197 / 9,221** (unchanged)
+- Main PE candidate starts: **18,182** (unchanged; not a validated function census)
+- Compiled differential models: **12** (eight legacy suites plus the callback-0, callback-1 persistent-state, composed-dispatcher, and window-consumer drivers)
+- Fresh differential cases: **336 / 336** (79 legacy + 82 callback-0 persistent + 34 callback-1 persistent + 120 composed + 21 window consumer)
+- Shared PE/test infrastructure and regression runner: **implemented; full run green (12/12 suites, 11/11 local checks, CTest 3/3)**
+- Integrated reconstructed input subsystem: **bounded composed dispatcher matched 120/120 and the zero-callback post-dispatcher consumer matched 21/21; full keyboard/mouse-plus-consumer integration remains pending**
+- Repeatable live gameplay baseline: **not established; a 20-second Wine launch attempt on glifftop exited 5 with an unhandled `c0000005` exception, so no boot/gameplay claim is made**
+- Independent Raven audit: **completed as evidence-bounded no-tool reviews** — infrastructure `PASS`, Wave 291/callback-0 `PASS_WITH_REMAINING_SCOPE`, full integration `HOLD/not_ready`; see the wave notes
+- Input-consumer boundary: **bounded two-callback adapter and zero-callback window-consumer path covered by fresh original-PE differentials; no full integrated subsystem** — see `tools/decomp_notes_wave296_integration_boundary.md`
 
 ## Scoreboard
 
@@ -129,6 +143,8 @@ checker name displaced onto the displaced name's own pool slot, chain closed,
 `AGENTS.md` is the work loop. `python3 tools/llm_work.py next` prints one unnamed function and the strings it references. `check` allows a name only when that function alone has one assert message of the form `Class::Method` plus the text around it. `accept` appends a passing row to `tools/names_batch_llm.tsv` (`current<TAB>proposed`) for `ApplyNames` after batches 2–7. `ask` sends the packet to a local OpenAI-compatible server (`OPENROW_LLM_URL`, default `http://127.0.0.1:18280/v1`) and stops at the checker.
 
 `python3 tools/test_llm_work.py` runs the checker tests with synthetic fixtures, so they do not depend on the live naming queue.
+
+`python3 tools/run_regression.py` runs the local checks and all twelve fresh glifftop differential suites; add `--only 291`, `--only 296`, `--only 297`, or `--only 298` for one suite only.
 
 ## Next
 

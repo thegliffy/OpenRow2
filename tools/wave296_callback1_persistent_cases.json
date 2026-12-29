@@ -1,0 +1,482 @@
+{
+  "sequences": [
+    {
+      "name": "direct_guards_and_common",
+      "initial": {
+        "records": [
+          {
+            "last": 100,
+            "state": 16777216
+          },
+          {
+            "last": 401,
+            "state": 0
+          },
+          {
+            "last": 0,
+            "state": 16777216
+          }
+        ],
+        "scalar": 5,
+        "unrelated_bytes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "events": [
+        {
+          "message": 514,
+          "wParam": 305419896,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 514,
+          "wParam": 305419896,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 517,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 517,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 520,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 520,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        }
+      ]
+    },
+    {
+      "name": "helper_disabled_threshold_and_guards",
+      "initial": {
+        "records": [
+          {
+            "last": 100,
+            "state": 0
+          },
+          {
+            "last": 4294966895,
+            "state": 33554432
+          },
+          {
+            "last": 0,
+            "state": 16777216
+          }
+        ],
+        "scalar": 0,
+        "unrelated_byte": 90
+      },
+      "events": [
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 516,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 519,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 520,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        }
+      ]
+    },
+    {
+      "name": "helper_qpc_enabled",
+      "initial": {
+        "records": [
+          {
+            "last": 100,
+            "state": 0
+          },
+          {
+            "last": 50,
+            "state": 0
+          },
+          {
+            "last": 0,
+            "state": 0
+          }
+        ],
+        "scalar": 0,
+        "unrelated_byte": 165
+      },
+      "events": [
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 1000,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 516,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 500,
+          "baseline": 1000,
+          "divisor": 10
+        },
+        {
+          "message": 519,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 2000,
+          "baseline": 1000,
+          "divisor": 10
+        },
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 1000,
+          "baseline": 0,
+          "divisor": 10
+        }
+      ]
+    },
+    {
+      "name": "negative_qpc_division",
+      "initial": {
+        "records": [
+          {
+            "last": 0,
+            "state": 0
+          },
+          {
+            "last": 0,
+            "state": 0
+          },
+          {
+            "last": 0,
+            "state": 0
+          }
+        ],
+        "scalar": 0,
+        "unrelated_byte": 195
+      },
+      "events": [
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 0,
+          "baseline": 1000,
+          "divisor": 10
+        },
+        {
+          "message": 516,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 1000,
+          "baseline": 0,
+          "divisor": 18446744073709551606
+        },
+        {
+          "message": 519,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 18446744073709551606
+        }
+      ]
+    },
+    {
+      "name": "scalar_and_common_messages",
+      "initial": {
+        "records": [
+          {
+            "last": 0,
+            "state": 0
+          },
+          {
+            "last": 0,
+            "state": 0
+          },
+          {
+            "last": 0,
+            "state": 0
+          }
+        ],
+        "scalar": 5,
+        "unrelated_bytes": [
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "events": [
+        {
+          "message": 522,
+          "wParam": 196608,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 522,
+          "wParam": 4294901760,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 515,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 518,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 521,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 512,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 523,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        }
+      ]
+    },
+    {
+      "name": "persistent_interleaved",
+      "initial": {
+        "records": [
+          {
+            "last": 100,
+            "state": 0
+          },
+          {
+            "last": 200,
+            "state": 0
+          },
+          {
+            "last": 300,
+            "state": 0
+          }
+        ],
+        "scalar": 10,
+        "unrelated_byte": 129
+      },
+      "events": [
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 514,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 516,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 1,
+          "qpc": 1000,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 517,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 519,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 520,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 522,
+          "wParam": 131072,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 523,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        },
+        {
+          "message": 513,
+          "wParam": 0,
+          "lParam": 0,
+          "qpcEnabled": 0,
+          "qpc": 0,
+          "baseline": 0,
+          "divisor": 10
+        }
+      ]
+    }
+  ]
+}

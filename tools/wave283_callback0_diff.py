@@ -6,12 +6,11 @@ Run on glifftop with its scratch Unicorn Python.  The original PE stays on
 """
 import argparse
 import json
-import os
 from pathlib import Path
 import struct
-import subprocess
 import sys
 
+from pe_differential_common import map_pe, parse_hex_rows, pe_layout, read_verified_pe, run_wine
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_PROT_ALL
 from unicorn.x86_const import UC_X86_REG_EIP, UC_X86_REG_ESP
 
@@ -46,36 +45,12 @@ STACK = 0x10000000
 STACK_TOP = 0x10018000
 
 
-def align_page(value):
-    return (value + 0xFFF) & ~0xFFF
-
-
-def pe_sections(data):
-    pe = struct.unpack_from("<I", data, 0x3C)[0]
-    opt = pe + 24
-    count = struct.unpack_from("<H", data, pe + 6)[0]
-    table = opt + struct.unpack_from("<H", data, pe + 20)[0]
-    result = []
-    for index in range(count):
-        offset = table + 40 * index
-        name = data[offset:offset + 8].rstrip(b"\0")
-        virtual_size, rva, raw_size, raw_offset = struct.unpack_from(
-            "<IIII", data, offset + 8
-        )
-        result.append((name, rva, virtual_size, raw_offset, raw_size))
-    return result
-
-
 def emulate_original(pe_path, case):
     message, wparam, lparam, initial, negative = case
-    data = Path(pe_path).read_bytes()
+    data = read_verified_pe(pe_path)
     uc = Uc(UC_ARCH_X86, UC_MODE_32)
-    for name, rva, virtual_size, raw_offset, raw_size in pe_sections(data):
-        if name not in (b".text", b".rdata", b".data"):
-            continue
-        preferred = 0x00400000 + rva
-        uc.mem_map(preferred, align_page(max(virtual_size, raw_size)), UC_PROT_ALL)
-        uc.mem_write(preferred, data[raw_offset:raw_offset + raw_size])
+    image_base, sections = pe_layout(data)
+    map_pe(uc, data, image_base, sections, UC_PROT_ALL)
 
     # mov ax, imm16 ; ret 4: GetAsyncKeyState is stdcall on i386.
     ax = 0x8000 if negative else 0
@@ -137,27 +112,12 @@ def emulate_original(pe_path, case):
 
 
 def run_compiled_model(executable):
-    env = dict(os.environ)
-    env["WINEDEBUG"] = "-all"
-    completed = subprocess.run(
-        ["wine", str(executable)],
-        capture_output=True,
-        text=True,
-        env=env,
-        timeout=120,
-    )
+    completed = run_wine(executable)
     if completed.returncode != 0:
         raise RuntimeError(
             f"compiled model exited {completed.returncode}: {completed.stderr}"
         )
-    rows = []
-    for line in completed.stdout.splitlines():
-        fields = line.split()
-        if len(fields) == 12:
-            try:
-                rows.append([int(field, 16) for field in fields])
-            except ValueError:
-                pass
+    rows = parse_hex_rows(completed.stdout, 12)
     if len(rows) != len(CASES):
         raise RuntimeError(
             f"compiled model returned {len(rows)} rows, expected {len(CASES)}; "

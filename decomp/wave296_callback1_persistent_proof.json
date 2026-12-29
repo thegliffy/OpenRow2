@@ -1,0 +1,1736 @@
+{
+  "all_match": true,
+  "caseSpecSha256": "2d3bb6f810a0db7fba66bb6f9e487e9a069ad2534728d97a56fa26e582ca3abf",
+  "dispatch": [
+    12709915,
+    12709943,
+    12710141,
+    12709986,
+    12710017,
+    12710141,
+    12710056,
+    12710087,
+    12710141,
+    12710126
+  ],
+  "expected_esp": 268533764,
+  "helper": 12686544,
+  "internalDivision": 13313824,
+  "jumpTable": [
+    12709915,
+    12709943,
+    12710141,
+    12709986,
+    12710017,
+    12710141,
+    12710056,
+    12710087,
+    12710141,
+    12710126
+  ],
+  "originalEntry": 12709872,
+  "peSha256": "a30f44419b81284b049120648730528da18ca10fe57e39c910c2061856cf69b0",
+  "scope": "callback-1 numeric messages 0x200 through 0x20B; persistent three-record/scalar state; controlled QPC and critical-section stubs; caller identity, real API internals, and authoritative names excluded",
+  "sequences": [
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 514,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 305419896
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000000000105000000000102030405060708090a0b0c0d0e0f",
+        "target": 12709943
+      },
+      "event_index": 0,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000000000105000000000102030405060708090a0b0c0d0e0f",
+        "target": 12709943
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000000000105000000000102030405060708090a0b0c0d0e0f",
+        "target": 12709943
+      },
+      "sequence": "direct_guards_and_common",
+      "sequence_index": 0
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 514,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 305419896
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000000000105000000000102030405060708090a0b0c0d0e0f",
+        "target": 12709943
+      },
+      "event_index": 1,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000000000105000000000102030405060708090a0b0c0d0e0f",
+        "target": 12709943
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000000000105000000000102030405060708090a0b0c0d0e0f",
+        "target": 12709943
+      },
+      "sequence": "direct_guards_and_common",
+      "sequence_index": 0
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 517,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710017
+      },
+      "event_index": 2,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710017
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710017
+      },
+      "sequence": "direct_guards_and_common",
+      "sequence_index": 0
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 517,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710017
+      },
+      "event_index": 3,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710017
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710017
+      },
+      "sequence": "direct_guards_and_common",
+      "sequence_index": 0
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 520,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710087
+      },
+      "event_index": 4,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710087
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710087
+      },
+      "sequence": "direct_guards_and_common",
+      "sequence_index": 0
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 520,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710087
+      },
+      "event_index": 5,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710087
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000000100009101000000000000000000000001000005000000000102030405060708090a0b0c0d0e0f",
+        "target": 12710087
+      },
+      "sequence": "direct_guards_and_common",
+      "sequence_index": 0
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709915
+      },
+      "event_index": 0,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709915
+      },
+      "sequence": "helper_disabled_threshold_and_guards",
+      "sequence_index": 1
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709915
+      },
+      "event_index": 1,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709915
+      },
+      "sequence": "helper_disabled_threshold_and_guards",
+      "sequence_index": 1
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 516,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709986
+      },
+      "event_index": 2,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709986
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "00000000010001016ffeffff000000020000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12709986
+      },
+      "sequence": "helper_disabled_threshold_and_guards",
+      "sequence_index": 1
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 519,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000100010100000000010000010000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12710056
+      },
+      "event_index": 3,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000100010100000000010000010000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12710056
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000100010100000000010000010000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12710056
+      },
+      "sequence": "helper_disabled_threshold_and_guards",
+      "sequence_index": 1
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 520,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000100010100000000010100000000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12710087
+      },
+      "event_index": 4,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000100010100000000010100000000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12710087
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000100010100000000010100000000000000000001000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+        "target": 12710087
+      },
+      "sequence": "helper_disabled_threshold_and_guards",
+      "sequence_index": 1
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 1000,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001013200000000000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709915
+      },
+      "event_index": 0,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001013200000000000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001013200000000000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709915
+      },
+      "sequence": "helper_qpc_enabled",
+      "sequence_index": 2
+    },
+    {
+      "case": {
+        "baseline": 1000,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 516,
+        "qpc": 500,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001013200000000000000ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709986
+      },
+      "event_index": 1,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001013200000000000000ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709986
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001013200000000000000ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709986
+      },
+      "sequence": "helper_qpc_enabled",
+      "sequence_index": 2
+    },
+    {
+      "case": {
+        "baseline": 1000,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 519,
+        "qpc": 2000,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001016400000001000101ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12710056
+      },
+      "event_index": 2,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001016400000001000101ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12710056
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "64000000010001016400000001000101ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12710056
+      },
+      "sequence": "helper_qpc_enabled",
+      "sequence_index": 2
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 1000,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000010001016400000001000101ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709915
+      },
+      "event_index": 3,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000010001016400000001000101ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "64000000010001016400000001000101ceffffff0100010100000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+        "target": 12709915
+      },
+      "sequence": "helper_qpc_enabled",
+      "sequence_index": 2
+    },
+    {
+      "case": {
+        "baseline": 1000,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 0,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff010001010000000000000000000000000000000000000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12709915
+      },
+      "event_index": 0,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff010001010000000000000000000000000000000000000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff010001010000000000000000000000000000000000000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12709915
+      },
+      "sequence": "negative_qpc_division",
+      "sequence_index": 3
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 18446744073709551606,
+        "lParam": 0,
+        "message": 516,
+        "qpc": 1000,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff0100010100000000000000009cffffff0100010100000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12709986
+      },
+      "event_index": 1,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff0100010100000000000000009cffffff0100010100000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12709986
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff0100010100000000000000009cffffff0100010100000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12709986
+      },
+      "sequence": "negative_qpc_division",
+      "sequence_index": 3
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 18446744073709551606,
+        "lParam": 0,
+        "message": 519,
+        "qpc": 0,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff0100010100000000010001019cffffff0100010100000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12710056
+      },
+      "event_index": 2,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff0100010100000000010001019cffffff0100010100000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12710056
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "9cffffff0100010100000000010001019cffffff0100010100000000c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "target": 12710056
+      },
+      "sequence": "negative_qpc_division",
+      "sequence_index": 3
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 522,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 196608
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000080000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710126
+      },
+      "event_index": 0,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000080000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710126
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000080000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710126
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 522,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 4294901760
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710126
+      },
+      "event_index": 1,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710126
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710126
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 515,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "event_index": 2,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 518,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "event_index": 3,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 521,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "event_index": 4,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 512,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "event_index": 5,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 523,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "event_index": 6,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "000000000000000000000000000000000000000000000000070000000f0e0d0c0b0a09080706050403020100",
+        "target": 12710141
+      },
+      "sequence": "scalar_and_common_messages",
+      "sequence_index": 4
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001000101c8000000000000002c010000000000000a00000081818181818181818181818181818181",
+        "target": 12709915
+      },
+      "event_index": 0,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001000101c8000000000000002c010000000000000a00000081818181818181818181818181818181",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001000101c8000000000000002c010000000000000a00000081818181818181818181818181818181",
+        "target": 12709915
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 514,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100c8000000000000002c010000000000000a00000081818181818181818181818181818181",
+        "target": 12709943
+      },
+      "event_index": 1,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100c8000000000000002c010000000000000a00000081818181818181818181818181818181",
+        "target": 12709943
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100c8000000000000002c010000000000000a00000081818181818181818181818181818181",
+        "target": 12709943
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 516,
+        "qpc": 1000,
+        "qpcEnabled": 1,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "0000000001010100c80000000000000064000000010001010a00000081818181818181818181818181818181",
+        "target": 12709986
+      },
+      "event_index": 2,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "0000000001010100c80000000000000064000000010001010a00000081818181818181818181818181818181",
+        "target": 12709986
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 2,
+        "helper_seen": 1,
+        "internal_calls": 2,
+        "leave_stubs": 1,
+        "qpc_stubs": 2,
+        "state_hex": "0000000001010100c80000000000000064000000010001010a00000081818181818181818181818181818181",
+        "target": 12709986
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 517,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100c80000000000000064000000010101000a00000081818181818181818181818181818181",
+        "target": 12710017
+      },
+      "event_index": 3,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100c80000000000000064000000010101000a00000081818181818181818181818181818181",
+        "target": 12710017
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100c80000000000000064000000010101000a00000081818181818181818181818181818181",
+        "target": 12710017
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 519,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000100010164000000010101000a00000081818181818181818181818181818181",
+        "target": 12710056
+      },
+      "event_index": 4,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000100010164000000010101000a00000081818181818181818181818181818181",
+        "target": 12710056
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 1,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000100010164000000010101000a00000081818181818181818181818181818181",
+        "target": 12710056
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 520,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000a00000081818181818181818181818181818181",
+        "target": 12710087
+      },
+      "event_index": 5,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000a00000081818181818181818181818181818181",
+        "target": 12710087
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000a00000081818181818181818181818181818181",
+        "target": 12710087
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 522,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 131072
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12710126
+      },
+      "event_index": 6,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12710126
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12710126
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 523,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12710141
+      },
+      "event_index": 7,
+      "expected": {
+        "common": 1,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12710141
+      },
+      "match": true,
+      "original": {
+        "common": 1,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 0,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010100000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12710141
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    },
+    {
+      "case": {
+        "baseline": 0,
+        "divisor": 10,
+        "lParam": 0,
+        "message": 513,
+        "qpc": 0,
+        "qpcEnabled": 0,
+        "wParam": 0
+      },
+      "compiled": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010101000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12709915
+      },
+      "event_index": 8,
+      "expected": {
+        "common": 0,
+        "enter_stubs": 1,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010101000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12709915
+      },
+      "match": true,
+      "original": {
+        "common": 0,
+        "eip": 805306368,
+        "enter_stubs": 1,
+        "esp": 268533764,
+        "helper_index": 0,
+        "helper_seen": 1,
+        "internal_calls": 0,
+        "leave_stubs": 1,
+        "qpc_stubs": 0,
+        "state_hex": "0000000001010101000000000101010064000000010101000c00000081818181818181818181818181818181",
+        "target": 12709915
+      },
+      "sequence": "persistent_interleaved",
+      "sequence_index": 5
+    }
+  ]
+}

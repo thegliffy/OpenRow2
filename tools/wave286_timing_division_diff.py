@@ -6,11 +6,11 @@ Windows i386 executable run under Wine; no game binary is copied or committed.
 """
 import argparse
 import json
-import os
 from pathlib import Path
 import struct
-import subprocess
 import sys
+
+from pe_differential_common import map_pe, parse_hex_rows, pe_layout, read_verified_pe, run_wine
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_PROT_ALL
 from unicorn.x86_const import (
@@ -38,45 +38,16 @@ EXPECTED_ESP = STACK_TOP + 20
 MASK64 = (1 << 64) - 1
 
 
-def align_page(value):
-    return (value + 0xFFF) & ~0xFFF
-
-
-def pe_layout(data):
-    """Return the PE image base and every section's mapping metadata."""
-    pe = struct.unpack_from("<I", data, 0x3C)[0]
-    opt = pe + 24
-    magic = struct.unpack_from("<H", data, opt)[0]
-    if magic != 0x10B:
-        raise ValueError(f"expected PE32, got optional-header magic {magic:#x}")
-    image_base = struct.unpack_from("<I", data, opt + 28)[0]
-    count = struct.unpack_from("<H", data, pe + 6)[0]
-    table = opt + struct.unpack_from("<H", data, pe + 20)[0]
-    sections = []
-    for index in range(count):
-        offset = table + 40 * index
-        name = data[offset:offset + 8].rstrip(b"\0")
-        virtual_size, rva, raw_size, raw_offset = struct.unpack_from(
-            "<IIII", data, offset + 8
-        )
-        sections.append((name, rva, virtual_size, raw_offset, raw_size))
-    return image_base, sections
-
-
 def emulate_original(pe_path, case):
     numerator, divisor = case
     if divisor == 0:
         raise ValueError("zero divisor is outside the bounded proof")
     numerator_u = numerator & MASK64
     divisor_u = divisor & MASK64
-    data = Path(pe_path).read_bytes()
+    data = read_verified_pe(pe_path)
     image_base, sections = pe_layout(data)
     uc = Uc(UC_ARCH_X86, UC_MODE_32)
-    for name, rva, virtual_size, raw_offset, raw_size in sections:
-        preferred = image_base + rva
-        mapping_size = align_page(max(virtual_size, raw_size))
-        uc.mem_map(preferred, mapping_size, UC_PROT_ALL)
-        uc.mem_write(preferred, data[raw_offset:raw_offset + raw_size])
+    map_pe(uc, data, image_base, sections, UC_PROT_ALL)
 
     uc.mem_map(STACK, 0x20000, UC_PROT_ALL)
     uc.reg_write(UC_X86_REG_ESP, STACK_TOP)
@@ -116,27 +87,12 @@ def emulate_original(pe_path, case):
 
 
 def run_compiled_model(executable):
-    env = dict(os.environ)
-    env["WINEDEBUG"] = "-all"
-    completed = subprocess.run(
-        ["wine", str(executable)],
-        capture_output=True,
-        text=True,
-        env=env,
-        timeout=120,
-    )
+    completed = run_wine(executable)
     if completed.returncode != 0:
         raise RuntimeError(
             f"compiled model exited {completed.returncode}: {completed.stderr}"
         )
-    rows = []
-    for line in completed.stdout.splitlines():
-        fields = line.split()
-        if len(fields) == 6:
-            try:
-                rows.append([int(field, 16) for field in fields])
-            except ValueError:
-                pass
+    rows = parse_hex_rows(completed.stdout, 6)
     if len(rows) != len(CASES):
         raise RuntimeError(
             f"compiled model returned {len(rows)} rows, expected {len(CASES)}; "
