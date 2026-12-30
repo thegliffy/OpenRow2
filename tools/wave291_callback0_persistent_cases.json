@@ -1,0 +1,604 @@
+{
+  "sequences": [
+    {
+      "name": "suppressed_preservation",
+      "initial": {
+        "down_counter": 0,
+        "up_counter": 0,
+        "record_byte": 165,
+        "unrelated_byte": 90
+      },
+      "events": [
+        {
+          "message": 260,
+          "wParam": 305419896,
+          "lParam": 1900544,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 260,
+          "wParam": 305419896,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 0,
+          "lParam": 1900544,
+          "negativeKeyState": 1
+        }
+      ]
+    },
+    {
+      "name": "counter_wrap",
+      "initial": {
+        "down_counter": 31,
+        "up_counter": 31,
+        "record_byte": 165,
+        "unrelated_byte": 90
+      },
+      "events": [
+        {
+          "message": 260,
+          "wParam": 305419896,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        }
+      ]
+    },
+    {
+      "name": "repeated_and_wrap",
+      "initial": {
+        "down_counter": 30,
+        "up_counter": 30,
+        "record_byte": 60,
+        "unrelated_byte": 195
+      },
+      "events": [
+        {
+          "message": 260,
+          "wParam": 305419896,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 305419896,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 305419896,
+          "lParam": 1900544,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 261,
+          "wParam": 0,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 0,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 0,
+          "lParam": 1900544,
+          "negativeKeyState": 0
+        }
+      ]
+    },
+    {
+      "name": "aliases_and_unrelated",
+      "initial": {
+        "down_counter": 2,
+        "up_counter": 4,
+        "record_byte": 126,
+        "unrelated_byte": 129
+      },
+      "events": [
+        {
+          "message": 256,
+          "wParam": 286331153,
+          "lParam": 2162688,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 572662306,
+          "lParam": 2228224,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 858993459,
+          "lParam": 2293760,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 1145324612,
+          "lParam": 2359296,
+          "negativeKeyState": 0
+        }
+      ]
+    },
+    {
+      "name": "guard_patterns_and_aliases",
+      "initial": {
+        "down_counter": 0,
+        "up_counter": 0,
+        "record_byte": 165,
+        "unrelated_byte": 90,
+        "guard": 0,
+        "down_record_byte": 17,
+        "up_record_byte": 34,
+        "unrelated_bytes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "events": [
+        {
+          "message": 256,
+          "wParam": 286331153,
+          "lParam": 18677760,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 260,
+          "wParam": 572662306,
+          "lParam": 1905204,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 257,
+          "wParam": 858993459,
+          "lParam": 18721741,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 261,
+          "wParam": 1145324612,
+          "lParam": 33488896,
+          "negativeKeyState": 0
+        }
+      ]
+    },
+    {
+      "name": "full_interleaved_counter_cycle",
+      "initial": {
+        "down_counter": 0,
+        "up_counter": 0,
+        "record_byte": 165,
+        "unrelated_byte": 90,
+        "guard": 1,
+        "down_record_byte": 17,
+        "up_record_byte": 34,
+        "unrelated_bytes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "events": [
+        {
+          "message": 256,
+          "wParam": 268435456,
+          "lParam": 1900544,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 257,
+          "wParam": 4026531839,
+          "lParam": 1966079,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 260,
+          "wParam": 268435457,
+          "lParam": 18682420,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531838,
+          "lParam": 18738635,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435458,
+          "lParam": 33498216,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531837,
+          "lParam": 33545111,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435459,
+          "lParam": 13980,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531836,
+          "lParam": 51555,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435460,
+          "lParam": 1919184,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531835,
+          "lParam": 1947439,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435461,
+          "lParam": 18701060,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 261,
+          "wParam": 4026531834,
+          "lParam": 18719995,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435462,
+          "lParam": 33516856,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531833,
+          "lParam": 33526471,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435463,
+          "lParam": 32620,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531832,
+          "lParam": 32915,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 256,
+          "wParam": 268435464,
+          "lParam": 1937824,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531831,
+          "lParam": 1928799,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435465,
+          "lParam": 18719700,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531830,
+          "lParam": 18701355,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435466,
+          "lParam": 33535496,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 257,
+          "wParam": 4026531829,
+          "lParam": 33507831,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435467,
+          "lParam": 51260,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531828,
+          "lParam": 14275,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435468,
+          "lParam": 1956464,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531827,
+          "lParam": 1910159,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435469,
+          "lParam": 18738340,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531826,
+          "lParam": 18682715,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435470,
+          "lParam": 33554136,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531825,
+          "lParam": 33489191,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 260,
+          "wParam": 268435471,
+          "lParam": 4364,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 261,
+          "wParam": 4026531824,
+          "lParam": 61171,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435472,
+          "lParam": 1909568,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531823,
+          "lParam": 1957055,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435473,
+          "lParam": 18691444,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531822,
+          "lParam": 18729611,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435474,
+          "lParam": 33507240,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531821,
+          "lParam": 33536087,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435475,
+          "lParam": 23004,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531820,
+          "lParam": 42531,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435476,
+          "lParam": 1928208,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 257,
+          "wParam": 4026531819,
+          "lParam": 1938415,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435477,
+          "lParam": 18710084,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531818,
+          "lParam": 18710971,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 256,
+          "wParam": 268435478,
+          "lParam": 33525880,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531817,
+          "lParam": 33517447,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435479,
+          "lParam": 41644,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531816,
+          "lParam": 23891,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435480,
+          "lParam": 1946848,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531815,
+          "lParam": 1919775,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435481,
+          "lParam": 18728724,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 261,
+          "wParam": 4026531814,
+          "lParam": 18692331,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435482,
+          "lParam": 33544520,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531813,
+          "lParam": 33498807,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435483,
+          "lParam": 60284,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531812,
+          "lParam": 5251,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435484,
+          "lParam": 1965488,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 257,
+          "wParam": 4026531811,
+          "lParam": 1901135,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 260,
+          "wParam": 268435485,
+          "lParam": 18681828,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531810,
+          "lParam": 18739227,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 256,
+          "wParam": 268435486,
+          "lParam": 33497624,
+          "negativeKeyState": 1
+        },
+        {
+          "message": 257,
+          "wParam": 4026531809,
+          "lParam": 33545703,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 260,
+          "wParam": 268435487,
+          "lParam": 13388,
+          "negativeKeyState": 0
+        },
+        {
+          "message": 261,
+          "wParam": 4026531808,
+          "lParam": 52147,
+          "negativeKeyState": 0
+        }
+      ]
+    }
+  ]
+}

@@ -32,7 +32,21 @@ Decompilation of the **Saints Row 2** PC executable — continuation of the orig
 - **Wave 290:** documentation-only camera precision-scope revalidation and naming-park decision. Fresh wave 287 differential passed 22/22 and the deterministic precision probe passed 50 cases with zero mismatches; hardware 80-bit x87 behavior remains excluded. Naming remains parked for 4,024 unnamed functions pending assert/source/runtime evidence and project-checker acceptance. See [`decomp/wave290_camera_naming_scope.json`](decomp/wave290_camera_naming_scope.json) and [`tools/decomp_notes_wave290_camera_naming_scope.md`](tools/decomp_notes_wave290_camera_naming_scope.md).
 - **eON initialization diagnosis (saved artifacts, 2026-12-29):** read-only glifftop analysis of the saved CPU-topology failure and `binkw32` mapping correlation. The target `0x03580000` correlates with `.rdata` at RVA `0x20000`; no fresh live mapping or VirtualAlloc/DLL-override probe was performed. The 12-test repository regression passed. See [`decomp/eon_initialization_verification.json`](decomp/eon_initialization_verification.json), [`decomp/eon_initialization_binkw32_proof.json`](decomp/eon_initialization_binkw32_proof.json), and [`tools/decomp_notes_eon_initialization_diagnosis.md`](tools/decomp_notes_eon_initialization_diagnosis.md).
 
-These waves change no OpenRow2 names or seeds, and the checker queue remains empty. Their compiled executables and original PE remain on glifftop; only text sources and evidence are committed.
+- **Waves 291, 296, 297, 298, 299, 300, 301, and 302:** persistent-state callback-0, callback-1, composed-dispatcher, post-dispatcher window-consumer, composed keyboard/mouse-plus-consumer, bounded PostMessageW helper, keyboard down-record consumer, and deterministic long composed-input proofs with reusable `src/input` modules, shared JSON fixtures, and one-command regression automation. Fresh full regression is 16/16 suites green; Wave 302 has two sequences and 2,048/2,048 matching events with zero mismatches. The standalone `openrow-input-lab` replay also passes eight deterministic events without the original game image. See [`decomp/wave302_long_sequence_proof.json`](decomp/wave302_long_sequence_proof.json), [`decomp/wave301_keyboard_consumer_proof.json`](decomp/wave301_keyboard_consumer_proof.json), [`decomp/mutation_coverage.json`](decomp/mutation_coverage.json), and `tools/decomp_notes_remaining_research_priorities.md`.
+
+These waves change no OpenRow2 names or seeds, and the checker queue remains empty. Their compiled executables and original PE remain on glifftop; only text sources and evidence are published locally.
+
+### Wave 291–299 dashboard (2026-12-29)
+
+- Linux ELF named functions: **5,197 / 9,221** (unchanged)
+- Main PE candidate starts: **18,182** (unchanged; not a validated function census)
+- Compiled differential models: **16** (eight legacy suites plus the newer persistent, dispatch, window, composed, helper, keyboard-consumer, and long-replay drivers)
+- Fresh differential cases: **2,538 / 2,538** (79 legacy + 82 callback-0 persistent + 34 callback-1 persistent + 120 composed + 21 window consumer + 144 composed input + 3 helper + 7 keyboard consumer + 2,048 long replay)
+- Shared PE/test infrastructure and regression runner: **implemented; full run green (16/16 suites, 20/20 local checks, CTest 5/5, six mutations killed)**
+- Integrated reconstructed input subsystem: **bounded composed keyboard/mouse dispatcher and consumer plus the standalone input lab; gameplay input consumption, action mapping, and the main game loop remain outside the proven domain**
+- Repeatable live gameplay baseline: **not established; a fresh 20-second Wine launch attempt on glifftop exited 5 with an unhandled `c0000005` exception, so no boot/gameplay claim is made**
+- Independent review: **see the final Wave 299 verification notes for the fresh read-only verdict**
+- Input-consumer boundary: **bounded two-callback adapter, zero-callback consumer path, and composed keyboard/mouse-plus-consumer path covered by fresh original-PE differentials; opaque helper internals and full subsystem behavior remain excluded** — see `tools/decomp_notes_wave296_integration_boundary.md` and `tools/decomp_notes_wave299_composed_input.md`
 
 ## Scoreboard
 
@@ -130,6 +144,8 @@ checker name displaced onto the displaced name's own pool slot, chain closed,
 `AGENTS.md` is the work loop. `python3 tools/llm_work.py next` prints one unnamed function and the strings it references. `check` allows a name only when that function alone has one assert message of the form `Class::Method` plus the text around it. `accept` appends a passing row to `tools/names_batch_llm.tsv` (`current<TAB>proposed`) for `ApplyNames` after batches 2–7. `ask` sends the packet to a local OpenAI-compatible server (`OPENROW_LLM_URL`, default `http://127.0.0.1:18280/v1`) and stops at the checker.
 
 `python3 tools/test_llm_work.py` runs the checker tests with synthetic fixtures, so they do not depend on the live naming queue.
+
+`python3 tools/run_regression.py` runs the local checks and all sixteen fresh glifftop differential suites; add `--only 291`, `--only 296`, `--only 297`, `--only 298`, `--only 299`, `--only 300`, `--only 301`, or `--only 302` for one suite only. The local hardening checks include the deterministic long replay, native mutation runner, and standalone `openrow-input-lab` replay. See `tools/decomp_notes_wave302_long_sequence.md`, `tools/decomp_notes_mutation_coverage.md`, and `tools/decomp_notes_input_lab.md`.
 
 ## Next
 
