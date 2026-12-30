@@ -51,6 +51,13 @@ enum {
     ROW_CONSUMER_CALL5,
     ROW_CONSUMER_CALL6,
     ROW_CONSUMER_CALL7,
+    ROW_HELPER20_GLOBAL,
+    ROW_POST_MESSAGE_RESULT,
+    ROW_POST_MESSAGE_ARG0,
+    ROW_POST_MESSAGE_ARG1,
+    ROW_POST_MESSAGE_ARG2,
+    ROW_POST_MESSAGE_ARG3,
+    ROW_POST_MESSAGE_CALL_COUNT,
     ROW_NUMERIC_FIELDS
 };
 
@@ -127,6 +134,8 @@ int main(void)
             event.imm_result = generated->imm_result;
             event.def_result = generated->def_result;
             event.async_result = generated->async_result;
+            event.post_message_result = generated->def_result;
+            state.consumer.helper20_global = generated->hwnd;
             composed_input_process_event(&state, &event, &result);
 
             memset(row, 0, sizeof(row));
@@ -170,6 +179,13 @@ int main(void)
             for (index = 0; index < WINDOW_CONSUMER_MAX_CALLS; ++index) {
                 row[ROW_CONSUMER_CALL0 + index] = result.consumer.calls[index];
             }
+            row[ROW_HELPER20_GLOBAL] = result.consumer.helper20_global;
+            row[ROW_POST_MESSAGE_RESULT] = result.consumer.post_message_result;
+            for (index = 0; index < 4u; ++index) {
+                row[ROW_POST_MESSAGE_ARG0 + index] =
+                    result.consumer.post_message_arguments[index];
+            }
+            row[ROW_POST_MESSAGE_CALL_COUNT] = result.consumer.post_message_call_count;
             for (index = 0; index < (uint32_t)ROW_NUMERIC_FIELDS; ++index) {
                 printf("%08lx ", (unsigned long)row[index]);
             }

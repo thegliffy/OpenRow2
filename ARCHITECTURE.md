@@ -82,3 +82,39 @@ middleware (live: `ads/dftm.dat`, `ads/dfts.dat`, `ads/engine_log.html` — wave
   matching (230–233), source-graph closure (234–236, converged), feature joins
   and mangled lanes (237–239), bipartite call-set matching (241),
   cross-binary (243) — all dry. Remaining mass is per-function hand-read.
+
+## Reconstructed input architecture (waves 298–301)
+
+The verified composed path is:
+
+```
+Windows messages
+        |
+        v
+Window procedure
+        |
+        v
+Callback dispatcher
+        |             |
+        v             v
+Keyboard records     Mouse records
+        |             |
+        +------+------+
+               |
+               v
+Bounded window-message consumer
+```
+
+This is window-message processing after callback dispatch, not evidence of the
+ game's gameplay input reader. The separate research frontier remains:
+
+```
+Input records -> gameplay consumer -> action mapper -> player controller
+             -> movement and gameplay
+```
+
+Wave 301 verifies only a bounded keyboard down-record consumer at `0x00c11710`
+against the original PE. It does not establish gameplay action mapping, a player
+controller, live gameplay, or complete queue ownership/reset semantics. Helper
+`0x00bf9f20` is integrated with a controlled `PostMessageW` adapter; helper
+`0x00bf9f50` remains opaque.

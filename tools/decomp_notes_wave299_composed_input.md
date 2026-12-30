@@ -65,3 +65,17 @@ Only text sources, fixtures, proof JSON, notes, logs, and README updates are
 published locally. Generated headers and compiled executables remain in scratch on
 glifftop. No `*.exe`, `bin/`, `vendor/`, Ghidra project, seed file, or names batch
 file is included in this change.
+
+## Wave 300 integration update (2026-12-29)
+
+The reusable composed path now executes the reconstructed `0x00bf9f20` wrapper
+through a host-supplied `PostMessageW` adapter. The original Wave 299 harness no
+longer patches that helper to `ret`; it installs a controlled `PostMessageW`
+stub and records the helper global, stub result, four argument slots, and call
+count as seven appended numeric fields. The original 43 fields and 583-byte
+combined persistent state are unchanged. The fresh differential retained all
+33 sequences and 144 events and reported `all_match: true`, zero mismatches.
+Wave 298 likewise retains its original 20 fields with seven appended helper
+fields and passes all 21 cases. Native CTest coverage is now 5/5. These results
+still do not establish gameplay input consumption, real Windows API behavior,
+helper `0x00bf9f50` internals, caller identity, or a live game baseline.

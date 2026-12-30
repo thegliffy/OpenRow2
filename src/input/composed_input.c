@@ -13,6 +13,7 @@ void composed_input_process_event(composed_input_state *state,
     window_consumer_event consumer_event = {
         event->message, event->wparam, event->lparam, event->hwnd,
         event->imm_result, event->def_result, event->async_result,
+        event->post_message_result,
     };
 
     memset(result, 0, sizeof(*result));

@@ -30,7 +30,8 @@ STACK = 0x10000000
 STACK_SIZE = 0x20000
 STACK_TOP = 0x10018000
 STUB_BASE = 0x20000000
-STUB_REGION_SIZE = 0x100000
+# One 4 KiB stub page per event; 16 MiB covers the 2,048-event long replay.
+STUB_REGION_SIZE = 0x1000000
 RETURN_SENTINEL = 0x30000000
 EXPECTED_ESP = STACK_TOP + 20
 FLAG_FOCUS = 0x0252A406
@@ -38,6 +39,8 @@ HWND_GLOBAL = 0x0252A414
 FLAG_41C = 0x0252A41C
 HELPER_50 = 0x00BF9F50
 HELPER_20 = 0x00BF9F20
+HELPER20_GLOBAL = 0x0252A410
+POST_MESSAGE_IAT = 0x00DB828C
 IMM_IAT = 0x00DB8048
 DEF_IAT = 0x00DB82CC
 FOCUS_IAT = 0x00DB8280
@@ -76,6 +79,10 @@ FIELD_NAMES = [
     "consumer_result", "consumer_flag_focus", "consumer_flag_41c", "consumer_call_count",
     "consumer_call0", "consumer_call1", "consumer_call2", "consumer_call3",
     "consumer_call4", "consumer_call5", "consumer_call6", "consumer_call7",
+    "helper20_global", "post_message_result",
+    "post_message_argument0", "post_message_argument1",
+    "post_message_argument2", "post_message_argument3",
+    "post_message_call_count",
 ]
 NUMERIC_FIELDS = len(FIELD_NAMES)
 ROW_COLUMNS = NUMERIC_FIELDS + 1
@@ -101,6 +108,7 @@ def install_event_stubs(uc, event, event_index):
         "enter": stub + 0x100,
         "leave": stub + 0x104,
         "qpc": stub + 0x108,
+        "post_message": stub + 0x50,
     }
     uc.mem_write(stubs["imm"], mov_eax_ret(event["immResult"], 0x10))
     uc.mem_write(stubs["def"], mov_eax_ret(event["defResult"], 0x10))
@@ -110,14 +118,15 @@ def install_event_stubs(uc, event, event_index):
     uc.mem_write(stubs["enter"], b"\xc2\x04\x00")
     uc.mem_write(stubs["leave"], b"\xc2\x04\x00")
     uc.mem_write(stubs["qpc"], b"\xc2\x04\x00")
+    uc.mem_write(stubs["post_message"], mov_eax_ret(event["defResult"], 0x10))
     uc.mem_write(HELPER_50, b"\xc3")
-    uc.mem_write(HELPER_20, b"\xc3")
     for iat, address in (
         (IMM_IAT, stubs["imm"]),
         (DEF_IAT, stubs["def"]),
         (FOCUS_IAT, stubs["focus"]),
         (ASYNC_IAT, stubs["async"]),
         (EXTRA_IAT, stubs["extra"]),
+        (POST_MESSAGE_IAT, stubs["post_message"]),
         (callback1.IAT_ENTER, stubs["enter"]),
         (callback1.IAT_LEAVE, stubs["leave"]),
         (callback1.IAT_QPC, stubs["qpc"]),
@@ -143,7 +152,8 @@ def consumer_call_map(stubs):
 
 
 def original_numbers(sequence_index, event_index, sequence, event, current,
-                     result, flags, calls):
+                     result, flags, calls, helper_global, post_message_result,
+                     post_message_calls):
     order = [UNUSED_ORDER, UNUSED_ORDER]
     for index, name in enumerate(current["order"][:2]):
         order[index] = 0 if name == "keyboard" else 1
@@ -152,6 +162,9 @@ def original_numbers(sequence_index, event_index, sequence, event, current,
         if current["mouse_called"] else 0
     )
     padded = list(calls[:8]) + [0] * (8 - len(calls[:8]))
+    post_message_arguments = (
+        list(post_message_calls[0]) if post_message_calls else [0, 0, 0, 0]
+    )
     return [
         sequence_index, event_index, len(sequence["callbacks"]), order[0], order[1],
         event["message"], event["wParam"], event["lParam"],
@@ -167,6 +180,8 @@ def original_numbers(sequence_index, event_index, sequence, event, current,
         current["mouse_enter_stubs"], current["mouse_leave_stubs"],
         current["mouse_qpc_stubs"], current["mouse_internal_calls"],
         result, flags[0], flags[1], len(calls), *padded,
+        helper_global, post_message_result, *post_message_arguments,
+        len(post_message_calls),
     ]
 
 
@@ -232,6 +247,12 @@ def run_original_sequence(data, image_base, sections, sequence, sequence_index):
             _uc.mem_write(pointer, struct.pack("<Q", current["qpc_value"]))
             _uc.reg_write(UC_X86_REG_EAX, 1)
         if current.get("post_loop"):
+            if address == current.get("post_message_stub"):
+                esp = _uc.reg_read(UC_X86_REG_ESP)
+                arguments = struct.unpack("<4I", _uc.mem_read(esp + 4, 16))
+                current["post_message_calls"].append(arguments)
+            if address == current.get("post_message_stub") + 5:
+                current["post_message_results"].append(_uc.reg_read(UC_X86_REG_EAX))
             call = current.get("call_map", {}).get(address)
             if call is not None:
                 current["consumer_calls"].append(call)
@@ -248,6 +269,9 @@ def run_original_sequence(data, image_base, sections, sequence, sequence_index):
             "enter_stub": stubs["enter"],
             "leave_stub": stubs["leave"],
             "qpc_stub": stubs["qpc"],
+            "post_message_stub": stubs["post_message"],
+            "post_message_calls": [],
+            "post_message_results": [],
             "qpc_value": event["qpc"] & callback1.MASK64,
             "post_loop": False,
             "order": [],
@@ -266,6 +290,7 @@ def run_original_sequence(data, image_base, sections, sequence, sequence_index):
             "consumer_calls": [],
         })
         uc.mem_write(HWND_GLOBAL, struct.pack("<I", event["hwnd"]))
+        uc.mem_write(HELPER20_GLOBAL, struct.pack("<I", event["hwnd"]))
         uc.mem_write(STACK_TOP, struct.pack(
             "<5I", RETURN_SENTINEL, event["hwnd"], event["message"],
             event["wParam"], event["lParam"],
@@ -295,9 +320,15 @@ def run_original_sequence(data, image_base, sections, sequence, sequence_index):
             + bytes(uc.mem_read(callback1.UNRELATED, callback1.UNRELATED_BYTES))
         )
         state = keyboard_state + mouse_state + bytes(flags)
+        helper_global = struct.unpack("<I", uc.mem_read(HELPER20_GLOBAL, 4))[0]
+        post_message_result = (
+            current["post_message_results"][0]
+            if current["post_message_results"] else event["defResult"]
+        )
         rows.append({
             "numbers": original_numbers(
-                sequence_index, event_index, sequence, event, current, result, flags, calls
+                sequence_index, event_index, sequence, event, current, result, flags, calls,
+                helper_global, post_message_result, current["post_message_calls"]
             ),
             "state_hex": state.hex(),
             "eip": eip,

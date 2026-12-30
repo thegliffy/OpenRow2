@@ -22,6 +22,7 @@ typedef struct {
     uint32_t imm_result;
     uint32_t def_result;
     uint32_t async_result;
+    uint32_t post_message_result;
 } composed_input_event;
 
 typedef struct {

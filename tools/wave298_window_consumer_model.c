@@ -14,6 +14,7 @@ int main(void) {
 
         state.focus_flag = test_case->initial_focus_flag;
         state.flag_41c = test_case->initial_41c_flag;
+        state.helper20_global = test_case->hwnd;
         event.message = test_case->message;
         event.wparam = test_case->wparam;
         event.lparam = test_case->lparam;
@@ -21,6 +22,7 @@ int main(void) {
         event.imm_result = test_case->imm_result;
         event.def_result = test_case->def_result;
         event.async_result = test_case->async_result;
+        event.post_message_result = test_case->def_result;
         window_consumer_process(&state, &event, &result);
         snprintf(state_hex, sizeof(state_hex), "%02x%02x",
                  (unsigned int)result.flag_focus,
@@ -28,7 +30,8 @@ int main(void) {
         printf("%08lx %08lx %08lx %08lx %08lx "
                "%08lx %08lx %08lx %08lx %08lx "
                "%08lx %08lx %08lx %08lx %08lx "
-               "%08lx %08lx %08lx %08lx %08lx %s\n",
+               "%08lx %08lx %08lx %08lx %08lx "
+               "%08lx %08lx %08lx %08lx %08lx %08lx %08lx %s\n",
                (unsigned long)index,
                (unsigned long)event.message, (unsigned long)event.wparam,
                (unsigned long)event.lparam, (unsigned long)event.hwnd,
@@ -40,6 +43,13 @@ int main(void) {
                (unsigned long)result.calls[2], (unsigned long)result.calls[3],
                (unsigned long)result.calls[4], (unsigned long)result.calls[5],
                (unsigned long)result.calls[6], (unsigned long)result.calls[7],
+               (unsigned long)result.helper20_global,
+               (unsigned long)result.post_message_result,
+               (unsigned long)result.post_message_arguments[0],
+               (unsigned long)result.post_message_arguments[1],
+               (unsigned long)result.post_message_arguments[2],
+               (unsigned long)result.post_message_arguments[3],
+               (unsigned long)result.post_message_call_count,
                state_hex);
     }
     return 0;

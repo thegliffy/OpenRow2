@@ -10,6 +10,19 @@ class Wave298ConsumerTest(unittest.TestCase):
             "state_hex": "a55a",
         }
 
+    def test_helper20_fields_are_appended(self):
+        self.assertEqual(consumer.NUMERIC_FIELDS, 27)
+        self.assertEqual(consumer.ROW_COLUMNS, 28)
+        self.assertEqual(
+            consumer.FIELD_NAMES[-7:],
+            [
+                "helper20_global", "post_message_result",
+                "post_message_argument0", "post_message_argument1",
+                "post_message_argument2", "post_message_argument3",
+                "post_message_call_count",
+            ],
+        )
+
     def test_matching_row(self):
         numbers = [0] * consumer.NUMERIC_FIELDS
         self.assertEqual(consumer.compare_row(self.original(), numbers, b"\xa5\x5a"), [])

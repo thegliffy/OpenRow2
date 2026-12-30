@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "name": "empty_queue",
+      "downRead": 4,
+      "downCounter": 4,
+      "upRead": 2,
+      "upCounter": 2,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": []
+    },
+    {
+      "name": "three_records",
+      "downRead": 0,
+      "downCounter": 3,
+      "upRead": 0,
+      "upCounter": 0,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": [
+        {"index": 0, "key": 17, "flag": 1},
+        {"index": 1, "key": 34, "flag": 1},
+        {"index": 2, "key": 51, "flag": 1}
+      ]
+    },
+    {
+      "name": "wrap_single",
+      "downRead": 31,
+      "downCounter": 0,
+      "upRead": 0,
+      "upCounter": 0,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": [
+        {"index": 31, "key": 68, "flag": 1}
+      ]
+    },
+    {
+      "name": "wrap_two_with_flag_zero",
+      "downRead": 31,
+      "downCounter": 1,
+      "upRead": 0,
+      "upCounter": 0,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": [
+        {"index": 31, "key": 68, "flag": 1},
+        {"index": 0, "key": 85, "flag": 0}
+      ]
+    },
+    {
+      "name": "nonzero_start",
+      "downRead": 2,
+      "downCounter": 5,
+      "upRead": 7,
+      "upCounter": 7,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": [
+        {"index": 2, "key": 17, "flag": 0},
+        {"index": 3, "key": 34, "flag": 1},
+        {"index": 4, "key": 51, "flag": 1}
+      ]
+    },
+    {
+      "name": "thirty_one_records",
+      "downRead": 1,
+      "downCounter": 0,
+      "upRead": 3,
+      "upCounter": 3,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": []
+    },
+    {
+      "name": "preservation",
+      "downRead": 1,
+      "downCounter": 4,
+      "upRead": 9,
+      "upCounter": 9,
+      "clearFlag": 165,
+      "heldByte": 165,
+      "downRecordByte": 90,
+      "upRecordByte": 90,
+      "unrelatedByte": 60,
+      "records": [
+        {"index": 1, "key": 17, "flag": 0},
+        {"index": 2, "key": 34, "flag": 1},
+        {"index": 3, "key": 51, "flag": 0}
+      ]
+    }
+  ]
+}

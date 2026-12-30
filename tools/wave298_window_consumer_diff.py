@@ -38,15 +38,18 @@ STUB_DEF = STUB_BASE + 0x10
 STUB_FOCUS = STUB_BASE + 0x20
 STUB_ASYNC = STUB_BASE + 0x30
 STUB_EXTRA = STUB_BASE + 0x40
+STUB_POST_MESSAGE = STUB_BASE + 0x50
 HELPER_50 = 0x00BF9F50
 HELPER_20 = 0x00BF9F20
+HELPER20_GLOBAL = 0x0252A410
+POST_MESSAGE_IAT = 0x00DB828C
 FLAG_FOCUS = 0x0252A406
 HWND_GLOBAL = 0x0252A414
 FLAG_41C = 0x0252A41C
 CALLBACK_COUNT = 0x0252A420
 MASK32 = 0xFFFFFFFF
-NUMERIC_FIELDS = 20
-ROW_COLUMNS = 21
+NUMERIC_FIELDS = 27
+ROW_COLUMNS = 28
 STATE_BYTES = 2
 
 CALL_IMM = 1
@@ -70,6 +73,10 @@ FIELD_NAMES = [
     "defResult", "asyncResult", "result", "flagFocus", "flag41c",
     "callCount", "call0", "call1", "call2", "call3", "call4",
     "call5", "call6", "call7",
+    "helper20_global", "post_message_result",
+    "post_message_argument0", "post_message_argument1",
+    "post_message_argument2", "post_message_argument3",
+    "post_message_call_count",
 ]
 
 
@@ -92,17 +99,18 @@ def install_stubs(uc, case):
         STUB_FOCUS: mov_eax_ret(0, 4),
         STUB_ASYNC: mov_eax_ret(case["asyncResult"], 4),
         STUB_EXTRA: mov_eax_ret(0, 4),
+        STUB_POST_MESSAGE: mov_eax_ret(case["defResult"], 0x10),
     }
     for address, code in stubs.items():
         uc.mem_write(address, code)
     uc.mem_write(HELPER_50, b"\xc3")
-    uc.mem_write(HELPER_20, b"\xc3")
     for iat, stub in (
         (0x00DB8048, STUB_IMM),
         (0x00DB82CC, STUB_DEF),
         (0x00DB8280, STUB_FOCUS),
         (0x00DB82D0, STUB_ASYNC),
         (0x00DB83B4, STUB_EXTRA),
+        (POST_MESSAGE_IAT, STUB_POST_MESSAGE),
     ):
         uc.mem_write(iat, struct.pack("<I", stub))
 
@@ -119,12 +127,18 @@ def call_map():
     }
 
 
-def original_numbers(case, index, result, flags, calls):
+def original_numbers(case, index, result, flags, calls,
+                     helper_global, post_message_result, post_message_calls):
     padded = list(calls[:8]) + [0] * (8 - len(calls[:8]))
+    post_message_arguments = (
+        list(post_message_calls[0]) if post_message_calls else [0, 0, 0, 0]
+    )
     return [
         index, case["message"], case["wParam"], case["lParam"], case["hwnd"],
         case["immResult"], case["defResult"], case["asyncResult"], result,
         flags[0], flags[1], len(calls), *padded,
+        helper_global, post_message_result, *post_message_arguments,
+        len(post_message_calls),
     ]
 
 
@@ -139,6 +153,7 @@ def run_original(case, index, data, image_base, sections):
         case["wParam"], case["lParam"],
     ))
     uc.mem_write(HWND_GLOBAL, struct.pack("<I", case["hwnd"]))
+    uc.mem_write(HELPER20_GLOBAL, struct.pack("<I", case["hwnd"]))
     uc.mem_write(FLAG_FOCUS, bytes([case["initialFocusFlag"]]))
     uc.mem_write(FLAG_41C, bytes([case["initial41cFlag"]]))
     uc.mem_write(CALLBACK_COUNT, struct.pack("<I", 0))
@@ -148,11 +163,19 @@ def run_original(case, index, data, image_base, sections):
     uc.reg_write(UC_X86_REG_ESI, case["lParam"])
     uc.reg_write(UC_X86_REG_EDI, case["hwnd"])
     calls = []
+    post_message_calls = []
+    post_message_results = []
     addresses = call_map()
 
     def hook_code(_uc, address, _size, _user_data):
         if address in addresses:
             calls.append(addresses[address])
+        if address == STUB_POST_MESSAGE:
+            esp = _uc.reg_read(UC_X86_REG_ESP)
+            arguments = struct.unpack("<4I", _uc.mem_read(esp + 4, 16))
+            post_message_calls.append(arguments)
+        if address == STUB_POST_MESSAGE + 5:
+            post_message_results.append(_uc.reg_read(UC_X86_REG_EAX))
 
     uc.hook_add(UC_HOOK_CODE, hook_code)
     try:
@@ -167,7 +190,14 @@ def run_original(case, index, data, image_base, sections):
         raise RuntimeError(f"unbalanced stack for {case['name']}: {esp:#x}")
     result = uc.reg_read(UC_X86_REG_EAX)
     flags = (uc.mem_read(FLAG_FOCUS, 1)[0], uc.mem_read(FLAG_41C, 1)[0])
-    numbers = original_numbers(case, index, result, flags, calls)
+    helper_global = struct.unpack("<I", uc.mem_read(HELPER20_GLOBAL, 4))[0]
+    post_message_result = (
+        post_message_results[0] if post_message_results else case["defResult"]
+    )
+    numbers = original_numbers(
+        case, index, result, flags, calls, helper_global, post_message_result,
+        post_message_calls,
+    )
     return {
         "name": case["name"], "numbers": numbers, "state_hex": bytes(flags).hex(),
         "eip": eip, "esp": esp,

@@ -12,9 +12,22 @@ class ComposedInputTest(unittest.TestCase):
         self.assertTrue(callable(harness.run_original_spec))
 
     def test_fixed_row_and_state_layout(self):
-        self.assertEqual(harness.NUMERIC_FIELDS, 43)
-        self.assertEqual(harness.ROW_COLUMNS, 44)
+        self.assertEqual(harness.NUMERIC_FIELDS, 50)
+        self.assertEqual(harness.ROW_COLUMNS, 51)
         self.assertEqual(harness.STATE_BYTES, 583)
+        self.assertEqual(
+            harness.FIELD_NAMES[-7:],
+            [
+                "helper20_global", "post_message_result",
+                "post_message_argument0", "post_message_argument1",
+                "post_message_argument2", "post_message_argument3",
+                "post_message_call_count",
+            ],
+        )
+
+    def test_stub_region_covers_long_sequence(self):
+        last_stub = harness.STUB_BASE + 2048 * 0x1000
+        self.assertLess(last_stub, harness.STUB_BASE + harness.STUB_REGION_SIZE)
 
     def test_generated_spec_counts(self):
         spec_path = Path(__file__).with_name("wave299_composed_input_cases.json")

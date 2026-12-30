@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "exit": -6,
+      "name": "keyboard_wraparound_30",
+      "status": "killed"
+    },
+    {
+      "exit": -6,
+      "name": "reverse_callback_order",
+      "status": "killed"
+    },
+    {
+      "exit": -6,
+      "name": "clear_suppressed_record",
+      "status": "killed"
+    },
+    {
+      "exit": -6,
+      "name": "remove_extended_key_adjustment",
+      "status": "killed"
+    },
+    {
+      "exit": -6,
+      "name": "change_record_stride",
+      "status": "killed"
+    },
+    {
+      "exit": -6,
+      "name": "ignore_focus_change",
+      "status": "killed"
+    }
+  ],
+  "summary": {
+    "build_failed": 0,
+    "killed": 6,
+    "mutations": 6,
+    "survived": 0
+  }
+}

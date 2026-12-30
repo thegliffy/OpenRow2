@@ -12,11 +12,11 @@ class RegressionRunnerTest(unittest.TestCase):
         self.assertIsNotNone(spec, "run_regression module is missing")
         return importlib.import_module("run_regression")
 
-    def test_manifest_covers_all_fourteen_differential_suites(self):
+    def test_manifest_covers_all_sixteen_differential_suites(self):
         runner = self.load_runner()
         suites = runner.suite_manifest()
-        self.assertEqual(len(suites), 14)
-        self.assertEqual({suite["wave"] for suite in suites}, set(range(282, 290)) | {291, 296, 297, 298, 299, 300})
+        self.assertEqual(len(suites), 16)
+        self.assertEqual({suite["wave"] for suite in suites}, set(range(282, 290)) | {291, 296, 297, 298, 299, 300, 301, 302})
 
     def test_every_suite_copies_the_shared_pe_helper(self):
         runner = self.load_runner()
@@ -132,6 +132,44 @@ class RegressionRunnerTest(unittest.TestCase):
         suite = next(item for item in runner.suite_manifest() if item["wave"] == 291)
         self.assertEqual(suite.get("local_proof"), "wave291_callback0_persistent_proof.json")
 
+    def test_wave301_command_generates_compiles_and_runs_consumer(self):
+        runner = self.load_runner()
+        suite = next(item for item in runner.suite_manifest() if item["wave"] == 301)
+        command = runner.remote_command(suite)
+        self.assertIn("wave301_generate_keyboard_consumer_cases.py", command)
+        self.assertIn("--output-header", command)
+        self.assertIn("--spec wave301_keyboard_consumer_cases.json", command)
+        self.assertIn("test_wave301_keyboard_consumer_diff.py", command)
+        self.assertIn("keyboard_consumer.c", command)
+        self.assertIn("input_state.c", command)
+        self.assertIn("--model-source", command)
+        self.assertIn("--generated-header", command)
+        self.assertIn("-Wall -Wextra -Werror", command)
+        self.assertLess(command.index("wave301_generate_keyboard_consumer_cases.py"),
+                        command.index("i686-w64-mingw32-gcc"))
+
+    def test_wave302_command_uses_long_composed_fixture(self):
+        runner = self.load_runner()
+        suite = next(item for item in runner.suite_manifest() if item["wave"] == 302)
+        command = runner.remote_command(suite)
+        self.assertIn("wave302_long_sequence_cases.json", command)
+        self.assertIn("wave302_generate_long_sequence_cases.py", command)
+        self.assertIn("wave299_composed_input_diff.py", command)
+        self.assertIn("wave299_composed_input_model.c", command)
+        self.assertIn("wave299_composed_input_cases_generated.h", command)
+        self.assertIn("helper20.c", command)
+        self.assertIn("wave302_long_sequence_proof.json", command)
+
+    def test_local_checks_include_hardening(self):
+        runner = self.load_runner()
+        with mock.patch.object(
+            runner, "run_process", return_value={"exit": 0, "stdout": "", "stderr": ""}
+        ):
+            results = runner.run_local_checks()
+        commands = {result["command"] for result in results}
+        self.assertTrue(any(command.endswith("tools/test_input_lab.py") for command in commands))
+        self.assertTrue(any(command.endswith("tools/run_mutation_tests.py") for command in commands))
+
     def test_queue_output_must_be_empty(self):
         runner = self.load_runner()
         with mock.patch.object(
@@ -175,11 +213,21 @@ class RegressionRunnerTest(unittest.TestCase):
         ctest = next(result for result in results if result["command"].startswith("ctest"))
         self.assertNotEqual(ctest["exit"], 0)
 
-    def test_ctest_accepts_exact_four(self):
+    def test_ctest_rejects_exact_four(self):
         runner = self.load_runner()
         with mock.patch.object(
             runner, "run_process",
-            return_value={"exit": 0, "stdout": "100% tests passed, 0 tests failed out of 4", "stderr": ""}
+            return_value={"exit": 0, "stdout": "100% tests passed, 0 tests failed out of 4", "stderr": ""},
+        ):
+            results = runner.run_local_checks()
+        ctest = next(result for result in results if result["command"].startswith("ctest"))
+        self.assertNotEqual(ctest["exit"], 0)
+
+    def test_ctest_accepts_exact_five(self):
+        runner = self.load_runner()
+        with mock.patch.object(
+            runner, "run_process",
+            return_value={"exit": 0, "stdout": "100% tests passed, 0 tests failed out of 5", "stderr": ""},
         ):
             results = runner.run_local_checks()
         ctest = next(result for result in results if result["command"].startswith("ctest"))

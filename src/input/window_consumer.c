@@ -9,13 +9,17 @@ static void record_call(window_consumer_result *result, window_consumer_call cal
     }
 }
 
-void window_consumer_process(const window_consumer_state *state,
-                             const window_consumer_event *event,
-                             window_consumer_result *result)
+void window_consumer_process_with_post_message(const window_consumer_state *state,
+                                               const window_consumer_event *event,
+                                               helper20_post_message_fn post_message,
+                                               void *context,
+                                               window_consumer_result *result)
 {
     memset(result, 0, sizeof(*result));
     result->flag_focus = state->focus_flag;
     result->flag_41c = state->flag_41c;
+    result->helper20_global = state->helper20_global;
+    result->post_message_result = event->post_message_result;
     record_call(result, WINDOW_CONSUMER_CALL_IMM);
     result->result = event->imm_result;
     if (event->imm_result != 0) {
@@ -42,6 +46,13 @@ void window_consumer_process(const window_consumer_state *state,
             return;
         }
         record_call(result, WINDOW_CONSUMER_CALL_HELPER_20);
+        result->post_message_result = helper20_post_message(
+            state->helper20_global, post_message, context);
+        result->post_message_arguments[0] = state->helper20_global;
+        result->post_message_arguments[1] = HELPER20_WM_CLOSE;
+        result->post_message_arguments[2] = 0;
+        result->post_message_arguments[3] = 0;
+        result->post_message_call_count = 1;
         result->result = 0;
         return;
     }
@@ -83,4 +94,30 @@ void window_consumer_process(const window_consumer_state *state,
     }
     record_call(result, WINDOW_CONSUMER_CALL_DEF);
     result->result = event->def_result;
+}
+
+typedef struct {
+    uint32_t result;
+} controlled_post_message_context;
+
+static uint32_t controlled_post_message(uint32_t hwnd, uint32_t message,
+                                        uint32_t wparam, uint32_t lparam,
+                                        void *context)
+{
+    controlled_post_message_context *controlled = (controlled_post_message_context *)context;
+    (void)hwnd;
+    (void)message;
+    (void)wparam;
+    (void)lparam;
+    return controlled->result;
+}
+
+void window_consumer_process(const window_consumer_state *state,
+                             const window_consumer_event *event,
+                             window_consumer_result *result)
+{
+    controlled_post_message_context context;
+    context.result = event->post_message_result;
+    window_consumer_process_with_post_message(state, event, controlled_post_message,
+                                               &context, result);
 }

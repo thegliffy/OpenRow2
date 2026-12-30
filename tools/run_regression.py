@@ -113,13 +113,15 @@ def suite_manifest():
             "header_flag": "--output-header",
             "run_spec": True,
             "focused_test": "test_wave298_window_consumer_diff.py",
-            "sources": ["window_consumer.c"],
+            "sources": ["window_consumer.c", "helper20.c"],
             "copy_sources": [
                 "tools/wave298_window_consumer_cases.json",
                 "tools/wave298_generate_window_consumer_cases.py",
                 "tools/test_wave298_window_consumer_diff.py",
                 "src/input/window_consumer.h",
                 "src/input/window_consumer.c",
+                "src/input/helper20.h",
+                "src/input/helper20.c",
             ],
         },
         {
@@ -158,7 +160,7 @@ def suite_manifest():
             "focused_test": "test_wave299_composed_input_diff.py",
             "sources": [
                 "composed_input.c", "input_dispatch.c", "keyboard.c",
-                "callback1.c", "input_state.c", "window_consumer.c",
+                "callback1.c", "input_state.c", "window_consumer.c", "helper20.c",
             ],
             "copy_sources": [
                 "tools/wave299_composed_input_cases.json",
@@ -183,6 +185,76 @@ def suite_manifest():
                 "src/input/input_state.c",
                 "src/input/window_consumer.h",
                 "src/input/window_consumer.c",
+                "src/input/helper20.h",
+                "src/input/helper20.c",
+            ],
+        },
+        {
+            "wave": 301,
+            "remote": "zword-wave301-consumer",
+            "harness": "wave301_keyboard_consumer_diff.py",
+            "model": "wave301_keyboard_consumer_model.c",
+            "flags": [],
+            "persistent": False,
+            "generator": "wave301_generate_keyboard_consumer_cases.py",
+            "spec": "wave301_keyboard_consumer_cases.json",
+            "generated": "wave301_keyboard_consumer_cases_generated.h",
+            "proof": "wave301_keyboard_consumer_proof.json",
+            "header_flag": "--output-header",
+            "run_spec": True,
+            "focused_test": "test_wave301_keyboard_consumer_diff.py",
+            "model_metadata": True,
+            "sources": ["keyboard_consumer.c", "input_state.c"],
+            "copy_sources": [
+                "tools/test_wave301_generate_keyboard_consumer_cases.py",
+                "src/input/keyboard_consumer.h",
+                "src/input/keyboard_consumer.c",
+                "src/input/input_state.h",
+                "src/input/input_state.c",
+            ],
+        },
+        {
+            "wave": 302,
+            "remote": "zword-wave302-long",
+            "harness": "wave299_composed_input_diff.py",
+            "model": "wave299_composed_input_model.c",
+            "flags": [],
+            "persistent": True,
+            "generator": "wave302_generate_long_sequence_cases.py",
+            "spec": "wave302_long_sequence_cases.json",
+            "generated": "wave299_composed_input_cases_generated.h",
+            "proof": "wave302_long_sequence_proof.json",
+            "header_flag": "--output-header",
+            "run_spec": True,
+            "sources": [
+                "composed_input.c", "input_dispatch.c", "keyboard.c",
+                "callback1.c", "input_state.c", "window_consumer.c", "helper20.c",
+            ],
+            "copy_sources": [
+                "tools/wave299_composed_input_cases.json",
+                "tools/wave299_generate_composed_input_cases.py",
+                "tools/wave302_generate_long_sequence_cases.py",
+                "tools/test_wave302_generate_long_sequence_cases.py",
+                "tools/wave296_callback1_dispatch_cases.json",
+                "tools/wave298_window_consumer_cases.json",
+                "tools/wave296_generate_dispatch_cases.py",
+                "tools/wave291_callback0_persistent_diff.py",
+                "tools/wave291_callback0_persistent_cases.json",
+                "tools/wave296_callback1_persistent_diff.py",
+                "tools/wave296_callback1_persistent_cases.json",
+                "src/input/composed_input.h",
+                "src/input/composed_input.c",
+                "src/input/input_dispatch.h",
+                "src/input/input_dispatch.c",
+                "src/input/keyboard.c",
+                "src/input/callback1.h",
+                "src/input/callback1.c",
+                "src/input/input_state.h",
+                "src/input/input_state.c",
+                "src/input/window_consumer.h",
+                "src/input/window_consumer.c",
+                "src/input/helper20.h",
+                "src/input/helper20.c",
             ],
         },
     ]
@@ -254,11 +326,11 @@ def validate_local_result(command, result):
         )
         if result["exit"] != 0 or len(matches) != 1:
             return {**result, "command": command_text, "exit": 1,
-                    "stderr": "CTest did not report exactly one unambiguous 4/4 summary"}
+                    "stderr": "CTest did not report exactly one unambiguous 5/5 summary"}
         passed, failed, total = (int(value) for value in matches[0])
-        if passed != 100 or failed != 0 or total != 4:
+        if passed != 100 or failed != 0 or total != 5:
             return {**result, "command": command_text, "exit": 1,
-                    "stderr": "CTest did not report exactly 4/4 passing tests"}
+                    "stderr": "CTest did not report exactly 5/5 passing tests"}
     return {**result, "command": command_text}
 
 
@@ -274,11 +346,17 @@ def run_local_checks():
         [sys.executable, "tools/test_wave299_generate_composed_input_cases.py"],
         [sys.executable, "tools/test_wave300_helper20_diff.py"],
         [sys.executable, "tools/test_wave300_generate_helper20_cases.py"],
+        [sys.executable, "tools/test_wave301_keyboard_consumer_diff.py"],
+        [sys.executable, "tools/test_wave301_generate_keyboard_consumer_cases.py"],
+        [sys.executable, "tools/test_wave302_generate_long_sequence_cases.py"],
+        [sys.executable, "tools/test_run_mutation_tests.py"],
         [sys.executable, "tools/test_wave291_generate_model_cases.py"],
         [sys.executable, "tools/test_wave296_generate_model_cases.py"],
         [sys.executable, "tools/llm_work.py", "queue"],
         ["cmake", "-S", "src/input", "-B", str(SCRATCH_BUILD), "-DBUILD_TESTING=ON"],
         ["cmake", "--build", str(SCRATCH_BUILD)],
+        [sys.executable, "tools/test_input_lab.py"],
+        [sys.executable, "tools/run_mutation_tests.py"],
         ["ctest", "--test-dir", str(SCRATCH_BUILD), "--output-on-failure", "--no-tests=error"],
     ]
     results = []
